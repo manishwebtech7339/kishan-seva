@@ -27,6 +27,24 @@ AI agents and developers **MUST ONLY use the following technologies**:
 
 * Redux Toolkit ONLY
 
+### 🧠 Auth Management
+
+* Better auth https://better-auth.com ONLY
+🔐 Verification Logic
+Farmer:
+Can signup WITHOUT phone verification
+isPhoneVerified = false by default
+Can use basic features without verification
+MUST verify phone when accessing restricted features:
+payments
+selling products
+WhatsApp notifications
+Shop:
+MUST verify phone number using OTP during signup
+Account should NOT activate until verified
+isPhoneVerified = true required
+
+
 ### 🔗 API / Server Communication
 
 * Next.js Server Actions ONLY
@@ -134,6 +152,24 @@ Use Redux Toolkit ONLY for:
 
 * Separate Zod schemas
 * Never trust frontend validation
+
+---
+
+📦 Features to Implement
+1. Authentication Flow
+Signup form (role selection: farmer / shop)
+Login system
+OTP-based phone verification
+2. OTP System
+Generate 6-digit OTP
+Store OTP in MongoDB (hashed)
+Expiry: 5–10 minutes
+Resend OTP with cooldown (60 sec)
+Verify OTP endpoint
+
+(Use mock service OR Twilio-compatible structure)
+
+👉 OTP improves security by verifying identity with a time-based code ()
 
 ---
 
