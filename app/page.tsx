@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 
 export default function Home() {
   return (
-    <main className="flex w-full grow mx-auto max-w-sm flex-col justify-between rounded-md px-5 py-8 ">
+    <main className="min-h-svh flex w-full grow mx-auto max-w-sm flex-col justify-between rounded-md px-5 py-8">
       
         <div className="flex flex-col items-center text-center">
           <div className="relative mb-7 flex size-[68px] items-center justify-center rounded-md bg-primary text-primary-foreground shadow-lg">
