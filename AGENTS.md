@@ -99,8 +99,10 @@ components/
 
 app/
   home/
-  (shops)/        # seller related routes
-  (farmers)/      # farmer related routes
+  (main)
+    (shops)/        # seller related routes
+    (farmers)/      # farmer related routes
+  admin/          # admin related routes (don't creating right now)
 
 actions/          # server actions (ALL API logic)
 ```
