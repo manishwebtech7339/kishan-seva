@@ -13,7 +13,7 @@ export default function Home() {
     <main className="min-h-svh flex w-full grow mx-auto max-w-sm flex-col justify-between rounded-md px-5 py-8">
       
         <div className="flex flex-col items-center text-center">
-          <div className="relative mb-7 flex size-[68px] items-center justify-center rounded-md bg-primary text-primary-foreground shadow-lg">
+          <div className="relative mb-7 flex size-17 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-lg">
             <HugeiconsIcon
               aria-hidden="true"
               icon={TractorIcon}
@@ -30,10 +30,10 @@ export default function Home() {
             </span>
           </div>
 
-          <h1 className="text-3xl font-extrabold leading-tight">
+          <h1>
             Kishan Seva
           </h1>
-          <p className="text-sm font-semibold text-muted-foreground">
+          <p className="text-muted-foreground">
             Your smart farming assistant
           </p>
         </div>
@@ -60,9 +60,9 @@ export default function Home() {
               />
             </span>
             <span className="text-left">
-              <span className="block text-[9px] font-black uppercase text-muted-foreground">
+              <small className="block text-xs font-black uppercase text-muted-foreground">
                 Live yield
-              </span>
+              </small>
               <span className="block text-xs font-black text-">
                 +12.5%
               </span>

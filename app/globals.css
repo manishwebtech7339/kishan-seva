@@ -120,11 +120,76 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-  } 
-  body {
-    @apply bg-background text-foreground;
   }
+
+  body {
+    @apply bg-background text-foreground antialiased text-sm leading-6;
+  }
+
   html {
     @apply font-sans;
+  }
+
+  h1 {
+    @apply font-heading scroll-m-20 text-2xl sm:text-3xl font-semibold tracking-tight;
+  }
+
+  h2 {
+    @apply font-heading scroll-m-20 text-xl sm:text-2xl font-semibold tracking-tight;
+  }
+
+  h3 {
+    @apply font-heading scroll-m-20 text-xl font-semibold tracking-tight;
+  }
+
+  h4 {
+    @apply font-heading scroll-m-20 text-lg font-semibold tracking-tight;
+  }
+
+  h5 {
+    @apply font-heading scroll-m-20 text-base font-semibold tracking-tight;
+  }
+
+  h6 {
+    @apply font-heading scroll-m-20 text-sm font-semibold tracking-tight;
+  }
+
+  p {
+    @apply text-sm leading-normal;
+  }
+
+  small {
+    @apply text-xs text-muted-foreground;
+  }
+
+  strong {
+    @apply font-semibold;
+  }
+
+  em {
+    @apply italic;
+  }
+
+  pre {
+    @apply overflow-x-auto rounded-md bg-muted p-4 text-sm;
+  }
+
+  code {
+    @apply font-mono;
+  }
+
+  :not(pre)>code {
+    @apply rounded bg-muted px-1.5 py-0.5 text-[0.85em];
+  }
+
+  kbd {
+    @apply rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[0.85em] shadow-sm;
+  }
+
+
+  /* Google Places Autocomplete dropdown (needed inside Radix Dialog) */
+  .pac-container {
+    z-index: 9999;
+    pointer-events: auto;
   }
 }
