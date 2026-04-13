@@ -7,11 +7,13 @@ import {
   TractorIcon,
 } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import MobileContainer from "@/components/shared/MobileContainer";
 
 export default function Home() {
   return (
-    <main className="min-h-svh flex w-full grow mx-auto max-w-sm flex-col justify-between rounded-md px-5 py-8">
-      
+    <MobileContainer>
+      <>
         <div className="flex flex-col items-center text-center">
           <div className="relative mb-7 flex size-17 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-lg">
             <HugeiconsIcon
@@ -71,25 +73,28 @@ export default function Home() {
         </div>
 
         <div className="mt-12 space-y-3">
-          <Button className="w-full">
-            Get Started
-            <HugeiconsIcon
-              aria-hidden="true"
-              icon={ArrowRight01Icon}
-              size={20}
-              strokeWidth={2.25}
-              className="ml-2"
-            />
+          <Button className="w-full" asChild>
+            <Link href="/start">
+              Get Started
+              <HugeiconsIcon
+                aria-hidden="true"
+                icon={ArrowRight01Icon}
+                size={20}
+                strokeWidth={2.25}
+                className="ml-2"
+              />
+            </Link>
           </Button>
-          <Button className="w-full" variant="outline">
+          {/* <Button className="w-full" variant="outline">
             Login
-          </Button>
+          </Button> */}
 
           <p className="pt-4 text-center text-xs font-black uppercase text-muted-foreground">
             Trusted by 2M+ farmers
           </p>
-        </div>
-      
-    </main>
+        </div></>
+
+
+    </MobileContainer>
   );
 }
