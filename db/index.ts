@@ -12,7 +12,7 @@ if (!uri) {
 }
 
 let clientPromise: Promise<MongoClient>
-let client;
+ let client: MongoClient;
 
 if (process.env.NODE_ENV === 'development') {
     // In development mode, use a global variable so that value is preserved across module reloads caused by HML (Hot Module Replacement)
@@ -30,4 +30,5 @@ if (process.env.NODE_ENV === 'development') {
 const connectedClient = await clientPromise
 const db = connectedClient.db(process.env.NODE_ENV === "development" ? "development" : "production")
 
+export {client}
 export default db
