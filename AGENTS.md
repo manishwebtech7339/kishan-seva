@@ -29,20 +29,124 @@ AI agents and developers **MUST ONLY use the following technologies**:
 
 ### 🧠 Auth Management
 
-* Better auth https://better-auth.com ONLY
-🔐 Verification Logic
-Farmer:
-Can signup WITHOUT phone verification
-isPhoneVerified = false by default
-Can use basic features without verification
-MUST verify phone when accessing restricted features:
-payments
-selling products
-WhatsApp notifications
-Shop:
-MUST verify phone number using OTP during signup
-Account should NOT activate until verified
-isPhoneVerified = true required
+* Better Auth (https://better-auth.com) ONLY
+
+---
+
+## 🔐 Authentication Rules (STRICT)
+
+### 1. Role-Based Identity
+
+Each user is identified by:
+
+```ts
+phone + role
+```
+
+### Allowed:
+
+* Same phone number can register as:
+
+  * Farmer ✅
+  * Shop/Seller ✅
+
+### Not Allowed:
+
+* Same phone number cannot register twice with the SAME role ❌
+
+---
+
+### Example:
+
+| Phone      | Role   | Allowed |
+| ---------- | ------ | ------- |
+| 9876543210 | Farmer | ✅       |
+| 9876543210 | Shop   | ✅       |
+| 9876543210 | Farmer | ❌       |
+
+---
+
+## 🔐 OTP Verification (MANDATORY)
+
+### Rules:
+
+* OTP verification is REQUIRED for ALL users:
+
+  * Farmer ✅
+  * Seller ✅
+
+* No account should be active without verification
+
+---
+
+## OTP Flow
+
+1. User enters phone number + role
+
+2. System checks:
+
+   * If (phone + role) exists → reject
+   * Else → continue
+
+3. Generate OTP:
+
+```ts
+6-digit code
+```
+
+4. Store in DB:
+
+* Hashed OTP
+* Expiry: 5–10 minutes
+
+5. Verify OTP:
+
+* If valid → create account
+* Set:
+
+```ts
+isPhoneVerified = true
+```
+
+---
+
+## Resend OTP Rules
+
+* Cooldown: 60 seconds
+* Limit retries (to prevent abuse)
+
+---
+
+## Database Design (Important)
+
+User must support multiple roles with same phone:
+
+### Option 1 (Recommended):
+
+Separate records:
+
+```ts
+{
+  phone: string,
+  role: "farmer" | "seller",
+  name: string,
+  isPhoneVerified: boolean
+}
+```
+
+👉 This keeps logic simple and scalable
+
+---
+
+## ❗ Important Constraints
+
+* NEVER allow login without OTP verification
+* ALWAYS check (phone + role) uniqueness
+* DO NOT merge roles into single record
+* DO NOT skip verification for any role
+
+---
+
 
 
 ### 🔗 API / Server Communication
