@@ -52,5 +52,82 @@
       "cardTitle": "अपनी दुकान बढ़ाएं",
       "cardText": "उत्पाद, ऑर्डर और किसान संपर्क संभालें."
     }
+  },
+  "AuthProfile": {
+    "common": {
+      "brandName": "Kishan Seva",
+      "close": "Close",
+      "saving": "Saving...",
+      "termsBefore": "By continuing, you agree to our",
+      "termsLink": "Kishan terms"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "minName": "Enter at least 2 characters.",
+      "minLocation": "Enter a valid village or district.",
+      "minShopName": "Enter at least 2 characters.",
+      "minAddress": "Enter a complete shop address.",
+      "selectCrop": "Choose your primary crop.",
+      "selectCategory": "Choose at least one category."
+    },
+    "farmer": {
+      "badge": "Step 03 / Welcome",
+      "titleBefore": "Complete Your",
+      "titleAccent": "Profile",
+      "intro": "Tell us where you farm so your tools stay useful.",
+      "fields": {
+        "fullName": "Full name",
+        "location": "Farm location (village/district)",
+        "primaryCrop": "Primary crop"
+      },
+      "placeholders": {
+        "fullName": "e.g. Samual Green",
+        "location": "e.g. Highland Valley, Kent"
+      },
+      "crops": {
+        "wheat": "Wheat",
+        "rice": "Rice",
+        "corn": "Corn",
+        "other": "Other"
+      },
+      "harvestAlt": "Green farm rows",
+      "harvestText": "Your harvest, digitized.",
+      "submit": "Start farming",
+      "navLabel": "Farmer navigation",
+      "nav": {
+        "growing": "Growing",
+        "market": "Market",
+        "account": "Account"
+      }
+    },
+    "shop": {
+      "badge": "Join the digital harvest",
+      "titleBefore": "Register",
+      "titleAccent": "Your",
+      "titleAfter": "Shop",
+      "intro": "Share your premium agricultural goods with a community that values quality.",
+      "fields": {
+        "shopName": "Shop name",
+        "ownerName": "Owner name",
+        "shopAddress": "Shop address",
+        "category": "Category"
+      },
+      "placeholders": {
+        "shopName": "e.g. The Green Sprout Co.",
+        "ownerName": "Your full name",
+        "shopAddress": "Street, City, Province"
+      },
+      "categories": {
+        "seeds": "Seeds",
+        "fertilizer": "Fertilizer",
+        "tools": "Tools",
+        "irrigation": "Irrigation"
+      },
+      "upload": {
+        "title": "Add Shop Branding",
+        "helper": "Recommended size: 500x500px"
+      },
+      "submit": "Open My Shop"
+    }
   }
 }
