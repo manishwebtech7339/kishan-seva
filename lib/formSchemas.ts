@@ -18,10 +18,7 @@ export function createFarmerProfileSchema(t: TranslationFn) {
   return z.object({
     fullName: commonFieldSchema(t).min(2, { message: t("minName") }),
     location: commonFieldSchema(t).min(2, { message: t("minLocation") }),
-    primaryCrop: z.enum(farmerCropValues, {
-      required_error: t("selectCrop"),
-      invalid_type_error: t("selectCrop"),
-    }),
+    primaryCrops: z.array(z.string()).min(1),
   });
 }
 
