@@ -33,6 +33,187 @@ AI agents and developers **MUST ONLY use the following technologies**:
 
 ---
 
+# 🌍 Internationalization (i18n) Rules — STRICT
+
+## 📦 Library
+
+* MUST use: next-intl (https://next-intl.dev/)
+* Do NOT use any other i18n library
+
+---
+
+## 🎯 Goal
+
+* Support multi-language (initially English)
+* Future support:
+
+  * Hindi
+  * Gujarati
+
+---
+
+## 📁 Translation File Structure (STRICT)
+
+Translations MUST be divided **module-wise**, NOT one big file.
+
+```id="i18n1"
+/messages
+  /en
+    common.json
+    auth.json
+    farmer.json
+    shop.json
+    weather.json
+    transactions.json
+```
+
+---
+
+## ❗ Rules
+
+* ❌ Do NOT create a single large translation file
+* ❌ Do NOT mix unrelated modules
+* ✅ Keep files small and focused
+
+---
+
+## 📦 Module Responsibilities
+
+### common.json
+
+* Buttons (save, cancel, submit)
+* Labels (name, phone)
+* Generic UI text
+
+### auth.json
+
+* Login
+* Signup
+* OTP
+* Errors
+
+### farmer.json
+
+* Dashboard
+* Farmer-specific UI
+
+### shop.json
+
+* Seller/shop UI
+* Product-related text
+
+### weather.json
+
+* Weather labels
+* Alerts text
+
+### transactions.json
+
+* Income/expense
+* Categories
+* Transaction UI
+
+---
+
+## 🧠 Naming Convention
+
+Use nested keys:
+
+```json id="i18n2"
+{
+  "login": {
+    "title": "Login",
+    "submit": "Continue"
+  }
+}
+```
+
+---
+
+## 🔗 Usage Rules
+
+### Server Components
+
+```ts id="i18n3"
+import { getTranslations } from "next-intl/server";
+
+const t = await getTranslations("auth");
+```
+
+---
+
+### Client Components
+
+```ts id="i18n4"
+import { useTranslations } from "next-intl";
+
+const t = useTranslations("auth");
+```
+
+---
+
+## ❗ Important Constraints
+
+* ALWAYS specify namespace:
+
+```ts id="i18n5"
+useTranslations("auth")
+```
+
+* ❌ Do NOT use global translations without namespace
+* ❌ Do NOT hardcode text in components
+
+---
+
+## 🌐 Language Switching (Future)
+
+Prepare structure for:
+
+```id="i18n6"
+/messages
+  /en
+  // In future use other languages, for now only en
+```
+
+---
+
+## 🧠 Developer Rules
+
+* Add translations when adding UI
+* Never leave raw text in UI
+* Reuse keys from `common` where possible
+* Keep keys meaningful (no random names)
+
+---
+
+## 💡 Example
+
+```json id="i18n7"
+// auth.json
+{
+  "login": {
+    "title": "Login to your account",
+    "otpSent": "OTP sent to your phone"
+  }
+}
+```
+
+---
+
+## 🚨 Agent Instruction
+
+If:
+
+* Translation structure is unclear
+* New module needed
+
+👉 ASK before creating new files
+
+Do NOT break module structure
+
+---
+
+
 ## 🔐 Authentication Rules (STRICT)
 
 ### 1. Role-Based Identity

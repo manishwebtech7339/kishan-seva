@@ -6,11 +6,14 @@ import {
   MoneyBag01Icon,
   TractorIcon,
 } from "@hugeicons/core-free-icons";
-import { Button } from "@/components/ui/button";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import MobileContainer from "@/components/shared/MobileContainer";
 
-export default function Home() {
+export default async function Home() {
+  const t = await getTranslations("Home");
+
   return (
     <MobileContainer>
       <>
@@ -32,19 +35,15 @@ export default function Home() {
             </span>
           </div>
 
-          <h1>
-            Kishan Seva
-          </h1>
-          <p className="text-muted-foreground">
-            Your smart farming assistant
-          </p>
+          <h1>{t("title")}</h1>
+          <p className="text-muted-foreground">{t("tagline")}</p>
         </div>
 
         <div className="relative mt-7">
           <div className="overflow-hidden rounded-md border-4 shadow-xl shadow-primary/10">
             <Image
               src="/images/landing-page-banner.jpg"
-              alt="Green farm field at sunrise"
+              alt={t("heroImageAlt")}
               width={640}
               height={480}
               priority
@@ -63,10 +62,10 @@ export default function Home() {
             </span>
             <span className="text-left">
               <small className="block text-xs font-black uppercase text-muted-foreground">
-                Live yield
+                {t("liveYieldLabel")}
               </small>
               <span className="block text-xs font-black text-">
-                +12.5%
+                {t("liveYieldValue")}
               </span>
             </span>
           </div>
@@ -75,7 +74,7 @@ export default function Home() {
         <div className="mt-12 space-y-3">
           <Button className="w-full" asChild>
             <Link href="/auth/start">
-              Get Started
+              {t("getStarted")}
               <HugeiconsIcon
                 aria-hidden="true"
                 icon={ArrowRight01Icon}
@@ -85,16 +84,12 @@ export default function Home() {
               />
             </Link>
           </Button>
-          {/* <Button className="w-full" variant="outline">
-            Login
-          </Button> */}
 
           <p className="pt-4 text-center text-xs font-black uppercase text-muted-foreground">
-            Trusted by 2M+ farmers
+            {t("trustedBy")}
           </p>
-        </div></>
-
-
+        </div>
+      </>
     </MobileContainer>
   );
 }

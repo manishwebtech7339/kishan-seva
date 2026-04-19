@@ -1,0 +1,56 @@
+{
+  "Metadata": {
+    "title": "Kishan Seva",
+    "description": "Your smart farming assistant"
+  },
+  "LanguageSwitcher": {
+    "label": "Language"
+  },
+  "Home": {
+    "title": "Kishan Seva",
+    "tagline": "Your smart farming assistant",
+    "heroImageAlt": "Green farm field at sunrise",
+    "liveYieldLabel": "Live yield",
+    "liveYieldValue": "+12.5%",
+    "getStarted": "Get Started",
+    "trustedBy": "Trusted by 2M+ farmers"
+  },
+  "AuthStart": {
+    "badge": "Step 01: Identity",
+    "titleBefore": "Who",
+    "titleAccent": "are",
+    "titleAfter": "you?",
+    "description": "Select your role to personalize your journey through the Digital Harvest. Your tools will adapt to your needs.",
+    "farmerType": "Producer",
+    "farmerTitle": "I am a Farmer",
+    "farmerDescription": "List your crops, check weather updates, and manage your farm ledger efficiently.",
+    "shopType": "Marketplace",
+    "shopTitle": "I am a Seller",
+    "shopDescription": "Browse wholesale produce, connect with farmers, and manage your inventory.",
+    "helpText": "Need help choosing? Visit our guide"
+  },
+  "AuthPhone": {
+    "common": {
+      "title": "Start with Phone",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "Phone number",
+      "sendOtp": "Send OTP",
+      "helpCenter": "Help Center",
+      "privacy": "Privacy",
+      "terms": "By continuing, you agree to our Terms of Service.",
+      "farmImageAlt": "Green farm field"
+    },
+    "farmer": {
+      "badge": "Farmer access",
+      "helper": "We'll send a 6-digit OTP to verify your account.",
+      "cardTitle": "Empowering Farmers",
+      "cardText": "Access real-time market data and weather insights."
+    },
+    "shop": {
+      "badge": "Shop access",
+      "helper": "We'll send a 6-digit OTP to activate your shop.",
+      "cardTitle": "Grow Your Shop",
+      "cardText": "Manage products, orders, and farmer connections."
+    }
+  }
+}
