@@ -89,7 +89,7 @@ isPhoneVerified = true required
 
 ```id="struct1"
 lib/
-  schemas/        # Zod schemas (form + DB separated logically)
+  schemas/        # Zod schemas (form-schemas.ts (forms) + schemas.ts (DB) separated logically)
   utils/          # helper utilities
   common/         # shared functions (formatters, constants, etc.)
 
@@ -103,9 +103,13 @@ app/
     (shops)/        # seller related routes
     (farmers)/      # farmer related routes
   admin/          # admin related routes (don't creating right now)
+  api/            # Follow the same rule as existing apis handing 
 
-actions/          # server actions (ALL API logic)
+actions/          # server actions (ALL GET API logic)
+
+
 ```
+
 
 ---
 
