@@ -29,7 +29,7 @@ export default function Auth() {
 
                 <div className="relative mt-8 space-y-4">
                     <Item variant="default" className="bg-primary/20 text-primary text-center p-6" asChild>
-                        <Link href="/sign-in?role=farmer"> 
+                        <Link href="/auth/farmer"> 
                             <ItemContent>
                                 <small className="text-current">PRODUCER</small>
                                 <h2>I am a FARMER</h2>
@@ -46,7 +46,7 @@ export default function Auth() {
                         </Link>
                     </Item>
                     <Item variant="default" className="bg-secondary text-secondary-foreground text-center p-6" asChild>
-                        <Link href="/sign-in?role=seller">
+                        <Link href="/auth/shop">
                             <ItemContent>
                                 <small className="text-current uppercase">Marketplace</small>
                                 <h2>I am a SELLER</h2>

@@ -74,7 +74,7 @@ export default function Home() {
 
         <div className="mt-12 space-y-3">
           <Button className="w-full" asChild>
-            <Link href="/start">
+            <Link href="/auth/start">
               Get Started
               <HugeiconsIcon
                 aria-hidden="true"
