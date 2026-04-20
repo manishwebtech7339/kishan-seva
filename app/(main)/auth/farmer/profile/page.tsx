@@ -83,7 +83,7 @@ function FarmerProfileSetupForm() {
         <div className="px-1 pb-5">
 
 
-          <Badge variant="outline" className="mb-4 uppercase">
+          <Badge className="mb-4 uppercase">
             {t("farmer.badge")}
           </Badge>
 
