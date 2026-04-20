@@ -4,11 +4,11 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 
 ------------------------------------------------------------------
-# 🌾 AGENT.md — Kishan Seva (Strict Tech Guide)
+# 🌾 AGENT.md — Kisan Seva (Strict Tech Guide)
 
 ## 📌 Project Overview
 
-**Kishan Seva** is a mobile-first Progressive Web App (PWA) for farmers and local sellers to manage transactions, access weather alerts, and connect via a simple marketplace.
+**Kisan Seva** is a mobile-first Progressive Web App (PWA) for farmers and local sellers to manage transactions, access weather alerts, and connect via a simple marketplace.
 
 ---
 
