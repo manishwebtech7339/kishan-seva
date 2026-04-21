@@ -1,5 +1,24 @@
-import AuthPhoneFlow from "@/components/shared/AuthPhoneFlow";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
-export default function ShopAuthPage() {
+import AuthPhoneFlow from "@/components/shared/AuthPhoneFlow";
+import { getAuth } from "@/lib/auth";
+
+export default async function ShopAuthPage() {
+  let session = null;
+
+  try {
+    const auth = await getAuth();
+    session = await auth.api.getSession({
+      headers: await headers(),
+    });
+  } catch {
+    session = null;
+  }console.log(session ,"session")
+
+  if (session?.user) {
+    redirect("/home");
+  }
+
   return <AuthPhoneFlow role="shop" />;
 }

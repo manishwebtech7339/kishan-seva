@@ -2,13 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon, Shield01Icon } from "@hugeicons/core-free-icons";
+import {
+  type ConfirmationResult,
+  type RecaptchaVerifier,
+  signInWithPhoneNumber,
+  signOut,
+} from "firebase/auth";
+import { toast } from "sonner";
 
 import OtpVerifyDialog from "@/app/(main)/auth/OtpVerifyDialog";
 import MobileContainer from "@/components/shared/MobileContainer";
@@ -29,14 +36,11 @@ import {
   createPhoneAuthSchema,
   type PhoneAuthFormValues,
 } from "@/lib/formSchemas";
+import { firebaseAuth } from "@/lib/firebase";
 
 type AuthRole = "farmer" | "shop";
 
 const OTP_RESEND_SECONDS = 60;
-
-function wait(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
   const t = useTranslations("AuthPhone");
@@ -45,6 +49,10 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
   const [isOtpOpen, setIsOtpOpen] = useState(false);
   const [activePhone, setActivePhone] = useState("");
   const [resendCountdown, setResendCountdown] = useState(0);
+  const [confirmationResult, setConfirmationResult] =
+    useState<ConfirmationResult | null>(null);
+  const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
+  const recaptchaContainerId = `${role}-otp-recaptcha`;
 
   const schema = useMemo(() => createPhoneAuthSchema(v), [v]);
   const {
@@ -69,21 +77,131 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
     return () => window.clearTimeout(timer);
   }, [isOtpOpen, resendCountdown]);
 
-  async function sendOtp(values: PhoneAuthFormValues) {
-    await wait(500);
-    setActivePhone(values.phone);
-    setIsOtpOpen(true);
-    setResendCountdown(OTP_RESEND_SECONDS);
+  useEffect(() => {
+    return () => {
+      recaptchaVerifierRef.current?.clear();
+      recaptchaVerifierRef.current = null;
+    };
+  }, []);
+
+  async function getRecaptchaVerifier() {
+    if (!firebaseAuth) {
+      throw new Error(t("common.unavailable"));
+    }
+
+    const auth = firebaseAuth;
+
+    if (!recaptchaVerifierRef.current) {
+      const { RecaptchaVerifier } = await import("firebase/auth");
+      recaptchaVerifierRef.current = new RecaptchaVerifier(
+        auth,
+        recaptchaContainerId,
+        {
+          size: "invisible",
+        },
+      );
+      await recaptchaVerifierRef.current.render();
+    }
+
+    return {
+      auth,
+      verifier: recaptchaVerifierRef.current,
+    };
   }
 
-  async function verifyOtp() {
-    await wait(500);
-    router.push(`/auth/${role}/profile`);
+  async function requestOtp(phone: string) {
+    const { auth, verifier } = await getRecaptchaVerifier();
+    const normalizedPhone = `+91${phone}`;
+
+    try {
+      const result = await signInWithPhoneNumber(auth, normalizedPhone, verifier);
+      setActivePhone(phone);
+      setConfirmationResult(result);
+      setIsOtpOpen(true);
+      setResendCountdown(OTP_RESEND_SECONDS);
+      toast.success(t("common.otpSent"));
+    } catch (error) {
+      verifier.clear();
+      recaptchaVerifierRef.current = null;
+      throw error;
+    }
+  }
+
+  async function sendOtp(values: PhoneAuthFormValues) {
+    try {
+      await requestOtp(values.phone);
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : t("common.sendOtpFailed"),
+      );
+    }
+  }
+
+  async function verifyOtp(otp: string) {
+    if (!confirmationResult || !firebaseAuth) {
+      toast.error(t("otp.sessionExpired"));
+      return;
+    }
+
+    try {
+      const credential = await confirmationResult.confirm(otp);
+      const idToken = await credential.user.getIdToken();
+
+      const response = await fetch("/api/auth/phone/complete", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          idToken,
+          role,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as
+        | { message?: string; nextPath?: string }
+        | null;
+
+      if (!response.ok || !data?.nextPath) {
+        throw new Error(data?.message || t("otp.completeFailed"));
+      }
+
+      await signOut(firebaseAuth);
+      router.push(data.nextPath);
+      router.refresh();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : t("otp.completeFailed"),
+      );
+      if (firebaseAuth.currentUser) {
+        await signOut(firebaseAuth);
+      }
+    }
   }
 
   async function resendOtp() {
-    await wait(400);
-    setResendCountdown(OTP_RESEND_SECONDS);
+    if (!activePhone) {
+      toast.error(t("otp.sessionExpired"));
+      return;
+    }
+
+    try {
+      await requestOtp(activePhone);
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : t("otp.resendFailed"),
+      );
+    }
+  }
+
+  function handleOtpOpenChange(open: boolean) {
+    setIsOtpOpen(open);
+
+    if (!open) {
+      setActivePhone("");
+      setConfirmationResult(null);
+      setResendCountdown(0);
+    }
   }
 
   return (
@@ -191,11 +309,11 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
         </div>
 
         <div className="mt-10 flex items-center justify-center gap-5 text-xs font-black text-muted-foreground">
-          <Link href="/start" className="text-primary">
+          <Link href="/auth/start" className="text-primary">
             {t("common.helpCenter")}
           </Link>
           <span className="h-4 w-px bg-border" />
-          <Link href="/start">{t("common.privacy")}</Link>
+          <Link href="/auth/start">{t("common.privacy")}</Link>
         </div>
 
         <p className="mt-7 text-center text-[11px] font-medium text-muted-foreground">
@@ -204,12 +322,14 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
 
         <OtpVerifyDialog
           open={isOtpOpen}
-          onOpenChange={setIsOtpOpen}
           phone={activePhone}
           resendCountdown={resendCountdown}
           onResend={resendOtp}
           onVerified={verifyOtp}
+          onOpenChange={handleOtpOpenChange}
         />
+
+        <div id={recaptchaContainerId} className="hidden" />
       </>
     </MobileContainer>
   );

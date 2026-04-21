@@ -1,13 +1,31 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Shop, Tractor } from "@hugeicons/core-free-icons";
+import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
 import { Item, ItemContent } from "@/components/ui/item";
+import { getAuth } from "@/lib/auth";
 
 export default async function AuthStartPage() {
+  let session = null;
+
+  try {
+    const auth = await getAuth();
+    session = await auth.api.getSession({
+      headers: await headers(),
+    });
+  } catch {
+    session = null;
+  }
   const t = await getTranslations("AuthStart");
+
+  if (session?.user) {
+    redirect("/home");
+  }
 
   return (
     <MobileContainer>

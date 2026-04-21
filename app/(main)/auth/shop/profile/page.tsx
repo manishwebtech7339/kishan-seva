@@ -1,7 +1,9 @@
 "use client";
 
+import imageCompression from "browser-image-compression";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,6 +19,7 @@ import {
   UserIcon,
   WaterPumpIcon,
 } from "@hugeicons/core-free-icons";
+import { toast } from "sonner";
 
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
@@ -42,17 +45,34 @@ import { cn } from "@/lib/utils";
 
 type ShopCategory = (typeof shopCategoryValues)[number];
 
-function ShopProfileSetupForm() {
+type ShopProfileResponse = {
+  profile: {
+    shopName: string;
+    ownerName: string;
+    shopAddress: string;
+    categories: ShopCategory[];
+    brandingImageUrl: string;
+  };
+};
+
+type UploadResponse = {
+  url: string;
+};
+
+export default function ShopProfileSetupForm() {
   const t = useTranslations("AuthProfile");
   const v = useTranslations("AuthProfile.validation");
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const router = useRouter();
+  const [isLoadingProfile, setIsLoadingProfile] = useState(true);
+  const [savedImageUrl, setSavedImageUrl] = useState("");
+  const [objectPreviewUrl, setObjectPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const schema = useMemo(() => createShopProfileSchema(v), [v]);
-
   const {
     control,
     handleSubmit,
+    reset,
     formState: { isSubmitting },
   } = useForm<ShopProfileFormValues>({
     resolver: zodResolver(schema),
@@ -68,15 +88,141 @@ function ShopProfileSetupForm() {
 
   useEffect(() => {
     return () => {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
+      if (objectPreviewUrl) {
+        URL.revokeObjectURL(objectPreviewUrl);
       }
     };
-  }, [previewUrl]);
+  }, [objectPreviewUrl]);
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadProfile() {
+      try {
+        const response = await fetch("/api/users/shops?mine=true", {
+          method: "GET",
+          cache: "no-store",
+        });
+
+        if (response.status === 401) {
+          router.replace("/auth/start");
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error(t("common.loadFailed"));
+        }
+
+        const data = (await response.json()) as ShopProfileResponse;
+
+        if (!isActive) {
+          return;
+        }
+
+        reset({
+          shopName: data.profile.shopName || "",
+          ownerName: data.profile.ownerName || "",
+          shopAddress: data.profile.shopAddress || "",
+          categories:
+            data.profile.categories?.length > 0
+              ? data.profile.categories
+              : ["seeds"],
+          brandingImage: undefined,
+        });
+        setSavedImageUrl(data.profile.brandingImageUrl || "");
+      } catch (error) {
+        toast.error(
+          error instanceof Error ? error.message : t("common.loadFailed"),
+        );
+      } finally {
+        if (isActive) {
+          setIsLoadingProfile(false);
+        }
+      }
+    }
+
+    loadProfile();
+
+    return () => {
+      isActive = false;
+    };
+  }, [reset, router, t]);
+
+  function setFilePreview(file?: File) {
+    if (objectPreviewUrl) {
+      URL.revokeObjectURL(objectPreviewUrl);
+    }
+
+    if (!file) {
+      setObjectPreviewUrl(null);
+      return;
+    }
+
+    setObjectPreviewUrl(URL.createObjectURL(file));
+  }
+
+  async function uploadBrandingImage(file: File) {
+    const compressedFile = await imageCompression(file, {
+      maxWidthOrHeight: 1280,
+      maxSizeMB: 1,
+      useWebWorker: true,
+    });
+
+    const formData = new FormData();
+    formData.append("file", compressedFile, compressedFile.name);
+    formData.append("folder", "/kishan-seva/shops");
+
+    const response = await fetch("/api/upload", {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = (await response.json().catch(() => null)) as
+      | { message?: string; url?: string }
+      | null;
+
+    if (!response.ok || !data?.url) {
+      throw new Error(data?.message || t("shop.upload.failed"));
+    }
+
+    return (data as UploadResponse).url;
+  }
 
   async function onSubmit(values: ShopProfileFormValues) {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    console.log(values);
+    try {
+      const brandingImageUrl = values.brandingImage
+        ? await uploadBrandingImage(values.brandingImage)
+        : savedImageUrl;
+
+      const response = await fetch("/api/users/shops", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          shopName: values.shopName,
+          ownerName: values.ownerName,
+          shopAddress: values.shopAddress,
+          categories: values.categories,
+          brandingImageUrl,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as
+        | { message?: string }
+        | null;
+
+      if (!response.ok) {
+        throw new Error(data?.message || t("common.saveFailed"));
+      }
+
+      router.push("/home");
+      router.refresh();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : t("common.saveFailed"),
+      );
+    }
   }
 
   const categoryOptions = [
@@ -102,6 +248,8 @@ function ShopProfileSetupForm() {
     },
   ];
 
+  const previewUrl = objectPreviewUrl || savedImageUrl;
+
   return (
     <MobileContainer>
       <div>
@@ -114,9 +262,7 @@ function ShopProfileSetupForm() {
             {t("shop.titleAfter")}
           </h1>
 
-          <p className="mt-2 text-muted-foreground">
-            {t("shop.intro")}
-          </p>
+          <p className="mt-2 text-muted-foreground">{t("shop.intro")}</p>
         </div>
 
         <form
@@ -197,7 +343,7 @@ function ShopProfileSetupForm() {
 
                       <InputGroupInput
                         {...field}
-                        placeholder={t("shop.placeholders.shopAddress")} 
+                        placeholder={t("shop.placeholders.shopAddress")}
                       />
                     </InputGroup>
 
@@ -215,14 +361,15 @@ function ShopProfileSetupForm() {
               render={({ field, fieldState }) => {
                 const selectedValues = field.value || [];
 
-                const toggleValue = (val: ShopCategory) => {
-                  if (selectedValues.includes(val)) {
+                const toggleValue = (value: ShopCategory) => {
+                  if (selectedValues.includes(value)) {
                     field.onChange(
-                      selectedValues.filter((value) => value !== val),
+                      selectedValues.filter((item) => item !== value),
                     );
-                  } else {
-                    field.onChange([...selectedValues, val]);
+                    return;
                   }
+
+                  field.onChange([...selectedValues, value]);
                 };
 
                 return (
@@ -232,9 +379,7 @@ function ShopProfileSetupForm() {
                     <FieldContent>
                       <div className="grid grid-cols-2 gap-3">
                         {categoryOptions.map((option) => {
-                          const isSelected = selectedValues.includes(
-                            option.value,
-                          );
+                          const isSelected = selectedValues.includes(option.value);
 
                           return (
                             <label
@@ -279,115 +424,106 @@ function ShopProfileSetupForm() {
             />
 
             <Controller
-  name="brandingImage"
-  control={control}
-  render={({ field, fieldState }) => (
-    <Field data-invalid={fieldState.invalid}>
-      <FieldLabel className="text-sm">
-        {t("shop.upload.title")}
-      </FieldLabel>
+              name="brandingImage"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel className="text-sm">
+                    {t("shop.upload.title")}
+                  </FieldLabel>
 
-      <FieldContent>
-        <div className="rounded-md border border-dashed border-border bg-muted/40 p-2.5">
-          <div className="flex items-center gap-2">
-            <span className="grid size-9 shrink-0 place-content-center rounded-md bg-background text-primary shadow-sm">
-              <HugeiconsIcon icon={Store04Icon} size={18} />
-            </span>
+                  <FieldContent>
+                    <div className="rounded-md border border-dashed border-border bg-muted/40 p-2.5">
+                      <div className="flex items-center gap-2">
+                        <span className="grid size-9 shrink-0 place-content-center rounded-md bg-background text-primary shadow-sm">
+                          <HugeiconsIcon icon={Store04Icon} size={18} />
+                        </span>
 
-            <div className="min-w-0 flex-1">
-              <Input
-                ref={(node) => {
-                  fileInputRef.current = node;
-                  field.ref(node);
-                }}
-                type="file"
-                accept="image/*"
-                name={field.name}
-                onBlur={field.onBlur}
-                onChange={(event) => {
-                  const file = event.target.files?.[0];
+                        <div className="min-w-0 flex-1">
+                          <Input
+                            ref={(node) => {
+                              fileInputRef.current = node;
+                              field.ref(node);
+                            }}
+                            type="file"
+                            accept="image/*"
+                            name={field.name}
+                            onBlur={field.onBlur}
+                            onChange={(event) => {
+                              const file = event.target.files?.[0];
+                              field.onChange(file);
+                              setFilePreview(file);
+                            }}
+                            className="h-8 rounded-md bg-background px-2 py-1 text-xs font-medium"
+                            aria-label={t("shop.upload.title")}
+                          />
 
-                  if (previewUrl) {
-                    URL.revokeObjectURL(previewUrl);
-                  }
+                          <small className="ps-3 text-muted-foreground">
+                            {t("shop.upload.helper")}
+                          </small>
+                        </div>
+                      </div>
 
-                  field.onChange(file);
-                  setPreviewUrl(
-                    file ? URL.createObjectURL(file) : null,
-                  );
-                }}
-                className="h-8 rounded-md bg-background px-2 py-1 text-xs font-medium"
-                aria-label={t("shop.upload.title")}
-              />
+                      {previewUrl && (
+                        <div className="mt-3 space-y-2">
+                          <div className="relative overflow-hidden rounded-md bg-background">
+                            <Image
+                              src={previewUrl}
+                              alt={t("shop.upload.title")}
+                              width={300}
+                              height={300}
+                              unoptimized
+                              className="aspect-square w-full object-cover"
+                            />
+                          </div>
 
-              <small className="ps-3 text-muted-foreground">
-                {t("shop.upload.helper")}
-              </small>
-            </div>
-          </div>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            className="h-8 w-full text-xs font-semibold"
+                            onClick={() => {
+                              field.onChange(undefined);
+                              setSavedImageUrl("");
+                              setFilePreview(undefined);
 
-          {previewUrl && (
-            <div className="mt-3 space-y-2">
-              <div className="relative overflow-hidden rounded-md bg-background">
-                <Image
-                  src={previewUrl}
-                  alt={t("shop.upload.title")}
-                  width={300}
-                  height={300}
-                  unoptimized
-                  className="aspect-square w-full object-cover"
-                />
-              </div>
+                              if (fileInputRef.current) {
+                                fileInputRef.current.value = "";
+                              }
+                            }}
+                          >
+                            <HugeiconsIcon icon={Cancel01Icon} size={14} />
+                            {t("common.close")}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
 
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="w-full text-xs font-semibold h-8"
-                onClick={() => {
-                  if (previewUrl) {
-                    URL.revokeObjectURL(previewUrl);
-                  }
-
-                  field.onChange(undefined);
-                  setPreviewUrl(null);
-
-                  if (fileInputRef.current) {
-                    fileInputRef.current.value = "";
-                  }
-                }}
-              >
-                <HugeiconsIcon icon={Cancel01Icon} size={14} />
-                {t("common.close")}
-              </Button>
-            </div>
-          )}
-        </div>
-
-        {fieldState.invalid && (
-          <FieldError errors={[fieldState.error]} />
-        )}
-      </FieldContent>
-    </Field>
-  )}
-/>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </FieldContent>
+                </Field>
+              )}
+            />
           </div>
 
           <div className="mt-auto space-y-4 pb-4">
             <Button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || isLoadingProfile}
               className="h-14 w-full font-black"
             >
-              {isSubmitting ? t("common.saving") : t("shop.submit")}
+              {isLoadingProfile
+                ? t("common.loading")
+                : isSubmitting
+                  ? t("common.saving")
+                  : t("shop.submit")}
               <HugeiconsIcon icon={ArrowRight01Icon} className="ml-2" />
             </Button>
- 
           </div>
         </form>
       </div>
     </MobileContainer>
   );
 }
-
-export default ShopProfileSetupForm;
