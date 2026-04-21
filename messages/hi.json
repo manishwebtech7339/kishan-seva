@@ -1,56 +1,76 @@
 {
   "Metadata": {
-    "title": "किशन सेवा",
-    "description": "आपका स्मार्ट खेती सहायक"
+    "title": "Kishan Seva",
+    "description": "Your smart farming assistant"
   },
   "LanguageSwitcher": {
-    "label": "भाषा"
+    "label": "Language"
   },
   "Home": {
-    "title": "किशन सेवा",
-    "tagline": "आपका स्मार्ट खेती सहायक",
-    "heroImageAlt": "सूर्योदय के समय हरा खेत",
-    "liveYieldLabel": "लाइव उपज",
+    "title": "Kishan Seva",
+    "tagline": "Your smart farming assistant",
+    "heroImageAlt": "Green farm field at sunrise",
+    "liveYieldLabel": "Live yield",
     "liveYieldValue": "+12.5%",
-    "getStarted": "शुरू करें",
-    "trustedBy": "20 लाख+ किसानों का भरोसा"
+    "getStarted": "Get Started",
+    "trustedBy": "Trusted by 2M+ farmers"
   },
   "AuthStart": {
-    "badge": "चरण 01: पहचान",
-    "titleBefore": "आप कौन",
-    "titleAccent": "हैं",
-    "titleAfter": "?",
-    "description": "अपनी भूमिका चुनें ताकि डिजिटल हार्वेस्ट में आपका अनुभव आपके काम के अनुसार हो.",
-    "farmerType": "उत्पादक",
-    "farmerTitle": "मैं किसान हूं",
-    "farmerDescription": "अपनी फसल जोड़ें, मौसम अपडेट देखें और खेत का हिसाब आसानी से संभालें.",
-    "shopType": "मार्केटप्लेस",
-    "shopTitle": "मैं विक्रेता हूं",
-    "shopDescription": "थोक उपज देखें, किसानों से जुड़ें और अपना स्टॉक संभालें.",
-    "helpText": "चुनने में मदद चाहिए? हमारी गाइड देखें"
+    "badge": "Step 01: Identity",
+    "titleBefore": "Who",
+    "titleAccent": "are",
+    "titleAfter": "you?",
+    "description": "Select your role to personalize your journey through the Digital Harvest. Your tools will adapt to your needs.",
+    "farmerType": "Producer",
+    "farmerTitle": "I am a Farmer",
+    "farmerDescription": "List your crops, check weather updates, and manage your farm ledger efficiently.",
+    "shopType": "Marketplace",
+    "shopTitle": "I am a Seller",
+    "shopDescription": "Browse wholesale produce, connect with farmers, and manage your inventory.",
+    "helpText": "Need help choosing? Visit our guide"
   },
   "AuthPhone": {
     "common": {
-      "title": "फोन से शुरू करें",
-      "phoneLabel": "फोन नंबर",
-      "phonePlaceholder": "फोन नंबर",
-      "sendOtp": "OTP भेजें",
-      "helpCenter": "सहायता केंद्र",
-      "privacy": "गोपनीयता",
-      "terms": "जारी रखकर, आप हमारी सेवा शर्तों से सहमत हैं.",
-      "farmImageAlt": "हरा खेत"
+      "title": "Start with Phone",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "Phone number",
+      "sendOtp": "Send OTP",
+      "sendingOtp": "Sending OTP...",
+      "helpCenter": "Help Center",
+      "privacy": "Privacy",
+      "terms": "By continuing, you agree to our Terms of Service.",
+      "farmImageAlt": "Green farm field"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "invalidPhone": "Enter a valid 10-digit phone number.",
+      "otpRequired": "Enter the OTP we sent to your phone.",
+      "invalidOtp": "Enter the 6-digit OTP."
+    },
+    "otp": {
+      "title": "Verify OTP",
+      "description": "We sent a 6-digit code to {phone}.",
+      "fieldLabel": "One-time password",
+      "helper": "Enter the code to continue to your profile setup.",
+      "verify": "Verify and continue",
+      "verifying": "Verifying...",
+      "editNumber": "Edit number",
+      "resend": "Resend OTP",
+      "resending": "Resending...",
+      "resendIn": "Resend available in {seconds}s",
+      "noCode": "Didn't get the code?"
     },
     "farmer": {
-      "badge": "किसान एक्सेस",
-      "helper": "हम आपका खाता सत्यापित करने के लिए 6 अंकों का OTP भेजेंगे.",
-      "cardTitle": "किसानों को सशक्त बनाएं",
-      "cardText": "रीयल-टाइम बाजार जानकारी और मौसम अपडेट पाएं."
+      "badge": "Farmer access",
+      "helper": "We'll send a 6-digit OTP to verify your account.",
+      "cardTitle": "Empowering Farmers",
+      "cardText": "Access real-time market data and weather insights."
     },
     "shop": {
-      "badge": "दुकान एक्सेस",
-      "helper": "हम आपकी दुकान सक्रिय करने के लिए 6 अंकों का OTP भेजेंगे.",
-      "cardTitle": "अपनी दुकान बढ़ाएं",
-      "cardText": "उत्पाद, ऑर्डर और किसान संपर्क संभालें."
+      "badge": "Shop access",
+      "helper": "We'll send a 6-digit OTP to activate your shop.",
+      "cardTitle": "Grow Your Shop",
+      "cardText": "Manage products, orders, and farmer connections."
     }
   },
   "AuthProfile": {
@@ -64,11 +84,10 @@
     "validation": {
       "required": "This field is required.",
       "minName": "Enter at least 2 characters.",
-      "minLocation": "Enter a valid village or district.",
       "minShopName": "Enter at least 2 characters.",
       "minAddress": "Enter a complete shop address.",
       "selectCrop": "Choose your primary crop.",
-      "selectCategory": "Choose at least one category."
+      "selectProductType": "Choose at least one product type."
     },
     "farmer": {
       "badge": "Step 03 / Welcome",
@@ -77,12 +96,12 @@
       "intro": "Tell us where you farm so your tools stay useful.",
       "fields": {
         "fullName": "Full name",
-        "location": "Farm location (village/district)",
+        "location": "Location",
         "primaryCrop": "Primary crop"
       },
       "placeholders": {
         "fullName": "e.g. Samual Green",
-        "location": "e.g. Highland Valley, Kent"
+        "location": "e.g. Rampur, Anand"
       },
       "crops": {
         "wheat": "Wheat",
@@ -110,7 +129,7 @@
         "shopName": "Shop name",
         "ownerName": "Owner name",
         "shopAddress": "Shop address",
-        "category": "Category"
+        "products": "What do you sell?"
       },
       "placeholders": {
         "shopName": "e.g. The Green Sprout Co.",

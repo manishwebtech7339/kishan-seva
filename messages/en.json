@@ -35,10 +35,30 @@
       "phoneLabel": "Phone number",
       "phonePlaceholder": "Phone number",
       "sendOtp": "Send OTP",
+      "sendingOtp": "Sending OTP...",
       "helpCenter": "Help Center",
       "privacy": "Privacy",
       "terms": "By continuing, you agree to our Terms of Service.",
       "farmImageAlt": "Green farm field"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "invalidPhone": "Enter a valid 10-digit phone number.",
+      "otpRequired": "Enter the OTP we sent to your phone.",
+      "invalidOtp": "Enter the 6-digit OTP."
+    },
+    "otp": {
+      "title": "Verify OTP",
+      "description": "We sent a 6-digit code to {phone}.",
+      "fieldLabel": "One-time password",
+      "helper": "Enter the code to continue to your profile setup.",
+      "verify": "Verify and continue",
+      "verifying": "Verifying...",
+      "editNumber": "Edit number",
+      "resend": "Resend OTP",
+      "resending": "Resending...",
+      "resendIn": "Resend available in {seconds}s",
+      "noCode": "Didn't get the code?"
     },
     "farmer": {
       "badge": "Farmer access",
@@ -64,11 +84,10 @@
     "validation": {
       "required": "This field is required.",
       "minName": "Enter at least 2 characters.",
-      "minLocation": "Enter a valid village or district.",
       "minShopName": "Enter at least 2 characters.",
       "minAddress": "Enter a complete shop address.",
       "selectCrop": "Choose your primary crop.",
-      "selectCategory": "Choose at least one category."
+      "selectProductType": "Choose at least one product type."
     },
     "farmer": {
       "badge": "Step 03 / Welcome",
@@ -77,12 +96,12 @@
       "intro": "Tell us where you farm so your tools stay useful.",
       "fields": {
         "fullName": "Full name",
-        "location": "Farm location (village/district)",
+        "location": "Location",
         "primaryCrop": "Primary crop"
       },
       "placeholders": {
         "fullName": "e.g. Samual Green",
-        "location": "e.g. Highland Valley, Kent"
+        "location": "e.g. Rampur, Anand"
       },
       "crops": {
         "wheat": "Wheat",
@@ -110,7 +129,7 @@
         "shopName": "Shop name",
         "ownerName": "Owner name",
         "shopAddress": "Shop address",
-        "category": "Category"
+        "products": "What do you sell?"
       },
       "placeholders": {
         "shopName": "e.g. The Green Sprout Co.",

@@ -1,70 +1,156 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
+import { InputOTP } from "@/components/ui/input-otp";
+import {
+  createOtpVerificationSchema,
+  type OtpVerificationFormValues,
+} from "@/lib/formSchemas";
+
+type OtpVerifyDialogProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  phone: string;
+  resendCountdown: number;
+  onResend: () => Promise<void>;
+  onVerified: (otp: string) => Promise<void>;
+};
+
+function maskPhone(phone: string) {
+  if (phone.length < 4) return phone;
+
+  return `${phone.slice(0, 2)}****${phone.slice(-4)}`;
+}
 
 export default function OtpVerifyDialog({
   open,
-  onClose,
+  onOpenChange,
   phone,
-}: {
-  open: boolean;
-  onClose: () => void;
-  phone: string;
-}) {
-  const [otp, setOtp] = useState("");
-  const [loading, setLoading] = useState(false);
+  resendCountdown,
+  onResend,
+  onVerified,
+}: OtpVerifyDialogProps) {
+  const t = useTranslations("AuthPhone");
+  const v = useTranslations("AuthPhone.validation");
+  const [isResending, setIsResending] = useState(false);
 
-  if (!open) return null;
+  const schema = useMemo(() => createOtpVerificationSchema(v), [v]);
+  const {
+    handleSubmit,
+    setValue,
+    watch,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<OtpVerificationFormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      otp: "",
+    },
+    mode: "onSubmit",
+  });
 
-  async function handleVerify() {
-    if (otp.length < 4) return;
+  const otp = watch("otp");
+
+  useEffect(() => {
+    if (open) {
+      reset({ otp: "" });
+    }
+  }, [open, reset]);
+
+  async function handleResend() {
+    if (resendCountdown > 0 || isResending) return;
 
     try {
-      setLoading(true);
-
-      // 🔥 TODO: verify OTP API
-      // await verifyOtp({ phone, otp })
-
-      onClose();
+      setIsResending(true);
+      await onResend();
+      reset({ otp: "" });
     } finally {
-      setLoading(false);
+      setIsResending(false);
     }
   }
 
+  async function submit(values: OtpVerificationFormValues) {
+    await onVerified(values.otp);
+  }
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div className="w-full max-w-sm rounded-xl bg-background p-6 shadow-xl">
-        <h2 className="text-lg font-black">Verify OTP</h2>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="gap-5 rounded-md p-5 sm:max-w-sm">
+        <DialogHeader className="space-y-2">
+          <DialogTitle className="text-lg font-black">
+            {t("otp.title")}
+          </DialogTitle>
+          <DialogDescription>
+            {t("otp.description", { phone: `+91 ${maskPhone(phone)}` })}
+          </DialogDescription>
+        </DialogHeader>
 
-        <p className="mt-1 text-sm text-muted-foreground">
-          Sent to +91 {phone}
-        </p>
+        <form className="space-y-4" onSubmit={handleSubmit(submit)}>
+          <Field data-invalid={!!errors.otp}>
+            <FieldLabel>{t("otp.fieldLabel")}</FieldLabel>
+            <FieldContent>
+              <InputOTP
+                value={otp}
+                onValueChange={(value) =>
+                  setValue("otp", value, { shouldValidate: true })
+                }
+                aria-label={t("otp.fieldLabel")}
+              />
+              <FieldDescription>{t("otp.helper")}</FieldDescription>
+              {errors.otp && <FieldError errors={[errors.otp]} />}
+            </FieldContent>
+          </Field>
 
-        <input
-          value={otp}
-          onChange={(e) => setOtp(e.target.value)}
-          placeholder="Enter OTP"
-          className="mt-4 w-full rounded-md border px-3 py-2 text-center text-lg tracking-widest"
-          maxLength={6}
-        />
+          <DialogFooter className="gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+            >
+              {t("otp.editNumber")}
+            </Button>
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? t("otp.verifying") : t("otp.verify")}
+            </Button>
+          </DialogFooter>
+        </form>
 
-        <Button
-          onClick={handleVerify}
-          disabled={loading}
-          className="mt-4 w-full"
-        >
-          {loading ? "Verifying..." : "Verify OTP"}
-        </Button>
-
-        <Button
-          variant="ghost"
-          onClick={onClose}
-          className="mt-2 w-full"
-        >
-          Cancel
-        </Button>
-      </div>
-    </div>
+        <div className="flex items-center justify-between gap-3 border-t border-border pt-4 text-sm">
+          <span className="text-muted-foreground">
+            {resendCountdown > 0
+              ? t("otp.resendIn", { seconds: resendCountdown })
+              : t("otp.noCode")}
+          </span>
+          <Button
+            type="button"
+            variant="ghost" 
+            onClick={handleResend}
+            disabled={resendCountdown > 0 || isResending}
+          >
+            {isResending ? t("otp.resending") : t("otp.resend")}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

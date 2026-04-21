@@ -64,7 +64,8 @@ function FarmerProfileSetupForm() {
     mode: "onBlur",
   });
 
-  function onSubmit(values: FarmerProfileFormValues) {
+  async function onSubmit(values: FarmerProfileFormValues) {
+    await new Promise((resolve) => setTimeout(resolve, 500));
     console.log(values);
   }
 

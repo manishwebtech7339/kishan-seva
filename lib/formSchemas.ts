@@ -17,7 +17,7 @@ type TranslationFn = (
 export function createFarmerProfileSchema(t: TranslationFn) {
   return z.object({
     fullName: commonFieldSchema(t).min(2, { message: t("minName") }),
-    location: commonFieldSchema(t).min(2, { message: t("minLocation") }),
+    location: commonFieldSchema(t).min(5, { message: t("minAddress") }),
     primaryCrops: z.array(z.string()).min(1),
   });
 }
@@ -30,13 +30,39 @@ export function createShopProfileSchema(t: TranslationFn) {
     categories: z
       .array(
         z.enum(shopCategoryValues, {
-          invalid_type_error: t("selectCategory"),
+          invalid_type_error: t("selectProductType"),
         }),
       )
-      .min(1, { message: t("selectCategory") }),
+      .min(1, { message: t("selectProductType") }),
     brandingImage: z.any().optional(),
   });
 }
+
+export function createPhoneAuthSchema(t: TranslationFn) {
+  return z.object({
+    phone: z
+      .string()
+      .trim()
+      .min(1, { message: t("required") })
+      .regex(/^\d{10}$/, { message: t("invalidPhone") }),
+  });
+}
+
+export function createOtpVerificationSchema(t: TranslationFn) {
+  return z.object({
+    otp: z
+      .string()
+      .trim()
+      .min(1, { message: t("otpRequired") })
+      .regex(/^\d{6}$/, { message: t("invalidOtp") }),
+  });
+}
+
+export type PhoneAuthFormValues = z.infer<ReturnType<typeof createPhoneAuthSchema>>;
+
+export type OtpVerificationFormValues = z.infer<
+  ReturnType<typeof createOtpVerificationSchema>
+>;
 
 export type FarmerProfileFormValues = z.infer<
   ReturnType<typeof createFarmerProfileSchema>

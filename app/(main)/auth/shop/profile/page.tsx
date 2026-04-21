@@ -74,7 +74,8 @@ function ShopProfileSetupForm() {
     };
   }, [previewUrl]);
 
-  function onSubmit(values: ShopProfileFormValues) {
+  async function onSubmit(values: ShopProfileFormValues) {
+    await new Promise((resolve) => setTimeout(resolve, 500));
     console.log(values);
   }
 
@@ -226,7 +227,7 @@ function ShopProfileSetupForm() {
 
                 return (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel>{t("shop.fields.category")}</FieldLabel>
+                    <FieldLabel>{t("shop.fields.products")}</FieldLabel>
 
                     <FieldContent>
                       <div className="grid grid-cols-2 gap-3">
