@@ -10,7 +10,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
   Location01Icon,
-  Mail01Icon,
   UserIcon,
 } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
@@ -35,7 +34,6 @@ type AccountProfileResponse = {
   data: {
     profile: {
       fullName: string;
-      email: string;
       address: string;
       phone: string;
       profileCompleted: boolean;
@@ -61,7 +59,6 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
     resolver: zodResolver(schema),
     defaultValues: {
       fullName: "",
-      email: "",
       address: "",
     },
     mode: "onBlur",
@@ -78,7 +75,7 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
         });
 
         if (response.status === 401) {
-          router.replace("/auth/start");
+          router.replace("/");
           return;
         }
 
@@ -94,7 +91,6 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
 
         reset({
           fullName: data.data.profile.fullName || "",
-          email: data.data.profile.email || "",
           address: data.data.profile.address || "",
         });
       } catch (error) {
@@ -133,7 +129,7 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
         throw new Error(data?.message || t("common.saveFailed"));
       }
 
-      router.push("/home");
+      router.push(isOnboarding ? "/my-shops/new?onboarding=true" : "/home");
       router.refresh();
     } catch (error) {
       toast.error(
@@ -189,38 +185,6 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
                         placeholder={t("account.placeholders.fullName")}
                       />
                     </InputGroup>
-
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </FieldContent>
-                </Field>
-              )}
-            />
-
-            <Controller
-              name="email"
-              control={control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>{t("account.fields.email")}</FieldLabel>
-                  <FieldContent>
-                    <InputGroup>
-                      <InputGroupAddon>
-                        <HugeiconsIcon icon={Mail01Icon} className="text-primary" />
-                      </InputGroupAddon>
-
-                      <InputGroupInput
-                        {...field}
-                        type="email"
-                        inputMode="email"
-                        placeholder={t("account.placeholders.email")}
-                      />
-                    </InputGroup>
-
-                    <p className="text-xs text-muted-foreground">
-                      {t("account.emailHelper")}
-                    </p>
 
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />

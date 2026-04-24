@@ -113,7 +113,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
         });
 
         if (response.status === 401) {
-          router.replace("/auth/start");
+          router.replace("/");
           return;
         }
 

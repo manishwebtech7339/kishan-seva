@@ -37,7 +37,7 @@ export default async function MyShopsPage() {
   }
 
   if (!session?.user) {
-    redirect("/auth/start");
+    redirect("/");
   }
 
   const t = await getTranslations("ShopManager");

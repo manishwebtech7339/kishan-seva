@@ -41,11 +41,6 @@ const authUserSchema = new Schema(
       type: Boolean,
       default: false,
     },
-    contactEmail: {
-      type: String,
-      trim: true,
-      default: null,
-    },
     address: {
       type: String,
       trim: true,

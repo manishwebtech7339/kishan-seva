@@ -17,12 +17,6 @@ type TranslationFn = (
 export function createAccountProfileSchema(t: TranslationFn) {
   return z.object({
     fullName: commonFieldSchema(t).min(2, { message: t("minName") }),
-    email: z
-      .string()
-      .trim()
-      .email({ message: t("invalidEmail") })
-      .optional()
-      .or(z.literal("")),
     address: commonFieldSchema(t).min(5, { message: t("minAddress") }),
   });
 }

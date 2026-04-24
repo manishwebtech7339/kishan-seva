@@ -36,7 +36,7 @@ export default async function HomePage() {
   const t = await getTranslations("Home");
 
   if (!session?.user) {
-    redirect("/auth/start");
+    redirect("/");
   }
 
   if (!session.user.profileCompleted) {

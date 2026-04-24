@@ -13,7 +13,7 @@ export default async function ProfilePage() {
   }
 
   if (!session?.user) {
-    redirect("/auth/start");
+    redirect("/");
   }
 
   return <AccountProfileForm phone={session.user.phone} />;

@@ -37,24 +37,6 @@ export function getAuthIdentityFromPhone(phoneNumber: string) {
   };
 }
 
-export function isDemoAuthEmail(email?: string | null) {
-  return Boolean(
-    email?.trim().toLowerCase().endsWith(`@${DEMO_AUTH_EMAIL_DOMAIN}`),
-  );
-}
-
-export function getVisibleAccountEmail(input: {
-  email?: string | null;
-  contactEmail?: string | null;
-}) {
-  const email = input.email?.trim().toLowerCase() ?? "";
-  if (email && !isDemoAuthEmail(email)) {
-    return email;
-  }
-
-  return input.contactEmail?.trim().toLowerCase() ?? "";
-}
-
 export function applyAuthResponseHeaders(
   sourceHeaders: Headers,
   response: NextResponse,

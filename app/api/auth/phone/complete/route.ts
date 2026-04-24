@@ -8,7 +8,6 @@ import { getAuth } from "@/lib/auth";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
 import {
   applyAuthResponseHeaders,
-  isDemoAuthEmail,
   getAuthIdentityFromPhone,
 } from "@/lib/common/auth";
 import { verifyFirebaseIdToken } from "@/lib/common/firebase-token";
@@ -28,54 +27,13 @@ export async function POST(request: NextRequest) {
     const existingUser = await AuthUserModel.findOne({
       phone: normalizedPhone,
     })
-      .select("id email contactEmail profileCompleted")
+      .select("email profileCompleted")
       .lean();
 
     const authResponse = existingUser
       ? await auth.api.signInEmail({
           body: {
-            email: await (async () => {
-              const legacyEmail = existingUser.contactEmail
-                ?.trim()
-                .toLowerCase();
-
-              if (!isDemoAuthEmail(existingUser.email) || !legacyEmail) {
-                return existingUser.email;
-              }
-
-              const duplicateEmailUser = await AuthUserModel.findOne({
-                id: {
-                  $ne: existingUser.id,
-                },
-                email: legacyEmail,
-              })
-                .select("id")
-                .lean();
-
-              if (duplicateEmailUser) {
-                return existingUser.email;
-              }
-
-              const migratedUser = await AuthUserModel.findOneAndUpdate(
-                {
-                  id: existingUser.id,
-                },
-                {
-                  $set: {
-                    email: legacyEmail,
-                    contactEmail: null,
-                  },
-                },
-                {
-                  new: true,
-                  runValidators: true,
-                },
-              )
-                .select("email")
-                .lean();
-
-              return migratedUser?.email ?? legacyEmail;
-            })(),
+            email: existingUser.email,
             password,
           },
           headers: request.headers,

@@ -7,13 +7,6 @@
     "label": "Language"
   },
   "Home": {
-    "title": "Kishan Seva",
-    "tagline": "Farmer-first tools with optional shop support",
-    "heroImageAlt": "Green farm field at sunrise",
-    "liveYieldLabel": "Live yield",
-    "liveYieldValue": "+12.5%",
-    "getStarted": "Get Started",
-    "trustedBy": "Built for practical, low-friction daily use",
     "authenticated": {
       "readyBadge": "Account ready",
       "title": "Welcome, {name}",
@@ -24,7 +17,7 @@
       "signingOut": "Signing out...",
       "profileCard": {
         "title": "Farmer profile",
-        "description": "Keep your name, account email, and local address ready for farmer-focused features.",
+        "description": "Keep your name and local address ready for farmer-focused features.",
         "cta": "Review profile"
       },
       "shopCard": {
@@ -125,7 +118,6 @@
       "minName": "Enter at least 2 characters.",
       "minShopName": "Enter at least 2 characters.",
       "minAddress": "Enter a complete address.",
-      "invalidEmail": "Enter a valid email address.",
       "selectProductType": "Choose at least one category."
     },
     "account": {
@@ -137,20 +129,17 @@
       "intro": "These details help us personalize your account around you first, with village and local information ready for farmer features.",
       "phoneLabel": "Verified phone",
       "addressHelper": "Add your village, home, or farm address",
-      "emailHelper": "We will use this as your main account email if email login is added later.",
       "fields": {
         "fullName": "Full name",
-        "email": "Account email (optional)",
         "address": "Address"
       },
       "placeholders": {
         "fullName": "e.g. Kishan Patel",
-        "email": "e.g. kishan@example.com",
         "address": "Village, area, town, district"
       },
       "submit": "Save profile",
-      "submitOnboarding": "Finish setup",
-      "onboardingHelper": "Your farmer setup finishes here. You can add your first shop later from home."
+      "submitOnboarding": "Continue to shop setup",
+      "onboardingHelper": "Next, you can create your first shop or skip this step."
     },
     "shop": {
       "badge": "Shop details",

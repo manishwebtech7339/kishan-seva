@@ -13,7 +13,7 @@ export default async function NewShopPage() {
   }
 
   if (!session?.user) {
-    redirect("/auth/start");
+    redirect("/");
   }
 
   return <ShopForm />;

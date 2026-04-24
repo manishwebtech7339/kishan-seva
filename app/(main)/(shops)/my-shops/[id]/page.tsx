@@ -19,7 +19,7 @@ export default async function EditShopPage({ params }: EditShopPageProps) {
   }
 
   if (!session?.user) {
-    redirect("/auth/start");
+    redirect("/");
   }
 
   const { id } = await params;
