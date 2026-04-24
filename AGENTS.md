@@ -30,6 +30,7 @@ AI agents and developers **MUST ONLY use the following technologies**:
 ### 🧠 Auth Management
 
 * Better Auth (https://better-auth.com) ONLY
+* Better Auth is only for authentication and session management
 
 ---
 
@@ -349,11 +350,18 @@ Separate records:
 
 ### 🗄️ Database
 
-* MongoDB
+* MongoDB via Mongoose ONLY
 
 ### 🧾 Validation (Database Layer)
 
-* Zod (separate schemas for DB validation)
+* Mongoose schemas/models for Mongo collections
+
+### Backend Data Access (STRICT)
+
+* All backend APIs, route handlers, and server actions MUST use Mongoose models
+* Do NOT use raw `mongodb` collection access such as `db.collection(...)` in app code
+* Do NOT create separate non-Mongoose DB schemas for Mongo collections
+* Better Auth adapter wiring is allowed for auth internals, but app-facing reads/writes must go through Mongoose
 
 
 ### 🧾 Internationalization
@@ -374,9 +382,11 @@ Separate records:
 
 ```id="struct1"
 lib/
-  schemas/        # Zod schemas (form-schemas.ts (forms) + schemas.ts (DB) separated logically)
+  schemas/        # Zod form/request schemas
   utils/          # helper utilities
   common/         # shared functions (formatters, constants, etc.)
+
+db/               # Mongoose connection and Mongo schemas/models
 
 components/
   shared/         # reusable UI components 
@@ -440,7 +450,8 @@ Use Redux Toolkit ONLY for:
 
 ### Database Layer
 
-* Separate Zod schemas
+* Mongoose schemas/models
+* Use Zod for request/form payload validation only
 * Never trust frontend validation
 
 ---

@@ -1,7 +1,8 @@
 import { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-import { getDb } from "@/db";
+import { dbConnect } from "@/db";
+import { AuthUserModel } from "@/db/schemas";
 
 // GET Shop
 export async function GET(
@@ -9,26 +10,16 @@ export async function GET(
   context: RouteContext<"/api/users/shops/[id]">,
 ) {
   const { id } = await context.params;
-  const db = await getDb();
-  const shop = await db.collection("user").findOne(
+  await dbConnect();
+  const shop = await AuthUserModel.findOne(
     {
       id,
       role: "seller",
       profileCompleted: true,
     },
-    {
-      projection: {
-        _id: 0,
-        id: 1,
-        name: 1,
-        phone: 1,
-        shopName: 1,
-        shopAddress: 1,
-        shopCategories: 1,
-        shopImage: 1,
-      },
-    },
-  );
+  )
+    .select("id name phone shopName shopAddress shopCategories shopImage -_id")
+    .lean();
 
   if (!shop) {
     return NextResponse.json(

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod/v3";
 
+import { dbConnect } from "@/db";
+import { AuthUserModel } from "@/db/schemas";
 import { getAuth } from "@/lib/auth";
 
 const farmerProfileSchema = z.object({
@@ -38,18 +40,25 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  await dbConnect();
+  const user = await AuthUserModel.findOne({
+    id: session.user.id,
+    role: "farmer",
+  })
+    .select("name location primaryCrops")
+    .lean();
+
   return NextResponse.json({
     profile: {
-      fullName: session.user.name ?? "",
-      location: session.user.location ?? "",
-      primaryCrops: session.user.primaryCrops ?? [],
+      fullName: user?.name ?? "",
+      location: user?.location ?? "",
+      primaryCrops: user?.primaryCrops ?? [],
     },
   });
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const auth = await getAuth();
     const session = await getFarmerSession(request);
 
     if (!session) {
@@ -62,15 +71,36 @@ export async function POST(request: NextRequest) {
     }
 
     const body = farmerProfileSchema.parse(await request.json());
-    await auth.api.updateUser({
-      headers: request.headers,
-      body: {
-        name: body.fullName,
-        location: body.location,
-        primaryCrops: body.primaryCrops,
-        profileCompleted: true,
+    await dbConnect();
+    const updatedUser = await AuthUserModel.findOneAndUpdate(
+      {
+        id: session.user.id,
+        role: "farmer",
       },
-    });
+      {
+        $set: {
+          name: body.fullName,
+          location: body.location,
+          primaryCrops: body.primaryCrops,
+          profileCompleted: true,
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
+    if (!updatedUser) {
+      return NextResponse.json(
+        {
+          message: "Farmer account not found",
+        },
+        {
+          status: 404,
+        },
+      );
+    }
 
     return NextResponse.json({
       success: true,

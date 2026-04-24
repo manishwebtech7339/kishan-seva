@@ -2,8 +2,9 @@ import { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { z } from "zod/v3";
 
-import { getDb } from "@/db";
-import { getAuth } from "@/lib/auth";
+import { dbConnect } from "@/db";
+import { AuthUserModel } from "@/db/schemas";
+import { getAuth, type AuthUser } from "@/lib/auth";
 
 const shopProfileSchema = z.object({
   shopName: z.string().trim().min(2),
@@ -30,9 +31,20 @@ async function getSellerSession(request: NextRequest) {
   return session;
 }
 
+function mapSellerProfile(user: Partial<AuthUser> | null | undefined) {
+  return {
+    shopName: user?.shopName ?? "",
+    ownerName: user?.name ?? "",
+    shopAddress: user?.shopAddress ?? "",
+    categories: user?.shopCategories ?? [],
+    brandingImageUrl: user?.shopImage ?? "",
+  };
+}
+
 // GET Shops
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
+  await dbConnect();
 
   if (searchParams.get("mine") === "true") {
     const session = await getSellerSession(request);
@@ -46,36 +58,25 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    const user = await AuthUserModel.findOne({
+      id: session.user.id,
+      role: "seller",
+    })
+      .select("name shopName shopAddress shopCategories shopImage")
+      .lean();
+
     return NextResponse.json({
-      profile: {
-        shopName: session.user.shopName ?? "",
-        ownerName: session.user.name ?? "",
-        shopAddress: session.user.shopAddress ?? "",
-        categories: session.user.shopCategories ?? [],
-        brandingImageUrl: session.user.shopImage ?? "",
-      },
+      profile: mapSellerProfile(user),
     });
   }
 
-  const db = await getDb();
-  const users = await db
-    .collection("user")
-    .find({
-      role: "seller",
-      profileCompleted: true,
-    })
-    .project({
-      _id: 0,
-      id: 1,
-      name: 1,
-      phone: 1,
-      shopName: 1,
-      shopAddress: 1,
-      shopCategories: 1,
-      shopImage: 1,
-    })
+  const users = await AuthUserModel.find({
+    role: "seller",
+    profileCompleted: true,
+  })
+    .select("id name phone shopName shopAddress shopCategories shopImage -_id")
     .limit(50)
-    .toArray();
+    .lean();
 
   return NextResponse.json({
     shops: users,
@@ -84,7 +85,6 @@ export async function GET(request: NextRequest) {
 // Create Shop
 export async function POST(request: NextRequest) {
   try {
-    const auth = await getAuth();
     const session = await getSellerSession(request);
 
     if (!session) {
@@ -97,17 +97,38 @@ export async function POST(request: NextRequest) {
     }
 
     const body = shopProfileSchema.parse(await request.json());
-    await auth.api.updateUser({
-      headers: request.headers,
-      body: {
-        name: body.ownerName,
-        shopName: body.shopName,
-        shopAddress: body.shopAddress,
-        shopCategories: body.categories,
-        shopImage: body.brandingImageUrl || null,
-        profileCompleted: true,
+    await dbConnect();
+    const updatedUser = await AuthUserModel.findOneAndUpdate(
+      {
+        id: session.user.id,
+        role: "seller",
       },
-    });
+      {
+        $set: {
+          name: body.ownerName,
+          shopName: body.shopName,
+          shopAddress: body.shopAddress,
+          shopCategories: body.categories,
+          shopImage: body.brandingImageUrl || null,
+          profileCompleted: true,
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
+    if (!updatedUser) {
+      return NextResponse.json(
+        {
+          message: "Seller account not found",
+        },
+        {
+          status: 404,
+        },
+      );
+    }
 
     return NextResponse.json({
       success: true,
@@ -128,7 +149,6 @@ export async function POST(request: NextRequest) {
 export const PUT = POST;
 // DELETE Shop
 export async function DELETE(request: NextRequest) {
-  const auth = await getAuth();
   const session = await getSellerSession(request);
 
   if (!session) {
@@ -140,16 +160,37 @@ export async function DELETE(request: NextRequest) {
     );
   }
 
-  await auth.api.updateUser({
-    headers: request.headers,
-    body: {
-      shopName: null,
-      shopAddress: null,
-      shopCategories: [],
-      shopImage: null,
-      profileCompleted: false,
+  await dbConnect();
+  const updatedUser = await AuthUserModel.findOneAndUpdate(
+    {
+      id: session.user.id,
+      role: "seller",
     },
-  });
+    {
+      $set: {
+        shopName: null,
+        shopAddress: null,
+        shopCategories: [],
+        shopImage: null,
+        profileCompleted: false,
+      },
+    },
+    {
+      new: true,
+      runValidators: true,
+    },
+  );
+
+  if (!updatedUser) {
+    return NextResponse.json(
+      {
+        message: "Seller account not found",
+      },
+      {
+        status: 404,
+      },
+    );
+  }
 
   return NextResponse.json({
     success: true,

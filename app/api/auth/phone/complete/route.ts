@@ -2,7 +2,8 @@ import { APIError, isAPIError } from "better-auth/api";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod/v3";
 
-import { getDb } from "@/db";
+import { dbConnect } from "@/db";
+import { AuthUserModel } from "@/db/schemas";
 import { getAuth } from "@/lib/auth";
 import {
   applyAuthResponseHeaders,
@@ -19,7 +20,7 @@ const completePhoneAuthSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
-    const [db, auth] = await Promise.all([getDb(), getAuth()]);
+    const [auth] = await Promise.all([getAuth(), dbConnect()]);
     const body = completePhoneAuthSchema.parse(await request.json());
     const role = uiRoleToAuthRole(body.role);
     const { phoneNumber } = await verifyFirebaseIdToken(body.idToken);
@@ -28,10 +29,11 @@ export async function POST(request: NextRequest) {
       role,
     );
 
-    const users = db.collection("user");
-    const existingUser = await users.findOne<{ profileCompleted?: boolean }>({
+    const existingUser = await AuthUserModel.findOne({
       email,
-    });
+    })
+      .select("id profileCompleted role")
+      .lean();
 
     const authResponse = existingUser
       ? await auth.api.signInEmail({
@@ -70,7 +72,6 @@ export async function POST(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.log(error ,"error")
     if (isAPIError(error)) {
       return NextResponse.json(
         {

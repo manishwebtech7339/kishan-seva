@@ -1,7 +1,11 @@
+import { dbConnect } from "@/db";
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 
-import { getClient, getDb } from "@/db";
+const client = await dbConnect().then((mongoose) =>
+  mongoose.connection.getClient(),
+);
+const db = client.db();
 
 export type AuthUser = {
   id: string;
@@ -69,7 +73,6 @@ export async function getAuth(): Promise<AuthInstance> {
   const authPromise: Promise<unknown> =
     global._betterAuthPromise ??
     (async () => {
-      const [db, client] = await Promise.all([getDb(), getClient()]);
 
       return betterAuth({
         database: mongodbAdapter(db, {
