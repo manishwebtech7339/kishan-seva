@@ -38,11 +38,11 @@ import {
 } from "@/lib/formSchemas";
 import { firebaseAuth } from "@/lib/firebase";
 
-type AuthRole = "farmer" | "shop";
+type AuthIntent = "get-started" | "login";
 
 const OTP_RESEND_SECONDS = 60;
 
-export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
+export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
   const t = useTranslations("AuthPhone");
   const v = useTranslations("AuthPhone.validation");
   const router = useRouter();
@@ -52,7 +52,7 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
   const [confirmationResult, setConfirmationResult] =
     useState<ConfirmationResult | null>(null);
   const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
-  const recaptchaContainerId = `${role}-otp-recaptcha`;
+  const recaptchaContainerId = `${intent}-otp-recaptcha`;
 
   const schema = useMemo(() => createPhoneAuthSchema(v), [v]);
   const {
@@ -154,7 +154,6 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
         },
         body: JSON.stringify({
           idToken,
-          role,
         }),
       });
 
@@ -208,8 +207,9 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
     <MobileContainer>
       <>
         <div className="mb-7 text-center">
-          <Badge className="mb-6">{t(`${role}.badge`)}</Badge>
-          <h1>{t("common.title")}</h1>
+          <Badge className="mb-6">{t(`${intent}.badge`)}</Badge>
+          <h1>{t(`${intent}.title`)}</h1>
+          <p className="mt-3 text-muted-foreground">{t(`${intent}.intro`)}</p>
         </div>
 
         <form
@@ -269,7 +269,7 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
               />
             </span>
             <p className="text-xs font-medium text-muted-foreground">
-              {t(`${role}.helper`)}
+              {t(`${intent}.helper`)}
             </p>
           </div>
 
@@ -291,9 +291,9 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
 
         <div className="mt-10 flex items-center overflow-hidden rounded-md bg-muted">
           <div className="flex-1 px-5 py-5">
-            <h2 className="text-base">{t(`${role}.cardTitle`)}</h2>
+            <h2 className="text-base">{t(`${intent}.cardTitle`)}</h2>
             <p className="mt-2 text-xs font-medium text-muted-foreground">
-              {t(`${role}.cardText`)}
+              {t(`${intent}.cardText`)}
             </p>
           </div>
           <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-l-md">
@@ -308,15 +308,17 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
           </div>
         </div>
 
-        <div className="mt-10 flex items-center justify-center gap-5 text-xs font-black text-muted-foreground">
-          <Link href="/auth/start" className="text-primary">
-            {t("common.helpCenter")}
+        <p className="mt-8 text-center text-xs font-medium text-muted-foreground">
+          {t(`${intent}.alternatePrompt`)}{" "}
+          <Link
+            href={intent === "login" ? "/auth/phone" : "/auth/phone?intent=login"}
+            className="font-black text-primary"
+          >
+            {t(`${intent}.alternateAction`)}
           </Link>
-          <span className="h-4 w-px bg-border" />
-          <Link href="/auth/start">{t("common.privacy")}</Link>
-        </div>
+        </p>
 
-        <p className="mt-7 text-center text-[11px] font-medium text-muted-foreground">
+        <p className="mt-3 text-center text-[11px] font-medium text-muted-foreground">
           {t("common.terms")}
         </p>
 

@@ -1,19 +1,7 @@
 import { createHash } from "crypto";
 import { NextResponse } from "next/server";
 
-export const authRoleValues = ["farmer", "seller"] as const;
-export type AuthRole = (typeof authRoleValues)[number];
-
-export const uiRoleValues = ["farmer", "shop"] as const;
-export type UiRole = (typeof uiRoleValues)[number];
-
-export function uiRoleToAuthRole(role: UiRole): AuthRole {
-  return role === "shop" ? "seller" : "farmer";
-}
-
-export function authRoleToUiRole(role: AuthRole): UiRole {
-  return role === "seller" ? "shop" : "farmer";
-}
+const DEMO_AUTH_EMAIL_DOMAIN = "phone.kishanseva.local";
 
 export function normalizePhoneNumber(input: string) {
   const digits = input.replace(/\D/g, "");
@@ -33,13 +21,13 @@ export function normalizePhoneNumber(input: string) {
   throw new Error("Invalid phone number");
 }
 
-export function getAuthIdentityFromPhone(phoneNumber: string, role: AuthRole) {
+export function getAuthIdentityFromPhone(phoneNumber: string) {
   const normalizedPhone = normalizePhoneNumber(phoneNumber);
   const localPhone = normalizedPhone.replace(/\D/g, "");
-  const email = `${role}.${localPhone}@phone.kishanseva.local`;
+  const email = `user.${localPhone}@${DEMO_AUTH_EMAIL_DOMAIN}`;
   const secret = process.env.BETTER_AUTH_SECRET ?? "kishan-seva-auth";
   const password = createHash("sha256")
-    .update(`${secret}:${role}:${localPhone}`)
+    .update(`${secret}:${localPhone}`)
     .digest("hex");
 
   return {
@@ -47,6 +35,24 @@ export function getAuthIdentityFromPhone(phoneNumber: string, role: AuthRole) {
     password,
     normalizedPhone,
   };
+}
+
+export function isDemoAuthEmail(email?: string | null) {
+  return Boolean(
+    email?.trim().toLowerCase().endsWith(`@${DEMO_AUTH_EMAIL_DOMAIN}`),
+  );
+}
+
+export function getVisibleAccountEmail(input: {
+  email?: string | null;
+  contactEmail?: string | null;
+}) {
+  const email = input.email?.trim().toLowerCase() ?? "";
+  if (email && !isDemoAuthEmail(email)) {
+    return email;
+  }
+
+  return input.contactEmail?.trim().toLowerCase() ?? "";
 }
 
 export function applyAuthResponseHeaders(

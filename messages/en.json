@@ -8,42 +8,56 @@
   },
   "Home": {
     "title": "Kishan Seva",
-    "tagline": "Your smart farming assistant",
+    "tagline": "Farmer-first tools with optional shop support",
     "heroImageAlt": "Green farm field at sunrise",
     "liveYieldLabel": "Live yield",
     "liveYieldValue": "+12.5%",
     "getStarted": "Get Started",
-    "trustedBy": "Trusted by 2M+ farmers",
+    "trustedBy": "Built for practical, low-friction daily use",
     "authenticated": {
       "readyBadge": "Account ready",
       "title": "Welcome, {name}",
-      "sellerSummary": "Your seller account is active and ready for products, orders, and farmer connections.",
-      "farmerSummary": "Your farmer account is active and ready for records, weather, and marketplace tools.",
+      "summary": "Your phone account is active. Start with your farmer profile and daily tools, then add shops whenever you need them.",
       "phoneLabel": "Phone",
-      "roleLabel": "Role",
-      "sellerRole": "Seller",
-      "farmerRole": "Farmer",
+      "addressLabel": "Address",
       "signOut": "Sign out",
-      "signingOut": "Signing out..."
+      "signingOut": "Signing out...",
+      "profileCard": {
+        "title": "Farmer profile",
+        "description": "Keep your name, account email, and local address ready for farmer-focused features.",
+        "cta": "Review profile"
+      },
+      "shopCard": {
+        "title": "My shops",
+        "hasShops": "You currently manage {count} shops in this account.",
+        "noShops": "No shops added yet. You can still use the app and add shops later.",
+        "emptyTitle": "Add your first shop",
+        "emptyDescription": "Each shop gets its own details, categories, and branding image.",
+        "addCta": "Add shop",
+        "manageCta": "Manage shops"
+      },
+      "farmerCard": {
+        "title": "Farmer tools",
+        "description": "This account is designed to start with the farmer journey first. We can grow this next with transactions, weather, and crop support.",
+        "cta": "Continue farmer setup"
+      }
     }
   },
   "AuthStart": {
-    "badge": "Step 01: Identity",
-    "titleBefore": "Who",
-    "titleAccent": "are",
-    "titleAfter": "you?",
-    "description": "Select your role to personalize your journey through the Digital Harvest. Your tools will adapt to your needs.",
-    "farmerType": "Producer",
-    "farmerTitle": "I am a Farmer",
-    "farmerDescription": "List your crops, check weather updates, and manage your farm ledger efficiently.",
-    "shopType": "Marketplace",
-    "shopTitle": "I am a Seller",
-    "shopDescription": "Browse wholesale produce, connect with farmers, and manage your inventory.",
-    "helpText": "Need help choosing? Visit our guide"
+    "badge": "Phone-only access",
+    "titleBefore": "One",
+    "titleAccent": "account",
+    "titleAfter": "for every farmer",
+    "description": "Start with your phone number, finish your farmer profile, and add shops later only if you need them.",
+    "featureBadge": "Simple setup",
+    "featureTitle": "Farmer-first setup with optional shops",
+    "featureDescription": "A single account can manage your farmer details first, then one or more local shops when the time is right.",
+    "getStarted": "Get Started",
+    "login": "Login",
+    "helpText": "Phone OTP keeps access simple and secure"
   },
   "AuthPhone": {
     "common": {
-      "title": "Start with Phone",
       "phoneLabel": "Phone number",
       "phonePlaceholder": "Phone number",
       "sendOtp": "Send OTP",
@@ -51,8 +65,6 @@
       "otpSent": "OTP sent successfully.",
       "sendOtpFailed": "Unable to send OTP right now.",
       "unavailable": "Phone verification is not available right now.",
-      "helpCenter": "Help Center",
-      "privacy": "Privacy",
       "terms": "By continuing, you agree to our Terms of Service.",
       "farmImageAlt": "Green farm field"
     },
@@ -78,84 +90,87 @@
       "completeFailed": "We could not complete sign in. Please try again.",
       "resendFailed": "We could not resend the OTP. Please try again."
     },
-    "farmer": {
-      "badge": "Farmer access",
-      "helper": "We'll send a 6-digit OTP to verify your account.",
-      "cardTitle": "Empowering Farmers",
-      "cardText": "Access real-time market data and weather insights."
+    "get-started": {
+      "badge": "New account setup",
+      "title": "Start with your phone",
+      "intro": "We will verify your number first, then guide you through a short profile setup.",
+      "helper": "Use the same phone number whenever you come back.",
+      "cardTitle": "Step-by-step onboarding",
+      "cardText": "Phone verification first, then your farmer profile. Shops stay available as an optional next step.",
+      "alternatePrompt": "Already have an account?",
+      "alternateAction": "Login"
     },
-    "shop": {
-      "badge": "Shop access",
-      "helper": "We'll send a 6-digit OTP to activate your shop.",
-      "cardTitle": "Grow Your Shop",
-      "cardText": "Manage products, orders, and farmer connections."
+    "login": {
+      "badge": "Welcome back",
+      "title": "Login with phone",
+      "intro": "Enter the phone number linked to your Kishan Seva account.",
+      "helper": "If this is your first time, you can still continue with the same OTP flow.",
+      "cardTitle": "No separate role login",
+      "cardText": "The same account keeps your farmer journey first and can also manage multiple shops.",
+      "alternatePrompt": "Need a new account?",
+      "alternateAction": "Get started"
     }
   },
   "AuthProfile": {
     "common": {
-      "brandName": "Kishan Seva",
-      "close": "Close",
       "loading": "Loading...",
-      "loadFailed": "Unable to load your profile right now.",
-      "saveFailed": "Unable to save your profile right now.",
+      "loadFailed": "Unable to load your details right now.",
+      "saveFailed": "Unable to save your details right now.",
       "saving": "Saving...",
-      "termsBefore": "By continuing, you agree to our",
-      "termsLink": "Kishan terms"
+      "removeImage": "Remove image",
+      "backHome": "Back to home"
     },
     "validation": {
       "required": "This field is required.",
       "minName": "Enter at least 2 characters.",
       "minShopName": "Enter at least 2 characters.",
-      "minAddress": "Enter a complete shop address.",
-      "selectCrop": "Choose your primary crop.",
-      "selectProductType": "Choose at least one product type."
+      "minAddress": "Enter a complete address.",
+      "invalidEmail": "Enter a valid email address.",
+      "selectProductType": "Choose at least one category."
     },
-    "farmer": {
-      "badge": "Step 03 / Welcome",
-      "titleBefore": "Complete Your",
-      "titleAccent": "Profile",
-      "intro": "Tell us where you farm so your tools stay useful.",
+    "account": {
+      "badge": "Profile details",
+      "badgeOnboarding": "Farmer setup",
+      "titleBefore": "Set up your",
+      "titleAccent": "farmer",
+      "titleAfter": "profile",
+      "intro": "These details help us personalize your account around you first, with village and local information ready for farmer features.",
+      "phoneLabel": "Verified phone",
+      "addressHelper": "Add your village, home, or farm address",
+      "emailHelper": "We will use this as your main account email if email login is added later.",
       "fields": {
         "fullName": "Full name",
-        "location": "Location",
-        "primaryCrop": "Primary crop"
+        "email": "Account email (optional)",
+        "address": "Address"
       },
       "placeholders": {
-        "fullName": "e.g. Samual Green",
-        "location": "e.g. Rampur, Anand"
+        "fullName": "e.g. Kishan Patel",
+        "email": "e.g. kishan@example.com",
+        "address": "Village, area, town, district"
       },
-      "crops": {
-        "wheat": "Wheat",
-        "rice": "Rice",
-        "corn": "Corn",
-        "other": "Other"
-      },
-      "harvestAlt": "Green farm rows",
-      "harvestText": "Your harvest, digitized.",
-      "submit": "Start farming",
-      "navLabel": "Farmer navigation",
-      "nav": {
-        "growing": "Growing",
-        "market": "Market",
-        "account": "Account"
-      }
+      "submit": "Save profile",
+      "submitOnboarding": "Finish setup",
+      "onboardingHelper": "Your farmer setup finishes here. You can add your first shop later from home."
     },
     "shop": {
-      "badge": "Join the digital harvest",
-      "titleBefore": "Register",
-      "titleAccent": "Your",
-      "titleAfter": "Shop",
-      "intro": "Share your premium agricultural goods with a community that values quality.",
+      "badge": "Shop details",
+      "badgeOnboarding": "Optional shop setup",
+      "titleBefore": "Add your first",
+      "titleAccent": "shop",
+      "titleAfter": "",
+      "intro": "Use this if you run a local business and want to manage it inside the same account.",
+      "introOnboarding": "This step is optional. Add your first shop now, or skip and do it later from home.",
+      "editTitle": "Edit your",
+      "editAccent": "shop",
+      "editIntro": "Update your shop information, categories, or branding image.",
       "fields": {
         "shopName": "Shop name",
-        "ownerName": "Owner name",
         "shopAddress": "Shop address",
-        "products": "What do you sell?"
+        "products": "What does this shop sell?"
       },
       "placeholders": {
-        "shopName": "e.g. The Green Sprout Co.",
-        "ownerName": "Your full name",
-        "shopAddress": "Street, City, Province"
+        "shopName": "e.g. Patel Agro Center",
+        "shopAddress": "Street, village, town, district"
       },
       "categories": {
         "seeds": "Seeds",
@@ -164,11 +179,26 @@
         "irrigation": "Irrigation"
       },
       "upload": {
-        "title": "Add Shop Branding",
+        "title": "Shop image",
         "helper": "Recommended size: 500x500px",
         "failed": "Unable to upload the shop image right now."
       },
-      "submit": "Open My Shop"
+      "submit": "Save shop",
+      "submitEdit": "Update shop",
+      "skipForNow": "Skip for now",
+      "backToShops": "Back to my shops"
+    }
+  },
+  "ShopManager": {
+    "badge": "Multiple shops",
+    "title": "My Shops",
+    "intro": "Manage all your shops from one phone-based account.",
+    "addShop": "Add another shop",
+    "editShop": "Edit shop",
+    "empty": {
+      "title": "No shops yet",
+      "description": "You can start with one shop and keep adding more whenever your business grows.",
+      "cta": "Create first shop"
     }
   }
 }

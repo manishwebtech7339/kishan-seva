@@ -1,10 +1,29 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  ArrowRight01Icon,
+  Shop,
+  Store04Icon,
+  UserIcon,
+} from "@hugeicons/core-free-icons";
 
 import SignOutButton from "@/components/shared/SignOutButton";
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
+import { AuthUserModel, ShopModel } from "@/db/schemas";
 
 export default async function HomePage() {
   let session = null;
@@ -19,50 +38,139 @@ export default async function HomePage() {
   if (!session?.user) {
     redirect("/auth/start");
   }
- 
-  const nextProfilePath =
-    session.user.role === "seller" ? "/auth/shop/profile" : "/auth/farmer/profile";
 
   if (!session.user.profileCompleted) {
-    redirect(nextProfilePath);
+    redirect("/profile?onboarding=true");
   }
+
+  await dbConnect();
+  const [user, shops] = await Promise.all([
+    AuthUserModel.findOne({
+      id: session.user.id,
+    })
+      .select("name phone address -_id")
+      .lean(),
+    ShopModel.find({
+      ownerId: session.user.id,
+    })
+      .sort({ updatedAt: -1, createdAt: -1 })
+      .limit(3)
+      .lean(),
+  ]);
 
   return (
     <MobileContainer>
-      <div className="flex min-h-svh flex-col justify-between gap-6 py-8">
+      <div className="flex min-h-svh flex-col gap-6 py-8">
         <div className="space-y-4">
           <Badge>{t("authenticated.readyBadge")}</Badge>
           <div className="space-y-2">
-            <h1>{t("authenticated.title", { name: session.user.name })}</h1>
-            <p className="text-muted-foreground">
-              {session.user.role === "seller"
-                ? t("authenticated.sellerSummary")
-                : t("authenticated.farmerSummary")}
-            </p>
+            <h1>{t("authenticated.title", { name: user?.name || session.user.phone })}</h1>
+            <p className="text-muted-foreground">{t("authenticated.summary")}</p>
           </div>
 
-          <div className="space-y-3">
-            <section className="rounded-md bg-muted p-4">
+          <div className="grid gap-3">
+            <section className="rounded-3xl bg-muted p-4">
               <small className="font-black uppercase text-muted-foreground">
                 {t("authenticated.phoneLabel")}
               </small>
-              <p className="mt-1 font-semibold">{session.user.phone}</p>
+              <p className="mt-1 font-semibold">{user?.phone ?? session.user.phone}</p>
             </section>
 
-            <section className="rounded-md bg-muted p-4">
-              <small className="font-black uppercase text-muted-foreground">
-                {t("authenticated.roleLabel")}
-              </small>
-              <p className="mt-1 font-semibold">
-                {session.user.role === "seller"
-                  ? t("authenticated.sellerRole")
-                  : t("authenticated.farmerRole")}
-              </p>
-            </section>
+            {user?.address ? (
+              <section className="rounded-3xl bg-muted p-4">
+                <small className="font-black uppercase text-muted-foreground">
+                  {t("authenticated.addressLabel")}
+                </small>
+                <p className="mt-1 font-semibold">{user.address}</p>
+              </section>
+            ) : null}
           </div>
         </div>
 
-        <SignOutButton />
+        <div className="grid gap-4">
+          <Card className="rounded-[2rem] bg-primary/5">
+            <CardHeader>
+              <div className="grid size-12 place-content-center rounded-2xl bg-primary text-primary-foreground">
+                <HugeiconsIcon icon={UserIcon} size={22} />
+              </div>
+              <CardTitle>{t("authenticated.profileCard.title")}</CardTitle>
+              <CardDescription>{t("authenticated.profileCard.description")}</CardDescription>
+            </CardHeader>
+            <CardFooter>
+              <Button asChild className="w-full">
+                <Link href="/profile">
+                  {t("authenticated.profileCard.cta")}
+                  <HugeiconsIcon icon={ArrowRight01Icon} className="ml-2" />
+                </Link>
+              </Button>
+            </CardFooter>
+          </Card>
+
+          <Card className="rounded-[2rem]">
+            <CardHeader>
+              <CardTitle>{t("authenticated.farmerCard.title")}</CardTitle>
+              <CardDescription>{t("authenticated.farmerCard.description")}</CardDescription>
+            </CardHeader>
+            <CardFooter>
+              <Button asChild variant="outline" className="w-full">
+                <Link href="/profile">{t("authenticated.farmerCard.cta")}</Link>
+              </Button>
+            </CardFooter>
+          </Card>
+
+          <Card className="rounded-[2rem] bg-secondary/20">
+            <CardHeader>
+              <div className="grid size-12 place-content-center rounded-2xl bg-secondary text-secondary-foreground">
+                <HugeiconsIcon icon={Shop} size={22} />
+              </div>
+              <CardTitle>{t("authenticated.shopCard.title")}</CardTitle>
+              <CardDescription>
+                {shops.length > 0
+                  ? t("authenticated.shopCard.hasShops", { count: shops.length })
+                  : t("authenticated.shopCard.noShops")}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {shops.length > 0 ? (
+                shops.map((shop) => (
+                  <div
+                    key={String(shop._id)}
+                    className="rounded-2xl bg-background/80 p-4 ring-1 ring-border"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="grid size-10 place-content-center rounded-2xl bg-primary/10 text-primary">
+                        <HugeiconsIcon icon={Store04Icon} size={18} />
+                      </span>
+                      <div>
+                        <p className="font-semibold">{shop.name}</p>
+                        <p className="text-xs text-muted-foreground">{shop.address}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="rounded-2xl bg-background/80 p-4 ring-1 ring-border">
+                  <p className="font-semibold">{t("authenticated.shopCard.emptyTitle")}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {t("authenticated.shopCard.emptyDescription")}
+                  </p>
+                </div>
+              )}
+            </CardContent>
+            <CardFooter className="gap-3">
+              <Button asChild className="flex-1">
+                <Link href="/my-shops/new">{t("authenticated.shopCard.addCta")}</Link>
+              </Button>
+              <Button asChild variant="outline" className="flex-1">
+                <Link href="/my-shops">{t("authenticated.shopCard.manageCta")}</Link>
+              </Button>
+            </CardFooter>
+          </Card>
+        </div>
+
+        <div className="mt-auto">
+          <SignOutButton />
+        </div>
       </div>
     </MobileContainer>
   );

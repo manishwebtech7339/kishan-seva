@@ -14,18 +14,22 @@ type TranslationFn = (
   options?: Record<string, string | number>,
 ) => string;
 
-export function createFarmerProfileSchema(t: TranslationFn) {
+export function createAccountProfileSchema(t: TranslationFn) {
   return z.object({
     fullName: commonFieldSchema(t).min(2, { message: t("minName") }),
-    location: commonFieldSchema(t).min(5, { message: t("minAddress") }),
-    primaryCrops: z.array(z.string()).min(1),
+    email: z
+      .string()
+      .trim()
+      .email({ message: t("invalidEmail") })
+      .optional()
+      .or(z.literal("")),
+    address: commonFieldSchema(t).min(5, { message: t("minAddress") }),
   });
 }
 
-export function createShopProfileSchema(t: TranslationFn) {
+export function createShopSchema(t: TranslationFn) {
   return z.object({
     shopName: commonFieldSchema(t).min(2, { message: t("minShopName") }),
-    ownerName: commonFieldSchema(t).min(2, { message: t("minName") }),
     shopAddress: commonFieldSchema(t).min(5, { message: t("minAddress") }),
     categories: z
       .array(
@@ -64,10 +68,10 @@ export type OtpVerificationFormValues = z.infer<
   ReturnType<typeof createOtpVerificationSchema>
 >;
 
-export type FarmerProfileFormValues = z.infer<
-  ReturnType<typeof createFarmerProfileSchema>
+export type AccountProfileFormValues = z.infer<
+  ReturnType<typeof createAccountProfileSchema>
 >;
 
-export type ShopProfileFormValues = z.infer<
-  ReturnType<typeof createShopProfileSchema>
+export type ShopFormValues = z.infer<
+  ReturnType<typeof createShopSchema>
 >;

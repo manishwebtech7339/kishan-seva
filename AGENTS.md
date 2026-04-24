@@ -8,7 +8,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## 📌 Project Overview
 
-**Kisan Seva** is a mobile-first Progressive Web App (PWA) for farmers and local sellers to manage transactions, access weather alerts, and connect via a simple marketplace.
+**Kisan Seva** is a mobile-first Progressive Web App (PWA) for farmers and local business owners to manage transactions, access weather alerts, and run one or more shops from a single account.
 
 ---
 
@@ -100,7 +100,7 @@ Translations MUST be divided **module-wise**, NOT one big file.
 
 ### shop.json
 
-* Seller/shop UI
+* Shop management UI
 * Product-related text
 
 ### weather.json
@@ -217,34 +217,33 @@ Do NOT break module structure
 
 ## 🔐 Authentication Rules (STRICT)
 
-### 1. Role-Based Identity
+### 1. Phone-Only Identity
 
 Each user is identified by:
 
 ```ts
-phone + role
+phone
 ```
 
 ### Allowed:
 
-* Same phone number can register as:
-
-  * Farmer ✅
-  * Shop/Seller ✅
+* One phone number = one user account ✅
+* One user account can use farmer features ✅
+* One user account can create and manage multiple shops ✅
 
 ### Not Allowed:
 
-* Same phone number cannot register twice with the SAME role ❌
+* Do NOT create separate farmer and seller accounts for the same phone ❌
+* Do NOT ask the user to choose a role during login or signup ❌
 
 ---
 
 ### Example:
 
-| Phone      | Role   | Allowed |
-| ---------- | ------ | ------- |
-| 9876543210 | Farmer | ✅       |
-| 9876543210 | Shop   | ✅       |
-| 9876543210 | Farmer | ❌       |
+| Phone      | Account Count | Allowed |
+| ---------- | ------------- | ------- |
+| 9876543210 | 1             | ✅       |
+| 9876543210 | 2             | ❌       |
 
 ---
 
@@ -252,38 +251,37 @@ phone + role
 
 ### Rules:
 
-* OTP verification is REQUIRED for ALL users:
-
-  * Farmer ✅
-  * Seller ✅
-
-* No account should be active without verification
+* OTP verification is REQUIRED for ALL users ✅
+* No account should be active without phone verification
+* Role-based verification logic must not exist
 
 ---
 
 ## OTP Flow
 
-1. User enters phone number + role
+1. User taps `Get Started` or `Login`
 
-2. System checks:
+2. User enters phone number only
 
-   * If (phone + role) exists → reject
-   * Else → continue
+3. System checks:
 
-3. Generate OTP:
+   * If user exists → continue login flow
+   * Else → create new user after successful verification
+
+4. Generate OTP:
 
 ```ts
 6-digit code
 ```
 
-4. Store in DB:
+5. Store in DB:
 
 * Hashed OTP
 * Expiry: 5–10 minutes
 
-5. Verify OTP:
+6. Verify OTP:
 
-* If valid → create account
+* If valid → create session
 * Set:
 
 ```ts
@@ -299,33 +297,81 @@ isPhoneVerified = true
 
 ---
 
+## Onboarding Flow (STRICT)
+
+After phone verification, the onboarding flow must be step-based and easy to follow:
+
+1. Basic profile setup
+2. Optional shop setup
+3. Finish and go to home
+
+### Step 1: Basic Profile Setup
+
+Collect basic details such as:
+
+* name
+* email (optional)
+* address
+* village / locality if needed
+
+### Step 2: Shop Setup (Optional)
+
+* User may add the first shop during onboarding
+* User may skip this step and add shops later
+* One user may create multiple shops
+
+### Start Screen Rules
+
+* Start screen must show:
+  * `Get Started`
+  * `Login`
+* Both flows use phone-based OTP authentication
+* Do NOT show farmer/shop role cards on the start screen
+
+---
+
 ## Database Design (Important)
 
-User must support multiple roles with same phone:
+The user account is the identity. Roles must not be used as separate account types.
 
-### Option 1 (Recommended):
-
-Separate records:
+### Recommended Structure
 
 ```ts
-{
-  phone: string,
-  role: "farmer" | "seller",
-  name: string,
-  isPhoneVerified: boolean
+User {
+  phone: string;
+  name: string;
+  email?: string;
+  address?: string;
+  isPhoneVerified: boolean;
+}
+
+FarmerProfile {
+  userId: string;
+  village?: string;
+  primaryCrops?: string[];
+}
+
+Shop {
+  ownerId: string;
+  name: string;
+  address: string;
+  categories: string[];
+  image?: string;
 }
 ```
 
-👉 This keeps logic simple and scalable
+👉 This keeps authentication simple and allows one account to use all product modules
 
 ---
 
 ## ❗ Important Constraints
 
 * NEVER allow login without OTP verification
-* ALWAYS check (phone + role) uniqueness
-* DO NOT merge roles into single record
-* DO NOT skip verification for any role
+* ALWAYS check phone uniqueness
+* DO NOT store shop profile fields directly on the auth user if the user can have multiple shops
+* DO NOT require a role to access the system
+* DO NOT create separate accounts for farmer and seller behavior
+* Multiple shops per user MUST be supported
 
 ---
 
@@ -394,7 +440,7 @@ components/
 app/
   home/
   (main)
-    (shops)/        # seller related routes
+    (shops)/        # shop management routes
     (farmers)/      # farmer related routes
   admin/          # admin related routes (don't creating right now)
   api/            # Follow the same rule as existing apis handing 
@@ -458,15 +504,20 @@ Use Redux Toolkit ONLY for:
 
 📦 Features to Implement
 1. Authentication Flow
-Signup form (role selection: farmer / shop)
-Login system
+Phone-only signup/login
 OTP-based phone verification
-2. OTP System
+Get Started + Login entry points
+2. Onboarding System
+Basic profile setup
+Optional first shop setup
+3. OTP System
 Generate 6-digit OTP
 Store OTP in MongoDB (hashed)
 Expiry: 5–10 minutes
 Resend OTP with cooldown (60 sec)
 Verify OTP endpoint
+4. Shop Management
+Allow one user to create and manage multiple shops
 
 (Use mock service OR Twilio-compatible structure)
 
@@ -479,16 +530,26 @@ Verify OTP endpoint
 ## User
 
 ```ts id="model1"
-role: "farmer" | "seller"
 name: string
 phone: string
+email?: string
+address?: string
+isPhoneVerified: boolean
+```
+
+## FarmerProfile
+
+```ts id="model-farmer"
+userId: string
 village?: string
+primaryCrops?: string[]
 ```
 
 ## Transaction
 
 ```ts id="model2"
-farmerId: string
+userId: string
+shopId?: string
 type: "income" | "expense"
 category: string
 amount: number
@@ -496,10 +557,20 @@ date: Date
 note?: string
 ```
 
+## Shop
+
+```ts id="model-shop"
+ownerId: string
+name: string
+address: string
+categories: string[]
+image?: string
+```
+
 ## Product
 
 ```ts id="model3"
-sellerId: string
+shopId: string
 name: string
 price: number
 description?: string
@@ -516,10 +587,17 @@ description?: string
 * Weather
 * Marketplace access
 
-## 🏪 Seller
+## 🏪 Shops
 
-* Shop profile
+* Multiple shop management
 * Product management
+
+## 👤 Account
+
+* Basic profile
+* Phone-based login
+* Optional farmer profile
+* Optional shop ownership
 
 ---
 
@@ -773,6 +851,13 @@ When working on this project:
    * Performance
    * Mobile usability
 
+5. Keep code and migrations clear:
+
+   * Refactor in understandable steps
+   * Remove obsolete role-based code when replacing it
+   * Do NOT keep dead code only for history
+   * Keep naming aligned with the new phone-only account model
+
 ---
 
 # 🚀 Development Phases
@@ -780,11 +865,13 @@ When working on this project:
 ## Phase 1
 
 * Auth
+* Unified onboarding
 * Farmer transactions
 
 ## Phase 2
 
-* Seller marketplace
+* Multi-shop management
+* Shop marketplace
 
 ## Phase 3
 

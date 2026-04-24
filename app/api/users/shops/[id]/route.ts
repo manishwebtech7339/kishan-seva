@@ -1,24 +1,50 @@
 import { NextRequest } from "next/server";
+import { z } from "zod/v3";
 
 import { dbConnect } from "@/db";
-import { AuthUserModel } from "@/db/schemas";
+import { checkSession } from "@/db/helper";
+import { ShopModel } from "@/db/schemas";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
 
-// GET Shop
+const shopProfileSchema = z.object({
+  shopName: z.string().trim().min(2),
+  shopAddress: z.string().trim().min(5),
+  categories: z.array(z.string()).min(1),
+  brandingImageUrl: z.string().trim().url().optional().or(z.literal("")),
+});
+
+function mapShop(shop: {
+  _id?: unknown;
+  name?: string | null;
+  address?: string | null;
+  categories?: string[] | null;
+  image?: string | null;
+}) {
+  return {
+    id: String(shop?._id ?? ""),
+    shopName: shop?.name ?? "",
+    shopAddress: shop?.address ?? "",
+    categories: shop?.categories ?? [],
+    brandingImageUrl: shop?.image ?? "",
+  };
+}
+
 export async function GET(
   _request: NextRequest,
   context: RouteContext<"/api/users/shops/[id]">,
 ) {
+  const session = await checkSession();
+
+  if (!session?.user) {
+    return errorResponse("Unauthorized", 401);
+  }
+
   const { id } = await context.params;
   await dbConnect();
-  const shop = await AuthUserModel.findOne(
-    {
-      id,
-      role: "seller",
-      profileCompleted: true,
-    },
-  )
-    .select("id name phone shopName shopAddress shopCategories shopImage -_id")
+  const shop = await ShopModel.findOne({
+    _id: id,
+    ownerId: session.user.id,
+  })
     .lean();
 
   if (!shop) {
@@ -26,6 +52,55 @@ export async function GET(
   }
 
   return successResponse({
-    shop,
+    shop: mapShop(shop),
   });
+}
+
+export async function PUT(
+  request: NextRequest,
+  context: RouteContext<"/api/users/shops/[id]">,
+) {
+  try {
+    const session = await checkSession();
+
+    if (!session?.user) {
+      return errorResponse("Unauthorized", 401);
+    }
+
+    const { id } = await context.params;
+    const body = shopProfileSchema.parse(await request.json());
+    await dbConnect();
+
+    const updatedShop = await ShopModel.findOneAndUpdate(
+      {
+        _id: id,
+        ownerId: session.user.id,
+      },
+      {
+        $set: {
+          name: body.shopName,
+          address: body.shopAddress,
+          categories: body.categories,
+          image: body.brandingImageUrl || null,
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+      },
+    ).lean();
+
+    if (!updatedShop) {
+      return errorResponse("Shop not found", 404);
+    }
+
+    return successResponse({
+      shop: mapShop(updatedShop),
+    });
+  } catch (error) {
+    return errorResponse(
+      error instanceof Error ? error.message : "Unable to update shop",
+      400,
+    );
+  }
 }

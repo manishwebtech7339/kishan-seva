@@ -2,11 +2,6 @@ import { dbConnect } from "@/db";
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 
-const client = await dbConnect().then((mongoose) =>
-  mongoose.connection.getClient(),
-);
-const db = client.db();
-
 export type AuthUser = {
   id: string;
   createdAt: Date;
@@ -15,15 +10,10 @@ export type AuthUser = {
   emailVerified: boolean;
   name: string;
   image?: string | null;
-  role: string;
   phone: string;
   profileCompleted: boolean;
-  location?: string;
-  primaryCrops?: string[];
-  shopName?: string;
-  shopAddress?: string;
-  shopCategories?: string[];
-  shopImage?: string | null;
+  contactEmail?: string | null;
+  address?: string | null;
 };
 
 export type AuthSession = {
@@ -51,9 +41,10 @@ export type AuthInstance = {
         email: string;
         password: string;
         name: string;
-        role: string;
         phone: string;
         profileCompleted: boolean;
+        contactEmail?: string | null;
+        address?: string | null;
       };
       headers: Headers;
       returnHeaders: true;
@@ -73,6 +64,10 @@ export async function getAuth(): Promise<AuthInstance> {
   const authPromise: Promise<unknown> =
     global._betterAuthPromise ??
     (async () => {
+      const client = await dbConnect().then((mongoose) =>
+        mongoose.connection.getClient(),
+      );
+      const db = client.db();
 
       return betterAuth({
         database: mongodbAdapter(db, {
@@ -83,11 +78,6 @@ export async function getAuth(): Promise<AuthInstance> {
         },
         user: {
           additionalFields: {
-            role: {
-              type: "string",
-              required: true,
-              returned: true,
-            },
             phone: {
               type: "string",
               required: true,
@@ -98,32 +88,12 @@ export async function getAuth(): Promise<AuthInstance> {
               returned: true,
               defaultValue: false,
             },
-            location: {
+            contactEmail: {
               type: "string",
               required: false,
               returned: true,
             },
-            primaryCrops: {
-              type: "string[]",
-              required: false,
-              returned: true,
-            },
-            shopName: {
-              type: "string",
-              required: false,
-              returned: true,
-            },
-            shopAddress: {
-              type: "string",
-              required: false,
-              returned: true,
-            },
-            shopCategories: {
-              type: "string[]",
-              required: false,
-              returned: true,
-            },
-            shopImage: {
+            address: {
               type: "string",
               required: false,
               returned: true,

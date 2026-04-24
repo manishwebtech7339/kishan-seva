@@ -32,11 +32,6 @@ const authUserSchema = new Schema(
       type: String,
       default: null,
     },
-    role: {
-      type: String,
-      enum: ["farmer", "seller"],
-      required: true,
-    },
     phone: {
       type: String,
       required: true,
@@ -46,31 +41,14 @@ const authUserSchema = new Schema(
       type: Boolean,
       default: false,
     },
-    location: {
+    contactEmail: {
       type: String,
       trim: true,
       default: null,
     },
-    primaryCrops: {
-      type: [String],
-      default: [],
-    },
-    shopName: {
+    address: {
       type: String,
       trim: true,
-      default: null,
-    },
-    shopAddress: {
-      type: String,
-      trim: true,
-      default: null,
-    },
-    shopCategories: {
-      type: [String],
-      default: [],
-    },
-    shopImage: {
-      type: String,
       default: null,
     },
     createdAt: {
@@ -114,3 +92,69 @@ export type AuthUserDocument = InferSchemaType<typeof authUserSchema>;
 export const AuthUserModel =
   (models.AuthUser as Model<AuthUserDocument> | undefined) ??
   model<AuthUserDocument>("AuthUser", authUserSchema, "user");
+
+const shopSchema = new Schema(
+  {
+    ownerId: {
+      type: String,
+      required: true,
+      trim: true,
+      index: true,
+    },
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    address: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    categories: {
+      type: [String],
+      default: [],
+    },
+    image: {
+      type: String,
+      default: null,
+    },
+    createdAt: {
+      type: Date,
+      default: Date.now,
+    },
+    updatedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  {
+    collection: "shops",
+    timestamps: false,
+    versionKey: false,
+  },
+);
+
+shopSchema.pre("findOneAndUpdate", function () {
+  const update = this.getUpdate();
+
+  if (!update || Array.isArray(update)) {
+    return;
+  }
+
+  if ("$set" in update && update.$set && typeof update.$set === "object") {
+    update.$set.updatedAt = new Date();
+    return;
+  }
+
+  this.setUpdate({
+    ...update,
+    updatedAt: new Date(),
+  });
+});
+
+export type ShopDocument = InferSchemaType<typeof shopSchema>;
+
+export const ShopModel =
+  (models.Shop as Model<ShopDocument> | undefined) ??
+  model<ShopDocument>("Shop", shopSchema, "shops");
