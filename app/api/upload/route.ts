@@ -1,31 +1,19 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 
-import { getAuth } from "@/lib/auth";
+import { checkSession } from "@/db/helper";
+import { errorResponse, successResponse } from "@/lib/common/api-response";
 
 export async function POST(request: NextRequest) {
-  const auth = await getAuth();
-  const session = await auth.api.getSession({
-    headers: request.headers,
-  });
+  const session = await checkSession();
 
   if (!session?.user) {
-    return NextResponse.json(
-      {
-        message: "Unauthorized",
-      },
-      { status: 401 },
-    );
+    return errorResponse("Unauthorized", 401);
   }
 
   const imageKitPrivateKey = process.env.IMAGEKIT_PRIVATE_KEY;
 
   if (!imageKitPrivateKey) {
-    return NextResponse.json(
-      {
-        message: "ImageKit is not configured",
-      },
-      { status: 500 },
-    );
+    return errorResponse("ImageKit is not configured", 500);
   }
 
   const formData = await request.formData();
@@ -33,12 +21,7 @@ export async function POST(request: NextRequest) {
   const folder = String(formData.get("folder") ?? "/kishan-seva");
 
   if (!(file instanceof File)) {
-    return NextResponse.json(
-      {
-        message: "Image file is required",
-      },
-      { status: 400 },
-    );
+    return errorResponse("Image file is required", 400);
   }
 
   const uploadData = new FormData();
@@ -67,18 +50,14 @@ export async function POST(request: NextRequest) {
   if (!uploadResponse.ok) {
     const errorText = await uploadResponse.text();
 
-    return NextResponse.json(
-      {
-        message: "Unable to upload image",
-        details: errorText,
-      },
-      { status: uploadResponse.status },
-    );
+    return errorResponse("Unable to upload image", uploadResponse.status, {
+      details: errorText,
+    });
   }
 
   const uploadedFile = await uploadResponse.json();
 
-  return NextResponse.json({
+  return successResponse({
     url: uploadedFile.url,
     fileId: uploadedFile.fileId,
     thumbnailUrl: uploadedFile.thumbnailUrl,

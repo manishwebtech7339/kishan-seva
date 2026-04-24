@@ -1,6 +1,5 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Shop, Tractor } from "@hugeicons/core-free-icons";
-import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -8,16 +7,13 @@ import { redirect } from "next/navigation";
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
 import { Item, ItemContent } from "@/components/ui/item";
-import { getAuth } from "@/lib/auth";
+import { checkSession } from "@/db/helper";
 
 export default async function AuthStartPage() {
   let session = null;
 
   try {
-    const auth = await getAuth();
-    session = await auth.api.getSession({
-      headers: await headers(),
-    });
+    session = await checkSession();
   } catch {
     session = null;
   }

@@ -159,15 +159,15 @@ export default function AuthPhoneFlow({ role }: { role: AuthRole }) {
       });
 
       const data = (await response.json().catch(() => null)) as
-        | { message?: string; nextPath?: string }
+        | { message?: string; data?: { nextPath?: string } }
         | null;
 
-      if (!response.ok || !data?.nextPath) {
+      if (!response.ok || !data?.data?.nextPath) {
         throw new Error(data?.message || t("otp.completeFailed"));
       }
 
       await signOut(firebaseAuth);
-      router.push(data.nextPath);
+      router.push(data.data.nextPath);
       router.refresh();
     } catch (error) {
       toast.error(

@@ -1,10 +1,11 @@
 import { APIError, isAPIError } from "better-auth/api";
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { z } from "zod/v3";
 
 import { dbConnect } from "@/db";
 import { AuthUserModel } from "@/db/schemas";
 import { getAuth } from "@/lib/auth";
+import { errorResponse, successResponse } from "@/lib/common/api-response";
 import {
   applyAuthResponseHeaders,
   authRoleToUiRole,
@@ -63,7 +64,7 @@ export async function POST(request: NextRequest) {
           authResponse.response.user.role as "farmer" | "seller",
         )}/profile`;
 
-    const response = NextResponse.json({
+    const response = successResponse({
       nextPath,
       user: authResponse.response.user,
     });
@@ -73,35 +74,16 @@ export async function POST(request: NextRequest) {
     return response;
   } catch (error) {
     if (isAPIError(error)) {
-      return NextResponse.json(
-        {
-          message: error.message,
-        },
-        {
-          status: Number(error.status) || 400,
-        },
-      );
+      return errorResponse(error.message, Number(error.status) || 400);
     }
 
     if (error instanceof APIError) {
-      return NextResponse.json(
-        {
-          message: error.message,
-        },
-        {
-          status: Number(error.status) || 400,
-        },
-      );
+      return errorResponse(error.message, Number(error.status) || 400);
     }
 
-    return NextResponse.json(
-      {
-        message:
-          error instanceof Error ? error.message : "Unable to complete auth",
-      },
-      {
-        status: 400,
-      },
+    return errorResponse(
+      error instanceof Error ? error.message : "Unable to complete auth",
+      400,
     );
   }
 }

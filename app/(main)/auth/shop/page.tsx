@@ -1,20 +1,16 @@
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import AuthPhoneFlow from "@/components/shared/AuthPhoneFlow";
-import { getAuth } from "@/lib/auth";
+import { checkSession } from "@/db/helper";
 
 export default async function ShopAuthPage() {
   let session = null;
 
   try {
-    const auth = await getAuth();
-    session = await auth.api.getSession({
-      headers: await headers(),
-    });
+    session = await checkSession();
   } catch {
     session = null;
-  }console.log(session ,"session")
+  }
 
   if (session?.user) {
     redirect("/home");

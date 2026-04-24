@@ -40,7 +40,10 @@ import {
 import { cn } from "@/lib/utils";
 
 type FarmerProfileResponse = {
-  profile: FarmerProfileFormValues;
+  message: string;
+  data: {
+    profile: FarmerProfileFormValues;
+  };
 };
 
 export default function FarmerProfileSetupForm() {
@@ -91,11 +94,11 @@ export default function FarmerProfileSetupForm() {
         }
 
         reset({
-          fullName: data.profile.fullName || "",
-          location: data.profile.location || "",
+          fullName: data.data.profile.fullName || "",
+          location: data.data.profile.location || "",
           primaryCrops:
-            data.profile.primaryCrops?.length > 0
-              ? data.profile.primaryCrops
+            data.data.profile.primaryCrops?.length > 0
+              ? data.data.profile.primaryCrops
               : ["wheat"],
         });
       } catch (error) {

@@ -46,17 +46,23 @@ import { cn } from "@/lib/utils";
 type ShopCategory = (typeof shopCategoryValues)[number];
 
 type ShopProfileResponse = {
-  profile: {
-    shopName: string;
-    ownerName: string;
-    shopAddress: string;
-    categories: ShopCategory[];
-    brandingImageUrl: string;
+  message: string;
+  data: {
+    profile: {
+      shopName: string;
+      ownerName: string;
+      shopAddress: string;
+      categories: ShopCategory[];
+      brandingImageUrl: string;
+    };
   };
 };
 
 type UploadResponse = {
-  url: string;
+  message: string;
+  data: {
+    url: string;
+  };
 };
 
 export default function ShopProfileSetupForm() {
@@ -120,16 +126,16 @@ export default function ShopProfileSetupForm() {
         }
 
         reset({
-          shopName: data.profile.shopName || "",
-          ownerName: data.profile.ownerName || "",
-          shopAddress: data.profile.shopAddress || "",
+          shopName: data.data.profile.shopName || "",
+          ownerName: data.data.profile.ownerName || "",
+          shopAddress: data.data.profile.shopAddress || "",
           categories:
-            data.profile.categories?.length > 0
-              ? data.profile.categories
+            data.data.profile.categories?.length > 0
+              ? data.data.profile.categories
               : ["seeds"],
           brandingImage: undefined,
         });
-        setSavedImageUrl(data.profile.brandingImageUrl || "");
+        setSavedImageUrl(data.data.profile.brandingImageUrl || "");
       } catch (error) {
         toast.error(
           error instanceof Error ? error.message : t("common.loadFailed"),
@@ -178,14 +184,14 @@ export default function ShopProfileSetupForm() {
     });
 
     const data = (await response.json().catch(() => null)) as
-      | { message?: string; url?: string }
+      | { message?: string; data?: { url?: string } }
       | null;
 
-    if (!response.ok || !data?.url) {
+    if (!response.ok || !data?.data?.url) {
       throw new Error(data?.message || t("shop.upload.failed"));
     }
 
-    return (data as UploadResponse).url;
+    return (data as UploadResponse).data.url;
   }
 
   async function onSubmit(values: ShopProfileFormValues) {

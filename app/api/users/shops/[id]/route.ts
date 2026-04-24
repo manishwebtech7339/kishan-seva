@@ -1,8 +1,8 @@
 import { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
 
 import { dbConnect } from "@/db";
 import { AuthUserModel } from "@/db/schemas";
+import { errorResponse, successResponse } from "@/lib/common/api-response";
 
 // GET Shop
 export async function GET(
@@ -22,15 +22,10 @@ export async function GET(
     .lean();
 
   if (!shop) {
-    return NextResponse.json(
-      {
-        message: "Shop not found",
-      },
-      { status: 404 },
-    );
+    return errorResponse("Shop not found", 404);
   }
 
-  return NextResponse.json({
+  return successResponse({
     shop,
   });
 }
