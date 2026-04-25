@@ -4,13 +4,10 @@ import AccountProfileForm from "@/components/shared/AccountProfileForm";
 import { checkSession } from "@/db/helper";
 
 export default async function ProfilePage() {
-  let session = null;
+  
 
-  try {
-    session = await checkSession();
-  } catch {
-    session = null;
-  }
+  const session = await checkSession();
+  
 
   if (!session?.user) {
     redirect("/");

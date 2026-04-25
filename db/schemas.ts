@@ -1,59 +1,4 @@
-import {
-  model,
-  models,
-  Schema,
-  type InferSchemaType,
-  type Model,
-} from "mongoose";
-
-const authUserSchema = new Schema(
-  {
-    id: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    name: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    email: {
-      type: String,
-      required: true,
-      trim: true,
-      lowercase: true,
-    },
-    emailVerified: {
-      type: Boolean,
-      default: false,
-    },
-    image: {
-      type: String,
-      default: null,
-    },
-    phone: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    address: {
-      type: String,
-      default: null,
-      trim: true,
-    },
-  },
-  {
-    collection: "user",
-    timestamps: true,
-  },
-);
-
-export type AuthUserDocument = InferSchemaType<typeof authUserSchema>;
-
-export const AuthUserModel =
-  (models.AuthUser as Model<AuthUserDocument> | undefined) ??
-  model<AuthUserDocument>("AuthUser", authUserSchema, "user");
+import { model, models, Schema, type InferSchemaType, type Model } from "mongoose";
 
 const shopSchema = new Schema(
   {
@@ -81,7 +26,7 @@ const shopSchema = new Schema(
       default: null,
     },
   },
-  { 
+  {
     timestamps: true,
   },
 );

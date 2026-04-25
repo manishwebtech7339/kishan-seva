@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/card";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
-import { AuthUserModel, ShopModel } from "@/db/schemas";
+import { ShopModel } from "@/db/schemas";
 import { isUserProfileComplete } from "@/lib/common/auth";
 
 export default async function HomePage() {
@@ -41,21 +41,14 @@ export default async function HomePage() {
   }
 
   await dbConnect();
-  const [user, shops] = await Promise.all([
-    AuthUserModel.findOne({
-      id: session.user.id,
-    })
-      .select("name phone address -_id")
-      .lean(),
-    ShopModel.find({
+  const shops = await ShopModel.find({
       ownerId: session.user.id,
     })
       .sort({ updatedAt: -1, createdAt: -1 })
       .limit(3)
-      .lean(),
-  ]);
+      .lean();
 
-  if (!isUserProfileComplete(user ?? session.user)) {
+  if (!isUserProfileComplete(session.user)) {
     redirect("/profile?onboarding=true");
   }
 
@@ -65,7 +58,7 @@ export default async function HomePage() {
         <div className="space-y-4">
           <Badge>{t("authenticated.readyBadge")}</Badge>
           <div className="space-y-2">
-            <h1>{t("authenticated.title", { name: user?.name || session.user.phone })}</h1>
+            <h1>{t("authenticated.title", { name: session.user.name || session.user.phone })}</h1>
             <p className="text-muted-foreground">{t("authenticated.summary")}</p>
           </div>
 
@@ -74,15 +67,15 @@ export default async function HomePage() {
               <small className="font-black uppercase text-muted-foreground">
                 {t("authenticated.phoneLabel")}
               </small>
-              <p className="mt-1 font-semibold">{user?.phone ?? session.user.phone}</p>
+              <p className="mt-1 font-semibold">{session.user.phone}</p>
             </section>
 
-            {user?.address ? (
+            {session.user.address ? (
               <section className="rounded-3xl bg-muted p-4">
                 <small className="font-black uppercase text-muted-foreground">
                   {t("authenticated.addressLabel")}
                 </small>
-                <p className="mt-1 font-semibold">{user.address}</p>
+                <p className="mt-1 font-semibold">{session.user.address}</p>
               </section>
             ) : null}
           </div>

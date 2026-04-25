@@ -1,10 +1,10 @@
 import { NextRequest } from "next/server";
 import { z } from "zod/v3";
 
-import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
-import { AuthUserModel } from "@/db/schemas";
+import { getAuth } from "@/lib/auth";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
+import { applyAuthResponseHeaders } from "@/lib/common/auth";
 
 const accountProfileSchema = z.object({
   fullName: z.string().trim().min(2),
@@ -18,18 +18,11 @@ export async function GET() {
     return errorResponse("Unauthorized", 401);
   }
 
-  await dbConnect();
-  const user = await AuthUserModel.findOne({
-    id: session.user.id,
-  })
-    .select("name phone address -_id")
-    .lean();
-
   return successResponse({
     profile: {
-      fullName: user?.name ?? "",
-      address: user?.address ?? "",
-      phone: user?.phone ?? session.user.phone,
+      fullName: session.user.name ?? "",
+      address: session.user.address ?? "",
+      phone: session.user.phone,
     },
   });
 }
@@ -43,21 +36,24 @@ export async function POST(request: NextRequest) {
     }
 
     const body = accountProfileSchema.parse(await request.json());
-    await dbConnect();
-
-    const updatedUser = await AuthUserModel.findOne({
-      id: session.user.id,
+    const auth = await getAuth();
+    const result = await auth.api.updateUser({
+      headers: request.headers,
+      body: {
+        name: body.fullName,
+        address: body.address,
+      },
+      returnHeaders: true,
     });
 
-    if (!updatedUser) {
-      return errorResponse("User account not found", 404);
+    if (!result.response.status) {
+      return errorResponse("Unable to save profile", 400);
     }
 
-    updatedUser.name = body.fullName;
-    updatedUser.address = body.address;
-    await updatedUser.save();
+    const response = successResponse();
+    applyAuthResponseHeaders(result.headers, response);
 
-    return successResponse();
+    return response;
   } catch (error) {
     return errorResponse(
       error instanceof Error ? error.message : "Unable to save profile",

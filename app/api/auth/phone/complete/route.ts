@@ -2,8 +2,6 @@ import { APIError, isAPIError } from "better-auth/api";
 import { NextRequest } from "next/server";
 import { z } from "zod/v3";
 
-import { dbConnect } from "@/db";
-import { AuthUserModel } from "@/db/schemas";
 import { getAuth } from "@/lib/auth";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
 import {
@@ -19,38 +17,46 @@ const completePhoneAuthSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
-    const [auth] = await Promise.all([getAuth(), dbConnect()]);
+    const auth = await getAuth();
     const body = completePhoneAuthSchema.parse(await request.json());
     const { phoneNumber } = await verifyFirebaseIdToken(body.idToken);
     const { email, password, normalizedPhone } =
       getAuthIdentityFromPhone(phoneNumber);
 
-    const existingUser = await AuthUserModel.findOne({
-      phone: normalizedPhone,
-    })
-      .select("email name phone address")
-      .lean();
+    let authResponse;
 
-    const authResponse = existingUser
-      ? await auth.api.signInEmail({
-          body: {
-            email: existingUser.email,
-            password,
-          },
-          headers: request.headers,
-          returnHeaders: true,
-        })
-      : await auth.api.signUpEmail({
-          body: {
-            email,
-            password,
-            name: normalizedPhone,
-            phone: normalizedPhone,
-            address: null,
-          },
-          headers: request.headers,
-          returnHeaders: true,
-        });
+    try {
+      authResponse = await auth.api.signInEmail({
+        body: {
+          email,
+          password,
+        },
+        headers: request.headers,
+        returnHeaders: true,
+      });
+    } catch (error) {
+      if (!isAPIError(error) && !(error instanceof APIError)) {
+        throw error;
+      }
+
+      const status = Number(error.status) || 400;
+
+      if (status !== 401 && status !== 404) {
+        throw error;
+      }
+
+      authResponse = await auth.api.signUpEmail({
+        body: {
+          email,
+          password,
+          name: normalizedPhone,
+          phone: normalizedPhone,
+          address: null,
+        },
+        headers: request.headers,
+        returnHeaders: true,
+      });
+    }
 
     const nextPath = getPostAuthRedirectPath(authResponse.response.user);
 

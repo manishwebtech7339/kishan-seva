@@ -48,7 +48,8 @@ export type AuthInstance = {
     updateUser(input: {
       headers: Headers;
       body: Record<string, unknown>;
-    }): Promise<{ status: boolean }>;
+      returnHeaders: true;
+    }): Promise<{ headers: Headers; response: { status: boolean } }>;
   };
 };
 

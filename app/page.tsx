@@ -12,24 +12,14 @@ import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
-import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
-import { AuthUserModel } from "@/db/schemas";
 import { getPostAuthRedirectPath } from "@/lib/common/auth";
 
 export default async function Home() {
   const session = await checkSession();
 
   if (session?.user) {
-    await dbConnect();
-
-    const user = await AuthUserModel.findOne({
-      id: session.user.id,
-    })
-      .select("name phone address -_id")
-      .lean();
-
-    redirect(getPostAuthRedirectPath(user ?? session.user));
+    redirect(getPostAuthRedirectPath(session.user));
   }
 
   const t = await getTranslations("AuthStart");
