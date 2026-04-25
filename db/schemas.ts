@@ -81,8 +81,7 @@ const shopSchema = new Schema(
       default: null,
     },
   },
-  {
-    collection: "shops",
+  { 
     timestamps: true,
   },
 );
@@ -91,4 +90,4 @@ export type ShopDocument = InferSchemaType<typeof shopSchema>;
 
 export const ShopModel =
   (models.Shop as Model<ShopDocument> | undefined) ??
-  model<ShopDocument>("Shop", shopSchema, "shops");
+  model<ShopDocument>("Shop", shopSchema);
