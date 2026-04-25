@@ -65,7 +65,7 @@ export async function getAuth(): Promise<AuthInstance> {
       const client = await dbConnect().then((mongoose) =>
         mongoose.connection.getClient(),
       );
-      const db = client.db();
+      const db = client.db(process.env.MONGODB_NAME);
 
       return betterAuth({
         database: mongodbAdapter(db, {

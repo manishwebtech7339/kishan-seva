@@ -27,7 +27,8 @@ export async function dbConnect() {
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
-      dbName: "development",
+      dbName: process.env.MONGODB_NAME,
+      serverSelectionTimeoutMS: 5000,
     };
     cached.promise = mongoose.connect(uri, opts).then((mongoose) => {
       return mongoose;

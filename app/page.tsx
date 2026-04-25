@@ -12,17 +12,16 @@ import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
-import { checkSession } from "@/db/helper";
+import { checkSession } from "@/db/helper"; 
+import { dbConnect } from "@/db";
 
 export default async function Home() {
-  let session = null;
+ 
+ 
+ await dbConnect()
 
-  try {
-    session = await checkSession();
-  } catch {
-    session = null;
-  }
-
+   const  session = await checkSession();
+ 
   if (session?.user) {
     redirect("/home");
   }
