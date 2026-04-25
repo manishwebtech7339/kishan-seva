@@ -22,30 +22,19 @@ export async function POST(request: NextRequest) {
     const { phoneNumber } = await verifyFirebaseIdToken(body.idToken);
     const { email, password, normalizedPhone } =
       getAuthIdentityFromPhone(phoneNumber);
+    const authContext = await auth.$context;
+    const existingUser = await authContext.internalAdapter.findUserByEmail(email);
 
-    let authResponse;
-
-    try {
-      authResponse = await auth.api.signInEmail({
+    const authResponse = existingUser?.user
+      ? await auth.api.signInEmail({
         body: {
           email,
           password,
         },
         headers: request.headers,
         returnHeaders: true,
-      });
-    } catch (error) {
-      if (!isAPIError(error) && !(error instanceof APIError)) {
-        throw error;
-      }
-
-      const status = Number(error.status) || 400;
-
-      if (status !== 401 && status !== 404) {
-        throw error;
-      }
-
-      authResponse = await auth.api.signUpEmail({
+      })
+      : await auth.api.signUpEmail({
         body: {
           email,
           password,
@@ -56,7 +45,6 @@ export async function POST(request: NextRequest) {
         headers: request.headers,
         returnHeaders: true,
       });
-    }
 
     const nextPath = getPostAuthRedirectPath(authResponse.response.user);
 

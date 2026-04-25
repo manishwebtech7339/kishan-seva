@@ -51,6 +51,13 @@ export type AuthInstance = {
       returnHeaders: true;
     }): Promise<{ headers: Headers; response: { status: boolean } }>;
   };
+  $context: Promise<{
+    internalAdapter: {
+      findUserByEmail(email: string): Promise<{
+        user: AuthUser;
+      } | null>;
+    };
+  }>;
 };
 
 declare global {
