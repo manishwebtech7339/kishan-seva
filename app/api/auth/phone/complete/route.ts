@@ -8,6 +8,7 @@ import { getAuth } from "@/lib/auth";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
 import {
   applyAuthResponseHeaders,
+  getPostAuthRedirectPath,
   getAuthIdentityFromPhone,
 } from "@/lib/common/auth";
 import { verifyFirebaseIdToken } from "@/lib/common/firebase-token";
@@ -27,7 +28,7 @@ export async function POST(request: NextRequest) {
     const existingUser = await AuthUserModel.findOne({
       phone: normalizedPhone,
     })
-      .select("email profileCompleted")
+      .select("email name phone address")
       .lean();
 
     const authResponse = existingUser
@@ -45,16 +46,13 @@ export async function POST(request: NextRequest) {
             password,
             name: normalizedPhone,
             phone: normalizedPhone,
-            profileCompleted: false,
             address: null,
           },
           headers: request.headers,
           returnHeaders: true,
         });
 
-    const nextPath = authResponse.response.user.profileCompleted
-      ? "/home"
-      : "/profile?onboarding=true";
+    const nextPath = getPostAuthRedirectPath(authResponse.response.user);
 
     const response = successResponse({
       nextPath,

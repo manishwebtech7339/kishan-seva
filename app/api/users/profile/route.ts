@@ -22,7 +22,7 @@ export async function GET() {
   const user = await AuthUserModel.findOne({
     id: session.user.id,
   })
-    .select("name phone address profileCompleted -_id")
+    .select("name phone address -_id")
     .lean();
 
   return successResponse({
@@ -30,7 +30,6 @@ export async function GET() {
       fullName: user?.name ?? "",
       address: user?.address ?? "",
       phone: user?.phone ?? session.user.phone,
-      profileCompleted: user?.profileCompleted ?? false,
     },
   });
 }
@@ -46,30 +45,19 @@ export async function POST(request: NextRequest) {
     const body = accountProfileSchema.parse(await request.json());
     await dbConnect();
 
-    const updatedUser = await AuthUserModel.findOneAndUpdate(
-      {
-        id: session.user.id,
-      },
-      {
-        $set: {
-          name: body.fullName,
-          address: body.address,
-          profileCompleted: true,
-        },
-      },
-      {
-        new: true,
-        runValidators: true,
-      },
-    );
+    const updatedUser = await AuthUserModel.findOne({
+      id: session.user.id,
+    });
 
     if (!updatedUser) {
       return errorResponse("User account not found", 404);
     }
 
-    return successResponse({
-      profileCompleted: true,
-    });
+    updatedUser.name = body.fullName;
+    updatedUser.address = body.address;
+    await updatedUser.save();
+
+    return successResponse();
   } catch (error) {
     return errorResponse(
       error instanceof Error ? error.message : "Unable to save profile",

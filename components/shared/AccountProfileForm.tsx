@@ -36,7 +36,6 @@ type AccountProfileResponse = {
       fullName: string;
       address: string;
       phone: string;
-      profileCompleted: boolean;
     };
   };
 };

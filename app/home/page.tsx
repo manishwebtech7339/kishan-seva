@@ -24,6 +24,7 @@ import {
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { AuthUserModel, ShopModel } from "@/db/schemas";
+import { isUserProfileComplete } from "@/lib/common/auth";
 
 export default async function HomePage() {
   let session = null;
@@ -37,10 +38,6 @@ export default async function HomePage() {
 
   if (!session?.user) {
     redirect("/");
-  }
-
-  if (!session.user.profileCompleted) {
-    redirect("/profile?onboarding=true");
   }
 
   await dbConnect();
@@ -57,6 +54,10 @@ export default async function HomePage() {
       .limit(3)
       .lean(),
   ]);
+
+  if (!isUserProfileComplete(user ?? session.user)) {
+    redirect("/profile?onboarding=true");
+  }
 
   return (
     <MobileContainer>

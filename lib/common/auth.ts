@@ -3,6 +3,12 @@ import { NextResponse } from "next/server";
 
 const DEMO_AUTH_EMAIL_DOMAIN = "phone.kishanseva.local";
 
+type BasicProfileUser = {
+  name?: string | null;
+  phone?: string | null;
+  address?: string | null;
+};
+
 export function normalizePhoneNumber(input: string) {
   const digits = input.replace(/\D/g, "");
 
@@ -35,6 +41,26 @@ export function getAuthIdentityFromPhone(phoneNumber: string) {
     password,
     normalizedPhone,
   };
+}
+
+export function isUserProfileComplete(user?: BasicProfileUser | null) {
+  if (!user) {
+    return false;
+  }
+
+  const name = user.name?.trim();
+  const phone = user.phone?.trim();
+  const address = user.address?.trim();
+
+  if (!name || !address) {
+    return false;
+  }
+
+  return !phone || name !== phone;
+}
+
+export function getPostAuthRedirectPath(user?: BasicProfileUser | null) {
+  return isUserProfileComplete(user) ? "/home" : "/profile?onboarding=true";
 }
 
 export function applyAuthResponseHeaders(

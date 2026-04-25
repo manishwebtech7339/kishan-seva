@@ -11,7 +11,6 @@ export type AuthUser = {
   name: string;
   image?: string | null;
   phone: string;
-  profileCompleted: boolean;
   address?: string | null;
 };
 
@@ -41,7 +40,6 @@ export type AuthInstance = {
         password: string;
         name: string;
         phone: string;
-        profileCompleted: boolean;
         address?: string | null;
       };
       headers: Headers;
@@ -80,11 +78,6 @@ export async function getAuth(): Promise<AuthInstance> {
               type: "string",
               required: true,
               returned: true,
-            },
-            profileCompleted: {
-              type: "boolean",
-              returned: true,
-              defaultValue: false,
             },
             address: {
               type: "string",

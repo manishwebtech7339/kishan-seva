@@ -37,50 +37,17 @@ const authUserSchema = new Schema(
       required: true,
       trim: true,
     },
-    profileCompleted: {
-      type: Boolean,
-      default: false,
-    },
     address: {
       type: String,
-      trim: true,
       default: null,
-    },
-    createdAt: {
-      type: Date,
-      default: Date.now,
-    },
-    updatedAt: {
-      type: Date,
-      default: Date.now,
+      trim: true,
     },
   },
   {
     collection: "user",
-    id: false,
-    strict: false,
-    timestamps: false,
-    versionKey: false,
+    timestamps: true,
   },
 );
-
-authUserSchema.pre("findOneAndUpdate", function () {
-  const update = this.getUpdate();
-
-  if (!update || Array.isArray(update)) {
-    return;
-  }
-
-  if ("$set" in update && update.$set && typeof update.$set === "object") {
-    update.$set.updatedAt = new Date();
-    return;
-  }
-
-  this.setUpdate({
-    ...update,
-    updatedAt: new Date(),
-  });
-});
 
 export type AuthUserDocument = InferSchemaType<typeof authUserSchema>;
 
@@ -94,7 +61,6 @@ const shopSchema = new Schema(
       type: String,
       required: true,
       trim: true,
-      index: true,
     },
     name: {
       type: String,
@@ -114,39 +80,12 @@ const shopSchema = new Schema(
       type: String,
       default: null,
     },
-    createdAt: {
-      type: Date,
-      default: Date.now,
-    },
-    updatedAt: {
-      type: Date,
-      default: Date.now,
-    },
   },
   {
     collection: "shops",
-    timestamps: false,
-    versionKey: false,
+    timestamps: true,
   },
 );
-
-shopSchema.pre("findOneAndUpdate", function () {
-  const update = this.getUpdate();
-
-  if (!update || Array.isArray(update)) {
-    return;
-  }
-
-  if ("$set" in update && update.$set && typeof update.$set === "object") {
-    update.$set.updatedAt = new Date();
-    return;
-  }
-
-  this.setUpdate({
-    ...update,
-    updatedAt: new Date(),
-  });
-});
 
 export type ShopDocument = InferSchemaType<typeof shopSchema>;
 

@@ -71,31 +71,23 @@ export async function PUT(
     const body = shopProfileSchema.parse(await request.json());
     await dbConnect();
 
-    const updatedShop = await ShopModel.findOneAndUpdate(
-      {
-        _id: id,
-        ownerId: session.user.id,
-      },
-      {
-        $set: {
-          name: body.shopName,
-          address: body.shopAddress,
-          categories: body.categories,
-          image: body.brandingImageUrl || null,
-        },
-      },
-      {
-        new: true,
-        runValidators: true,
-      },
-    ).lean();
+    const updatedShop = await ShopModel.findOne({
+      _id: id,
+      ownerId: session.user.id,
+    });
 
     if (!updatedShop) {
       return errorResponse("Shop not found", 404);
     }
 
+    updatedShop.name = body.shopName;
+    updatedShop.address = body.shopAddress;
+    updatedShop.categories = body.categories;
+    updatedShop.image = body.brandingImageUrl || null;
+    await updatedShop.save();
+
     return successResponse({
-      shop: mapShop(updatedShop),
+      shop: mapShop(updatedShop.toObject()),
     });
   } catch (error) {
     return errorResponse(
