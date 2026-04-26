@@ -5,11 +5,16 @@ import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ShopModel } from "@/db/schemas";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
+import {
+  shopCategoryValues,
+  type ShopDto,
+  type ShopResponseData,
+} from "@/lib/types";
 
 const shopProfileSchema = z.object({
   shopName: z.string().trim().min(2),
   shopAddress: z.string().trim().min(5),
-  categories: z.array(z.string()).min(1),
+  categories: z.array(z.enum(shopCategoryValues)).min(1),
   brandingImageUrl: z.string().trim().url().optional().or(z.literal("")),
 });
 
@@ -17,9 +22,9 @@ function mapShop(shop: {
   _id?: unknown;
   name?: string | null;
   address?: string | null;
-  categories?: string[] | null;
+  categories?: ShopDto["categories"] | null;
   image?: string | null;
-}) {
+}): ShopDto {
   return {
     id: String(shop?._id ?? ""),
     shopName: shop?.name ?? "",
@@ -51,7 +56,7 @@ export async function GET(
     return errorResponse("Shop not found", 404);
   }
 
-  return successResponse({
+  return successResponse<ShopResponseData>({
     shop: mapShop(shop),
   });
 }
@@ -86,7 +91,7 @@ export async function PUT(
     updatedShop.image = body.brandingImageUrl || null;
     await updatedShop.save();
 
-    return successResponse({
+    return successResponse<ShopResponseData>({
       shop: mapShop(updatedShop.toObject()),
     });
   } catch (error) {

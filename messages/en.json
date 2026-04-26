@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Kishan Kalyan",
+    "title": "Kisan Seva",
     "description": "Your smart farming assistant"
   },
   "LanguageSwitcher": {
@@ -19,6 +19,45 @@
     }
   },
   "Home": {
+    "dashboard": {
+      "welcome": "Welcome back",
+      "greeting": "Hello, {name}",
+      "greetingFallback": "Farmer",
+      "subtitle": "Track your farm and shop money from one place with a quick daily overview.",
+      "advisory": {
+        "eyebrow": "Advisory",
+        "defaultTitle": "Start with today's entries",
+        "defaultDescription": "Add your first income or expense entry to unlock a clearer view of your monthly progress.",
+        "warningTitle": "Expenses are running higher this month",
+        "warningDescription": "Review recent costs and record any missing income so your dashboard stays accurate.",
+        "successTitle": "This month is moving in the right direction",
+        "successDescription": "Income is covering expenses so far. Keep logging every transaction to maintain the trend."
+      },
+      "summary": {
+        "net": "Net profit/loss",
+        "period": "Based on this month's transactions",
+        "expense": "Total expenses",
+        "income": "Total income",
+        "statusProfit": "Profit",
+        "statusLoss": "Loss",
+        "statusNeutral": "No activity"
+      },
+      "quickActions": {
+        "title": "Quick Actions",
+        "addTransaction": "Add Transaction",
+        "manageShops": "My Shops",
+        "helperWithShops": "{count} shops ready for entries",
+        "helperWithoutShops": "You can add your first shop anytime"
+      },
+      "activity": {
+        "eyebrow": "Activity",
+        "title": "Recent Transactions",
+        "viewAll": "View Ledger",
+        "emptyTitle": "No transactions yet",
+        "emptyDescription": "Your latest income and expense entries will appear here once you start tracking them.",
+        "emptyCta": "Add transaction"
+      }
+    },
     "authenticated": {
       "readyBadge": "Account ready",
       "title": "Welcome, {name}",

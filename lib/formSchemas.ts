@@ -7,26 +7,28 @@ import {
   optionalTextFieldSchema,
   positiveAmountFieldSchema,
 } from "@/lib/formSchemaFunctions";
+import {
+  shopCategoryValues,
+  transactionCategoryValues,
+  transactionScopeValues,
+  transactionTypeValues,
+} from "@/lib/types";
 
-export const farmerCropValues = ["wheat", "rice", "corn", "other"] as const;
-export const shopCategoryValues = [
-  "seeds",
-  "fertilizer",
-  "tools",
-  "irrigation",
-] as const;
-export const transactionScopeValues = ["personal", "shop"] as const;
-export const transactionTypeValues = ["income", "expense"] as const;
-export const transactionCategoryValues = [
-  "seeds",
-  "fertilizer",
-  "food",
-  "medical",
-  "sale",
-  "diesel",
-  "repair",
-  "other",
-] as const;
+export {
+  farmerCropValues,
+  shopCategoryValues,
+  transactionCategoryValues,
+  transactionScopeValues,
+  transactionTypeValues,
+} from "@/lib/types";
+
+export type {
+  FarmerCrop,
+  ShopCategory,
+  TransactionCategory,
+  TransactionScope,
+  TransactionType,
+} from "@/lib/types";
 
 type TranslationFn = (
   key: string,

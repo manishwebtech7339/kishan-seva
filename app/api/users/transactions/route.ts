@@ -8,6 +8,7 @@ import {
   createTransactionSchema,
   type TransactionFormValues,
 } from "@/lib/formSchemas";
+import type { CreateTransactionResponseData } from "@/lib/types";
 
 const transactionServerMessages: Record<string, string> = {
   requiredScope: "Choose personal or shop.",
@@ -91,7 +92,7 @@ export async function POST(request: NextRequest) {
         : undefined,
     });
 
-    return successResponse(
+    return successResponse<CreateTransactionResponseData>(
       {
         transactionId: String(transaction._id),
       },

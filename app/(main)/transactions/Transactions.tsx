@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState, useTransition } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { format, isSameDay, isSameMonth, startOfDay, subDays } from "date-fns";
 import type { DateRange } from "react-day-picker";
 import { useTranslations } from "next-intl";
@@ -24,7 +24,6 @@ import {
 
 import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
-import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -50,17 +49,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { formatCurrency } from "@/lib/formatCurrency";
 import {
-  transactionCategoryValues,
-  transactionScopeValues,
-  transactionTypeValues,
-} from "@/lib/formSchemas";
+  type TransactionCategory,
+  type TransactionScope,
+  type TransactionType,
+} from "@/lib/types";
 import { cn } from "@/lib/utils";
 import MobileTopHeader from "@/components/shared/MobileTopHeader";
-
-type TransactionCategory = (typeof transactionCategoryValues)[number];
-type TransactionScope = (typeof transactionScopeValues)[number];
-type TransactionType = (typeof transactionTypeValues)[number];
 
 type TransactionHistoryItem = {
   id: string;
@@ -115,11 +111,6 @@ const categoryColorClasses: Record<TransactionCategory, string> = {
   other: "bg-sky-50 text-sky-600",
 };
 
-const amountFormatter = new Intl.NumberFormat("en-IN", {
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2,
-});
-
 function normalizeSearchValue(value: string) {
   return value.trim().toLowerCase();
 }
@@ -134,10 +125,6 @@ function isWithinSelectedRange(date: Date, range?: DateRange) {
   const to = startOfDay(range.to ?? range.from).getTime();
 
   return target >= Math.min(from, to) && target <= Math.max(from, to);
-}
-
-function formatCurrency(amount: number) {
-  return `₹${amountFormatter.format(amount)}`;
 }
 
 function getTransactionTitle(
@@ -392,7 +379,7 @@ export default function TransactionsHistoryView({
               {t("history.monthlyIncome")}
             </p>
             <p className="mt-2 text-2xl leading-none font-bold">
-              {formatCurrency(monthlySummary.income)}
+              {formatCurrency({ amount: monthlySummary.income })}
             </p>
           </section>
 
@@ -401,7 +388,7 @@ export default function TransactionsHistoryView({
               {t("history.monthlyExpense")}
             </p>
             <p className="mt-2 text-2xl leading-none font-bold">
-              {formatCurrency(monthlySummary.expense)}
+              {formatCurrency({ amount: monthlySummary.expense })}
             </p>
           </section>
         </div>
@@ -617,7 +604,7 @@ export default function TransactionsHistoryView({
                               )}
                             >
                               {isIncome ? "+" : "-"}
-                              {formatCurrency(transaction.amount)}656
+                              {formatCurrency({ amount: transaction.amount })}
                             </p>
                           </div>
                         </CardContent>
@@ -645,3 +632,4 @@ export default function TransactionsHistoryView({
     </MobileContainer>
   );
 }
+

@@ -5,6 +5,7 @@ import { checkSession } from "@/db/helper";
 import { getAuth } from "@/lib/auth";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
 import { applyAuthResponseHeaders } from "@/lib/common/auth";
+import type { AccountProfileResponseData } from "@/lib/types";
 
 const accountProfileSchema = z.object({
   fullName: z.string().trim().min(2),
@@ -18,7 +19,7 @@ export async function GET() {
     return errorResponse("Unauthorized", 401);
   }
 
-  return successResponse({
+  return successResponse<AccountProfileResponseData>({
     profile: {
       fullName: session.user.name ?? "",
       address: session.user.address ?? "",

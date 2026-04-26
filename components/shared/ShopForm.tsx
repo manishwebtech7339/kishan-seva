@@ -40,30 +40,15 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { createShopSchema, shopCategoryValues, type ShopFormValues } from "@/lib/formSchemas";
+import { createShopSchema, type ShopFormValues } from "@/lib/formSchemas";
+import {
+  defaultShopCategory,
+  shopCategoryValues,
+  type ShopApiResponse,
+  type ShopCategory,
+  type UploadApiResponse,
+} from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-type ShopCategory = (typeof shopCategoryValues)[number];
-
-type ShopResponse = {
-  message: string;
-  data: {
-    shop: {
-      id: string;
-      shopName: string;
-      shopAddress: string;
-      categories: ShopCategory[];
-      brandingImageUrl: string;
-    };
-  };
-};
-
-type UploadResponse = {
-  message: string;
-  data: {
-    url: string;
-  };
-};
 
 export default function ShopForm({ shopId }: { shopId?: string }) {
   const t = useTranslations("AuthProfile");
@@ -93,7 +78,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
     defaultValues: {
       shopName: "",
       shopAddress: "",
-      categories: ["seeds"],
+      categories: [defaultShopCategory],
       brandingImage: undefined,
     },
     mode: "onBlur",
@@ -130,7 +115,13 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
           throw new Error(t("common.loadFailed"));
         }
 
-        const data = (await response.json()) as ShopResponse;
+        const data = (await response.json().catch(() => null)) as
+          | ShopApiResponse
+          | null;
+
+        if (!data?.success) {
+          throw new Error(t("common.loadFailed"));
+        }
 
         if (!isActive) {
           return;
@@ -142,7 +133,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
           categories:
             data.data.shop.categories?.length > 0
               ? data.data.shop.categories
-              : ["seeds"],
+              : [defaultShopCategory],
           brandingImage: undefined,
         });
         setSavedImageUrl(data.data.shop.brandingImageUrl || "");
@@ -194,14 +185,14 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
     });
 
     const data = (await response.json().catch(() => null)) as
-      | { message?: string; data?: { url?: string } }
+      | UploadApiResponse
       | null;
 
-    if (!response.ok || !data?.data?.url) {
+    if (!response.ok || !data?.success || !data.data.url) {
       throw new Error(data?.message || t("shop.upload.failed"));
     }
 
-    return (data as UploadResponse).data.url;
+    return data.data.url;
   }
 
   async function onSubmit(values: ShopFormValues) {

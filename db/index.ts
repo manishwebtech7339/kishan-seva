@@ -161,7 +161,7 @@ export async function dbConnect() {
         const conn = await mongoose.connect(uri, opts);
         console.log("✅ Mongo connected (SRV)");
         return conn;
-      } catch (err) {
+      } catch {
         console.warn("⚠️ SRV failed, resolving manually...");
 
         const directUri = await buildDirectMongoUri(uri);

@@ -1,4 +1,10 @@
 import { model, models, Schema, type InferSchemaType, type Model } from "mongoose";
+import {
+  shopCategoryValues,
+  transactionCategoryValues,
+  transactionScopeValues,
+  transactionTypeValues,
+} from "@/lib/types";
 
 const shopSchema = new Schema(
   {
@@ -18,7 +24,12 @@ const shopSchema = new Schema(
       trim: true,
     },
     categories: {
-      type: [String],
+      type: [
+        {
+          type: String,
+          enum: shopCategoryValues,
+        },
+      ],
       default: [],
     },
     image: {
@@ -70,26 +81,17 @@ const transactionSchema = new Schema(
     },
     scope: {
       type: String,
-      enum: ["personal", "shop"],
+      enum: transactionScopeValues,
       required: true,
     },
     type: {
       type: String,
-      enum: ["income", "expense"],
+      enum: transactionTypeValues,
       required: true,
     },
     category: {
       type: String,
-      enum: [
-        "seeds",
-        "fertilizer",
-        "food",
-        "medical",
-        "sale",
-        "diesel",
-        "repair",
-        "other",
-      ],
+      enum: transactionCategoryValues,
       required: true,
     },
     amount: {

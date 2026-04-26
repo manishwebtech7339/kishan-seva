@@ -32,17 +32,7 @@ import {
   createAccountProfileSchema,
   type AccountProfileFormValues,
 } from "@/lib/formSchemas";
-
-type AccountProfileResponse = {
-  message: string;
-  data: {
-    profile: {
-      fullName: string;
-      address: string;
-      phone: string;
-    };
-  };
-};
+import type { AccountProfileApiResponse } from "@/lib/types";
 
 export default function AccountProfileForm({ phone }: { phone: string }) {
   const t = useTranslations("AuthProfile");
@@ -89,7 +79,13 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
           throw new Error(t("common.loadFailed"));
         }
 
-        const data = (await response.json()) as AccountProfileResponse;
+        const data = (await response.json().catch(() => null)) as
+          | AccountProfileApiResponse
+          | null;
+
+        if (!data?.success) {
+          throw new Error(t("common.loadFailed"));
+        }
 
         if (!isActive) {
           return;

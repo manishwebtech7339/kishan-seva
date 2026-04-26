@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 
 import { checkSession } from "@/db/helper";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
+import type { UploadResponseData } from "@/lib/types";
 
 export async function POST(request: NextRequest) {
   const session = await checkSession();
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
 
   const uploadedFile = await uploadResponse.json();
 
-  return successResponse({
+  return successResponse<UploadResponseData>({
     url: uploadedFile.url,
     fileId: uploadedFile.fileId,
     thumbnailUrl: uploadedFile.thumbnailUrl,

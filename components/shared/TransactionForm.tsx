@@ -48,27 +48,19 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import {
   createTransactionSchema,
-  transactionCategoryValues,
   type TransactionFormValues,
 } from "@/lib/formSchemas";
+import {
+  defaultTransactionCategory,
+  transactionCategoryValues,
+  type CreateTransactionApiResponse,
+  type TransactionCategory,
+} from "@/lib/types";
 
 type ShopOption = {
   id: string;
   name: string;
 };
-
-type TransactionRouteResponse = {
-  success?: boolean;
-  message?: string;
-  data?: {
-    transactionId?: string;
-  };
-  error?: {
-    fieldErrors?: Record<string, string[] | undefined>;
-  };
-};
-
-type TransactionCategory = (typeof transactionCategoryValues)[number];
 
 const categoryIcons: Record<TransactionCategory, typeof Plant01Icon> = {
   seeds: Plant01Icon,
@@ -90,7 +82,7 @@ function getDefaultValues() {
     scope: "personal",
     shopId: "",
     type: "expense",
-    category: "seeds",
+    category: defaultTransactionCategory,
     date: getTodayDateInput(),
     referenceName: "",
     referencePhone: "",
@@ -135,11 +127,14 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
     });
 
     const result = (await response.json().catch(() => null)) as
-      | TransactionRouteResponse
+      | CreateTransactionApiResponse
       | null;
 
     if (!response.ok || !result?.success) {
-      Object.entries(result?.error?.fieldErrors ?? {}).forEach(
+      const fieldErrors =
+        result?.success === false ? result.error?.fieldErrors : undefined;
+
+      Object.entries(fieldErrors ?? {}).forEach(
         ([fieldName, messages]) => {
           const message = messages?.[0];
 
