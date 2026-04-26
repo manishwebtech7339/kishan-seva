@@ -208,21 +208,21 @@ export default async function Home({
         />
       }
       bottomBar={<MobileBottomNavbar />}
-      contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/5 pb-5"
+      contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
     >
-      <div className="flex flex-1 flex-col gap-5">
+      <div className="flex flex-1 flex-col gap-8">
         <section className="space-y-2 px-1">
           <small className="font-black uppercase tracking-[0.18em] text-primary">
             {t("dashboard.welcome")}
           </small>
           <div className="space-y-2">
-            <h1 className="text-3xl">{t("dashboard.greeting", { name: greetingName })}</h1>
+            <h1>{t("dashboard.greeting", { name: greetingName })}</h1>
             <p className="text-muted-foreground">{t("dashboard.subtitle")}</p>
           </div>
         </section>
 
-        <Card className="rounded-[2rem] border border-border/70 bg-card/95 shadow-sm">
-          <CardContent className="flex items-start gap-4 pt-6">
+        <Card>
+          <CardContent className="flex items-start gap-4">
             <div
               className={cn(
                 "grid size-12 shrink-0 place-content-center rounded-2xl",
@@ -238,20 +238,22 @@ export default async function Home({
               <small className="font-black uppercase tracking-[0.16em]">
                 {t("dashboard.advisory.eyebrow")}
               </small>
-              <h2 className="text-lg">{advisory.title}</h2>
+              <h2 className="text-lg leading-tight">{advisory.title}</h2>
               <p className="text-muted-foreground">{advisory.description}</p>
             </div>
           </CardContent>
         </Card>
 
         <section className="space-y-3">
-          <Card className="rounded-[2rem] bg-card/95 shadow-sm">
-            <CardContent className="pt-6">
-              <small className="font-black uppercase tracking-[0.16em]">
+          <Card>
+            <CardContent>
+              <small className="font-semibold uppercase tracking-widest">
                 {t("dashboard.summary.net")}
               </small>
-              <div className="mt-3 flex items-center gap-3">
-                <h2 className="text-4xl">
+              <div className="mt-2 flex items-center gap-3">
+                <h2 className={cn("text-3xl" ,   netBalance < 0
+                      ? "text-destructive"
+                      : "text-primary" )}>
                   {formatCurrency({ amount: netBalance })}
                 </h2>
                 <Badge
@@ -271,30 +273,29 @@ export default async function Home({
                       : t("dashboard.summary.statusNeutral")}
                 </Badge>
               </div>
-              <p className="mt-2 text-muted-foreground">{t("dashboard.summary.period")}</p>
+              <p className="text-muted-foreground">{t("dashboard.summary.period")}</p>
             </CardContent>
           </Card>
 
-          <div className="grid grid-cols-2 gap-3">
-            <Card className="rounded-[1.75rem] bg-destructive/5 shadow-sm">
-              <CardContent className="pt-6">
-                <small className="font-black uppercase tracking-[0.16em]">
+          <div className="grid grid-cols-2 gap-3 mt-4">
+            <Card className="bg-muted shadow-none">
+              <CardContent >
+               <small className="font-semibold uppercase tracking-widest">
                   {t("dashboard.summary.expense")}
                 </small>
-                <p className="mt-2 text-2xl font-semibold text-destructive">
+                <h3 className="font-semibold text-destructive">
                   {formatCurrency({ amount: monthlyExpense })}
-                </p>
+                </h3>
               </CardContent>
             </Card>
-
-            <Card className="rounded-[1.75rem] bg-primary/5 shadow-sm">
-              <CardContent className="pt-6">
-                <small className="font-black uppercase tracking-[0.16em]">
+  <Card className="bg-muted shadow-none">
+              <CardContent >
+               <small className="font-semibold uppercase tracking-widest">
                   {t("dashboard.summary.income")}
                 </small>
-                <p className="mt-2 text-2xl font-semibold text-primary">
+               <h3 className="font-semibold text-primary">
                   {formatCurrency({ amount: monthlyIncome })}
-                </p>
+                </h3>
               </CardContent>
             </Card>
           </div>
@@ -308,15 +309,15 @@ export default async function Home({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <Button asChild className="h-12 justify-start rounded-full px-4">
+          <div className="grid grid-cols-[60%_1fr] gap-3">
+            <Button asChild >
               <Link href="/transactions/new">
                 <HugeiconsIcon icon={Add01Icon} size={18} />
                 {t("dashboard.quickActions.addTransaction")}
               </Link>
             </Button>
 
-            <Button asChild variant="outline" className="h-12 justify-start rounded-full px-4">
+            <Button asChild variant="outline">
               <Link href="/my-shops">
                 <HugeiconsIcon icon={Store04Icon} size={18} />
                 {t("dashboard.quickActions.manageShops")}
@@ -328,10 +329,10 @@ export default async function Home({
         <section className="flex flex-1 flex-col gap-3 px-1">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <small className="font-black uppercase tracking-[0.16em]">
+              <small className="text-primary uppercase tracking-widest font-medium">
                 {t("dashboard.activity.eyebrow")}
               </small>
-              <h2 className="mt-1 text-lg">{t("dashboard.activity.title")}</h2>
+              <h2 className="text-lg">{t("dashboard.activity.title")}</h2>
             </div>
 
             <Button asChild variant="link" className="h-auto px-0 text-sm">
@@ -340,7 +341,7 @@ export default async function Home({
           </div>
 
           {activityItems.length === 0 ? (
-            <Empty className="rounded-[2rem] border-border bg-card/90 px-6 py-10">
+            <Empty>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <HugeiconsIcon icon={TransactionHistoryIcon} />
@@ -368,11 +369,11 @@ export default async function Home({
                 const isIncome = transaction.type === "income";
 
                 return (
-                  <Card key={transaction.id} size="sm" className="rounded-[1.75rem] bg-card/95 shadow-sm">
+                  <Card key={transaction.id} size="sm">
                     <CardContent className="flex items-center gap-3">
                       <div
                         className={cn(
-                          "grid size-12 shrink-0 place-content-center rounded-2xl",
+                          "grid size-10 shrink-0 place-content-center rounded-2xl",
                           isIncome ? "bg-primary/10 text-primary" : "bg-secondary/30 text-secondary-foreground",
                         )}
                       >
@@ -380,10 +381,9 @@ export default async function Home({
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <h3 className="truncate text-base">{title}</h3>
-                        <p className="mt-1 truncate text-muted-foreground">{meta}</p>
-                        <small className="mt-2 block">
-                          {format(new Date(transaction.date), "dd MMM yyyy")} | {scopeLabel}
+                        <h4 className="truncate text-base">{title}</h4>
+                        <small className="block">
+                          {format(new Date(transaction.date), "dd MMM yyyy")} | {meta}
                         </small>
                       </div>
 
