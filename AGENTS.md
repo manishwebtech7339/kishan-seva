@@ -75,6 +75,25 @@ Onboarding -> Home
 }
 ```
 
+### Product
+```ts
+{
+  shopId: string,
+  ownerId: string,
+  name: string,
+  image?: string,
+  category: string,
+  price: number,
+  unit: string,
+  stockQuantity: number,
+  description?: string,
+  customFields?: {
+    name: string,
+    value: string
+  }[]
+}
+```
+
 ### Transaction
 ```ts
 {
@@ -247,7 +266,16 @@ Personal transactions (with reference)
 ```text
 Multi-shop management
 Shop transactions
-Basic products
+Products under each shop
+Each product should support:
+- name
+- image
+- category
+- price
+- unit
+- stock quantity
+- description
+- dynamic custom fields (name + value)
 ```
 
 ### Phase 3: Farmer Features
@@ -283,6 +311,8 @@ Use Zod + Mongoose validation
 Keep layouts mobile-first responsive
 Reuse components only when truly shared
 Keep page-specific UI in the page folder
+Keep products scoped under a shop, not as a top-level standalone owner feature
+Support dynamic product custom fields as name/value pairs
 ```
 
 ### Never Do
