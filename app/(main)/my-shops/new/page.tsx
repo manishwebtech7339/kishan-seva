@@ -4,14 +4,10 @@ import ShopForm from "@/components/shared/ShopForm";
 import { checkSession } from "@/db/helper";
 
 export default async function NewShopPage() {
-  let session = null;
+  
 
-  try {
-    session = await checkSession();
-  } catch {
-    session = null;
-  }
-
+  const  session = await checkSession();
+ 
   if (!session?.user) {
     redirect("/");
   }

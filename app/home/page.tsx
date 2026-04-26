@@ -27,13 +27,10 @@ import { ShopModel } from "@/db/schemas";
 import { isUserProfileComplete } from "@/lib/common/auth";
 
 export default async function HomePage() {
-  let session = null;
+  
 
-  try {
-    session = await checkSession();
-  } catch {
-    session = null;
-  }
+  const  session = await checkSession();
+ 
   const t = await getTranslations("Home");
 
   if (!session?.user) {

@@ -47,7 +47,7 @@ export function isUserProfileComplete(user?: BasicProfileUser | null) {
   if (!user) {
     return false;
   }
-
+  
   const name = user.name?.trim();
   const phone = user.phone?.trim();
   const address = user.address?.trim();

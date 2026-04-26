@@ -10,14 +10,9 @@ type EditShopPageProps = {
 };
 
 export default async function EditShopPage({ params }: EditShopPageProps) {
-  let session = null;
-
-  try {
-    session = await checkSession();
-  } catch {
-    session = null;
-  }
-
+  
+  const session = await checkSession();
+   
   if (!session?.user) {
     redirect("/");
   }

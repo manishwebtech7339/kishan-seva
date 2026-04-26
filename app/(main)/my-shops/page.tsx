@@ -28,13 +28,10 @@ import { checkSession } from "@/db/helper";
 import { ShopModel } from "@/db/schemas";
 
 export default async function MyShopsPage() {
-  let session = null;
+  
 
-  try {
-    session = await checkSession();
-  } catch {
-    session = null;
-  }
+  const session = await checkSession();
+   
 
   if (!session?.user) {
     redirect("/");
