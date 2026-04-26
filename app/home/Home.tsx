@@ -33,7 +33,7 @@ import {
 import { formatCurrency } from "@/lib/formatCurrency";
 import type { TransactionCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
-type AdvisoryTone = "default" | "warning" | "success";
+type AdvisoryTone = "warning" | "important";
 
 export type HomeTransactionItem = {
   id: string;
@@ -50,8 +50,8 @@ export type HomeTransactionItem = {
 type HomeProps = {
   userName: string | null | undefined;
   shopCount: number;
-  monthlyIncome: number;
-  monthlyExpense: number;
+  totalIncome: number;
+  totalExpense: number;
   activityItems: HomeTransactionItem[];
 };
 
@@ -104,55 +104,71 @@ function getTransactionMeta(
 
 function getAdvisoryTone({
   shopCount,
-  monthlyIncome,
-  monthlyExpense,
+  totalIncome,
+  totalExpense,
   transactionCount,
 }: {
   shopCount: number;
-  monthlyIncome: number;
-  monthlyExpense: number;
+  totalIncome: number;
+  totalExpense: number;
   transactionCount: number;
 }) {
-  if (transactionCount > 0 && monthlyExpense > monthlyIncome) {
+  if (transactionCount > 0 && totalExpense > totalIncome) {
     return "warning" satisfies AdvisoryTone;
   }
 
-  if (shopCount > 0 && monthlyIncome > 0 && monthlyIncome >= monthlyExpense) {
-    return "success" satisfies AdvisoryTone;
+  if (transactionCount === 0 || shopCount === 0) {
+    return "important" satisfies AdvisoryTone;
   }
 
-  return "default" satisfies AdvisoryTone;
+  return null;
 }
 
 function getAdvisoryContent(
   tone: AdvisoryTone,
   t: Awaited<ReturnType<typeof getTranslations>>,
+  {
+    shopCount,
+    transactionCount,
+  }: {
+    shopCount: number;
+    transactionCount: number;
+  },
 ) {
   if (tone === "warning") {
     return {
+      eyebrow: t("dashboard.advisory.warningEyebrow"),
       title: t("dashboard.advisory.warningTitle"),
       description: t("dashboard.advisory.warningDescription"),
     };
   }
 
-  if (tone === "success") {
+  if (transactionCount === 0) {
     return {
-      title: t("dashboard.advisory.successTitle"),
-      description: t("dashboard.advisory.successDescription"),
+      eyebrow: t("dashboard.advisory.importantEyebrow"),
+      title: t("dashboard.advisory.importantTransactionTitle"),
+      description: t("dashboard.advisory.importantTransactionDescription"),
     };
   }
 
   return {
-    title: t("dashboard.advisory.defaultTitle"),
-    description: t("dashboard.advisory.defaultDescription"),
+    eyebrow: t("dashboard.advisory.importantEyebrow"),
+    title:
+      shopCount === 0
+        ? t("dashboard.advisory.importantShopTitle")
+        : t("dashboard.advisory.importantTransactionTitle"),
+    description:
+      shopCount === 0
+        ? t("dashboard.advisory.importantShopDescription")
+        : t("dashboard.advisory.importantTransactionDescription"),
   };
 }
 
 export default async function Home({
   userName,
   shopCount,
-  monthlyIncome,
-  monthlyExpense,
+  totalIncome,
+  totalExpense,
   activityItems,
 }: HomeProps) {
   const [tMeta, t, shellT, transactionsT] = await Promise.all([
@@ -162,19 +178,50 @@ export default async function Home({
     getTranslations("Transactions"),
   ]);
 
-  const netBalance = monthlyIncome - monthlyExpense;
+  const netBalance = totalIncome - totalExpense;
   const greetingName = getGreetingName(userName, t("dashboard.greetingFallback"));
   const advisoryTone = getAdvisoryTone({
     shopCount,
-    monthlyIncome,
-    monthlyExpense,
+    totalIncome,
+    totalExpense,
     transactionCount: activityItems.length,
   });
-  const advisory = getAdvisoryContent(advisoryTone, t);
+  const advisory = advisoryTone
+    ? getAdvisoryContent(advisoryTone, t, {
+        shopCount,
+        transactionCount: activityItems.length,
+      })
+    : null;
   const shopHelperText =
     shopCount > 0
       ? t("dashboard.quickActions.helperWithShops", { count: shopCount })
       : t("dashboard.quickActions.helperWithoutShops");
+  const quickActions = [
+    {
+      href: "/transactions/new",
+      label: t("dashboard.quickActions.addTransaction"),
+      icon: Add01Icon,
+      variant: "default" as const,
+    },
+    {
+      href: "/transactions",
+      label: t("dashboard.quickActions.viewLedger"),
+      icon: TransactionHistoryIcon,
+      variant: "outline" as const,
+    },
+    {
+      href: "/my-shops",
+      label: t("dashboard.quickActions.manageShops"),
+      icon: Store04Icon,
+      variant: "outline" as const,
+    },
+    {
+      href: "/profile",
+      label: t("dashboard.quickActions.editProfile"),
+      icon: UserIcon,
+      variant: "outline" as const,
+    },
+  ];
 
   return (
     <MobileContainer
@@ -221,28 +268,29 @@ export default async function Home({
           </div>
         </section>
 
-        <Card>
-          <CardContent className="flex items-start gap-4">
-            <div
-              className={cn(
-                "grid size-12 shrink-0 place-content-center rounded-2xl",
-                advisoryTone === "warning" && "bg-destructive/10 text-destructive",
-                advisoryTone === "success" && "bg-primary/10 text-primary",
-                advisoryTone === "default" && "bg-secondary/25 text-secondary-foreground",
-              )}
-            >
-              <HugeiconsIcon icon={CloudAngledRainIcon} size={22} />
-            </div>
+        {advisory ? (
+          <Card>
+            <CardContent className="flex items-start gap-4">
+              <div
+                className={cn(
+                  "grid size-12 shrink-0 place-content-center rounded-2xl",
+                  advisoryTone === "warning" && "bg-destructive/10 text-destructive",
+                  advisoryTone === "important" && "bg-secondary/25 text-secondary-foreground",
+                )}
+              >
+                <HugeiconsIcon icon={CloudAngledRainIcon} size={22} />
+              </div>
 
-            <div className="space-y-1">
-              <small className="font-black uppercase tracking-[0.16em]">
-                {t("dashboard.advisory.eyebrow")}
-              </small>
-              <h2 className="text-lg leading-tight">{advisory.title}</h2>
-              <p className="text-muted-foreground">{advisory.description}</p>
-            </div>
-          </CardContent>
-        </Card>
+              <div className="space-y-1">
+                <small className="font-black uppercase tracking-[0.16em]">
+                  {advisory.eyebrow}
+                </small>
+                <h2 className="text-lg leading-tight">{advisory.title}</h2>
+                <p className="text-muted-foreground">{advisory.description}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ) : null}
 
         <section className="space-y-3">
           <Card>
@@ -280,11 +328,11 @@ export default async function Home({
           <div className="grid grid-cols-2 gap-3 mt-4">
             <Card className="bg-muted shadow-none">
               <CardContent >
-               <small className="font-semibold uppercase tracking-widest">
+                <small className="font-semibold uppercase tracking-widest">
                   {t("dashboard.summary.expense")}
                 </small>
                 <h3 className="font-semibold text-destructive">
-                  {formatCurrency({ amount: monthlyExpense })}
+                  {formatCurrency({ amount: totalExpense })}
                 </h3>
               </CardContent>
             </Card>
@@ -294,7 +342,7 @@ export default async function Home({
                   {t("dashboard.summary.income")}
                 </small>
                <h3 className="font-semibold text-primary">
-                  {formatCurrency({ amount: monthlyIncome })}
+                  {formatCurrency({ amount: totalIncome })}
                 </h3>
               </CardContent>
             </Card>
@@ -309,20 +357,22 @@ export default async function Home({
             </div>
           </div>
 
-          <div className="grid grid-cols-[60%_1fr] gap-3">
-            <Button asChild >
-              <Link href="/transactions/new">
-                <HugeiconsIcon icon={Add01Icon} size={18} />
-                {t("dashboard.quickActions.addTransaction")}
-              </Link>
-            </Button>
-
-            <Button asChild variant="outline">
-              <Link href="/my-shops">
-                <HugeiconsIcon icon={Store04Icon} size={18} />
-                {t("dashboard.quickActions.manageShops")}
-              </Link>
-            </Button>
+          <div className="-mx-1 overflow-x-auto pb-2">
+            <div className="flex min-w-max gap-3 px-1">
+              {quickActions.map((action) => (
+                <Button
+                  key={action.href}
+                  asChild
+                  variant={action.variant}
+                  className="h-auto min-h-16 min-w-40 shrink-0 justify-start rounded-3xl px-4 py-4 text-left"
+                >
+                  <Link href={action.href}>
+                    <HugeiconsIcon icon={action.icon} size={18} />
+                    {action.label}
+                  </Link>
+                </Button>
+              ))}
+            </div>
           </div>
         </section>
 

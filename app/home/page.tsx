@@ -1,4 +1,3 @@
-import { startOfMonth } from "date-fns";
 import { redirect } from "next/navigation";
 
 import Home, { type HomeTransactionItem } from "@/app/home/Home";
@@ -20,9 +19,7 @@ export default async function HomePage() {
 
   await dbConnect();
 
-  const monthStart = startOfMonth(new Date());
-
-  const [shops, recentTransactions, monthlyTransactions] = await Promise.all([
+  const [shops, recentTransactions, allTransactions] = await Promise.all([
     ShopModel.find({
       ownerId: session.user.id,
     })
@@ -37,7 +34,6 @@ export default async function HomePage() {
       .lean(),
     TransactionModel.find({
       userId: session.user.id,
-      date: { $gte: monthStart },
     })
       .select({ type: 1, amount: 1 })
       .lean(),
@@ -47,7 +43,7 @@ export default async function HomePage() {
     shops.map((shop) => [String(shop._id), shop.name] as const),
   );
 
-  const monthlySummary = monthlyTransactions.reduce(
+  const totalSummary = allTransactions.reduce(
     (summary, transaction) => {
       if (transaction.type === "income") {
         summary.income += transaction.amount;
@@ -83,8 +79,8 @@ export default async function HomePage() {
     <Home
       userName={session.user.name}
       shopCount={shops.length}
-      monthlyIncome={monthlySummary.income}
-      monthlyExpense={monthlySummary.expense}
+      totalIncome={totalSummary.income}
+      totalExpense={totalSummary.expense}
       activityItems={activityItems}
     />
   );

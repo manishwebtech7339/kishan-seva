@@ -25,19 +25,20 @@
       "greetingFallback": "Farmer",
       "subtitle": "Track your farm and shop money from one place with a quick daily overview.",
       "advisory": {
-        "eyebrow": "Advisory",
-        "defaultTitle": "Start with today's entries",
-        "defaultDescription": "Add your first income or expense entry to unlock a clearer view of your monthly progress.",
-        "warningTitle": "Expenses are running higher this month",
-        "warningDescription": "Review recent costs and record any missing income so your dashboard stays accurate.",
-        "successTitle": "This month is moving in the right direction",
-        "successDescription": "Income is covering expenses so far. Keep logging every transaction to maintain the trend."
+        "warningEyebrow": "Warning",
+        "importantEyebrow": "Important",
+        "importantTransactionTitle": "Start with today's entries",
+        "importantTransactionDescription": "Add your first income or expense entry to unlock a clearer view of your monthly progress.",
+        "importantShopTitle": "Add your first shop when ready",
+        "importantShopDescription": "You can continue tracking personal money now and add a shop later when you need business entries.",
+        "warningTitle": "Expenses are running higher than income",
+        "warningDescription": "Review recent costs and record any missing income so your dashboard stays accurate."
       },
       "summary": {
         "net": "Net profit/loss",
-        "period": "Based on this month's transactions",
-        "expense": "Total expenses",
-        "income": "Total income",
+        "period": "Based on all transactions",
+        "expense": "All-time expenses",
+        "income": "All-time income",
         "statusProfit": "Profit",
         "statusLoss": "Loss",
         "statusNeutral": "No activity"
@@ -45,7 +46,9 @@
       "quickActions": {
         "title": "Quick Actions",
         "addTransaction": "Add Transaction",
+        "viewLedger": "View Ledger",
         "manageShops": "My Shops",
+        "editProfile": "Edit Profile",
         "helperWithShops": "{count} shops ready for entries",
         "helperWithoutShops": "You can add your first shop anytime"
       },
