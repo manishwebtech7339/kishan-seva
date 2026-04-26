@@ -1,5 +1,12 @@
 import { z } from "zod/v3";
-import { commonFieldSchema } from "@/lib/formSchemaFunctions";
+import {
+  commonFieldSchema,
+  dateFieldSchema,
+  localPhoneNumberSchema,
+  optionalLocalPhoneNumberSchema,
+  optionalTextFieldSchema,
+  positiveAmountFieldSchema,
+} from "@/lib/formSchemaFunctions";
 
 export const farmerCropValues = ["wheat", "rice", "corn", "other"] as const;
 export const shopCategoryValues = [
@@ -7,6 +14,18 @@ export const shopCategoryValues = [
   "fertilizer",
   "tools",
   "irrigation",
+] as const;
+export const transactionScopeValues = ["personal", "shop"] as const;
+export const transactionTypeValues = ["income", "expense"] as const;
+export const transactionCategoryValues = [
+  "seeds",
+  "fertilizer",
+  "food",
+  "medical",
+  "sale",
+  "diesel",
+  "repair",
+  "other",
 ] as const;
 
 type TranslationFn = (
@@ -38,11 +57,7 @@ export function createShopSchema(t: TranslationFn) {
 
 export function createPhoneAuthSchema(t: TranslationFn) {
   return z.object({
-    phone: z
-      .string()
-      .trim()
-      .min(1, { message: t("required") })
-      .regex(/^\d{10}$/, { message: t("invalidPhone") }),
+    phone: localPhoneNumberSchema(t),
   });
 }
 
@@ -54,6 +69,53 @@ export function createOtpVerificationSchema(t: TranslationFn) {
       .min(1, { message: t("otpRequired") })
       .regex(/^\d{6}$/, { message: t("invalidOtp") }),
   });
+}
+
+export function createTransactionSchema(t: TranslationFn) {
+  return z
+    .object({
+      scope: z.enum(transactionScopeValues, {
+        invalid_type_error: t("requiredScope"),
+      }),
+      shopId: z.string().trim().optional(),
+      type: z.enum(transactionTypeValues, {
+        invalid_type_error: t("requiredType"),
+      }),
+      amount: positiveAmountFieldSchema(t),
+      category: z.enum(transactionCategoryValues, {
+        invalid_type_error: t("requiredCategory"),
+      }),
+      date: dateFieldSchema(t, "requiredDate"),
+      referenceName: optionalTextFieldSchema(t, {
+        maxLength: 120,
+        maxMessageKey: "maxReferenceName",
+      }),
+      referencePhone: optionalLocalPhoneNumberSchema(
+        t,
+        "invalidReferencePhone",
+      ),
+      note: optionalTextFieldSchema(t, {
+        maxLength: 500,
+        maxMessageKey: "maxNote",
+      }),
+    })
+    .superRefine((values, ctx) => {
+      if (values.scope === "shop" && !values.shopId?.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["shopId"],
+          message: t("requiredShop"),
+        });
+      }
+
+      if (values.referencePhone?.trim() && !values.referenceName?.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["referenceName"],
+          message: t("requiredReferenceName"),
+        });
+      }
+    });
 }
 
 export type PhoneAuthFormValues = z.infer<ReturnType<typeof createPhoneAuthSchema>>;
@@ -68,4 +130,8 @@ export type AccountProfileFormValues = z.infer<
 
 export type ShopFormValues = z.infer<
   ReturnType<typeof createShopSchema>
+>;
+
+export type TransactionFormValues = z.infer<
+  ReturnType<typeof createTransactionSchema>
 >;

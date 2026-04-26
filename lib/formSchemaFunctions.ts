@@ -60,6 +60,57 @@ export const phoneNumberSchema = (t: (e: string) => string) =>
     .min(1, { message: t('required') })
     .regex(/^\+?[1-9]\d{7,14}$/, { message: t('invalidPhone') });
 
+export const localPhoneNumberSchema = (
+  t: (key: string, options?: Record<string, string | number>) => string,
+  invalidMessageKey = 'invalidPhone',
+) => commonFieldSchema(t).regex(/^\d{10}$/, { message: t(invalidMessageKey) });
+
+export const optionalLocalPhoneNumberSchema = (
+  t: (key: string, options?: Record<string, string | number>) => string,
+  invalidMessageKey = 'invalidPhone',
+) => localPhoneNumberSchema(t, invalidMessageKey).optional().or(z.literal(''));
+
+export const dateFieldSchema = (
+  t: (key: string, options?: Record<string, string | number>) => string,
+  messageKey = 'requiredDate',
+) =>
+  commonFieldSchema(t).refine((value) => !Number.isNaN(new Date(value).getTime()), {
+    message: t(messageKey),
+  });
+
+export const positiveAmountFieldSchema = (
+  t: (key: string, options?: Record<string, string | number>) => string,
+  messageKey = 'invalidAmount',
+) =>
+  z.coerce
+    .number({
+      invalid_type_error: t(messageKey),
+    })
+    .min(0.01, {
+      message: t(messageKey),
+    });
+
+export const optionalTextFieldSchema = (
+  t: (key: string, options?: Record<string, string | number>) => string,
+  {
+    maxLength,
+    maxMessageKey,
+  }: {
+    maxLength?: number;
+    maxMessageKey?: string;
+  } = {},
+) => {
+  let schema = z.string().trim();
+
+  if (typeof maxLength === 'number') {
+    schema = schema.max(maxLength, {
+      message: t(maxMessageKey ?? 'required', { max: maxLength }),
+    });
+  }
+
+  return schema.optional().or(z.literal(''));
+};
+
 export const emailSchema = (t: (e: string) => string) =>
   z
     .string()

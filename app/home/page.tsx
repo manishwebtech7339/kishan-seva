@@ -109,6 +109,21 @@ export default async function HomePage() {
             </CardFooter>
           </Card>
 
+          <Card className="rounded-[2rem] bg-muted/40">
+            <CardHeader>
+              <CardTitle>{t("authenticated.transactionCard.title")}</CardTitle>
+              <CardDescription>{t("authenticated.transactionCard.description")}</CardDescription>
+            </CardHeader>
+            <CardFooter>
+              <Button asChild className="w-full">
+                <Link href="/transactions/new">
+                  {t("authenticated.transactionCard.cta")}
+                  <HugeiconsIcon icon={ArrowRight01Icon} className="ml-2" />
+                </Link>
+              </Button>
+            </CardFooter>
+          </Card>
+
           <Card className="rounded-[2rem] bg-secondary/20">
             <CardHeader>
               <div className="grid size-12 place-content-center rounded-2xl bg-secondary text-secondary-foreground">

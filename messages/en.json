@@ -33,6 +33,11 @@
         "title": "Farmer tools",
         "description": "This account is designed to start with the farmer journey first. We can grow this next with transactions, weather, and crop support.",
         "cta": "Continue farmer setup"
+      },
+      "transactionCard": {
+        "title": "Daily transactions",
+        "description": "Save personal or shop income and expenses with category, date, and contact details.",
+        "cta": "Add transaction"
       }
     }
   },
@@ -188,6 +193,71 @@
       "title": "No shops yet",
       "description": "You can start with one shop and keep adding more whenever your business grows.",
       "cta": "Create first shop"
+    }
+  },
+  "Transactions": {
+    "eyebrow": "Transaction entry",
+    "title": "New Transaction",
+    "description": "Capture farm or shop money movement quickly with the details you may need later.",
+    "back": "Back to home",
+    "fields": {
+      "scope": "Scope",
+      "type": "Type",
+      "shop": "Shop",
+      "amount": "Amount",
+      "category": "Select category",
+      "date": "Date",
+      "referenceName": "Name",
+      "referencePhone": "Phone number",
+      "note": "Notes"
+    },
+    "scope": {
+      "personal": "Personal",
+      "shop": "Shop"
+    },
+    "type": {
+      "income": "Income",
+      "expense": "Expense"
+    },
+    "categories": {
+      "seeds": "Seeds",
+      "fertilizer": "Fertilizer",
+      "food": "Food",
+      "medical": "Medical",
+      "sale": "Sale",
+      "diesel": "Diesel",
+      "repair": "Repair",
+      "other": "Other"
+    },
+    "placeholders": {
+      "shop": "Choose a shop",
+      "amount": "0.00",
+      "referenceName": "Supplier or customer name",
+      "referencePhone": "9100000000",
+      "note": "Describe the transaction..."
+    },
+    "emptyShop": {
+      "title": "Add a shop first",
+      "description": "Shop transactions need one saved shop under your account.",
+      "cta": "Create shop"
+    },
+    "save": "Save Transaction",
+    "savePending": "Saving...",
+    "toast": {
+      "saved": "Transaction saved.",
+      "saveFailed": "Unable to save the transaction right now."
+    },
+    "validation": {
+      "requiredScope": "Choose personal or shop.",
+      "requiredType": "Choose income or expense.",
+      "invalidAmount": "Enter an amount greater than zero.",
+      "requiredCategory": "Choose a category.",
+      "requiredDate": "Choose a valid date.",
+      "invalidReferencePhone": "Enter a valid 10-digit phone number.",
+      "requiredShop": "Choose a shop for shop transactions.",
+      "requiredReferenceName": "Add a name when a phone number is provided.",
+      "maxReferenceName": "Name is too long.",
+      "maxNote": "Notes are too long."
     }
   }
 }
