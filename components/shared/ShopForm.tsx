@@ -10,6 +10,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
+  ArrowLeft01Icon,
   ArrowRight01Icon,
   Cancel01Icon,
   CornIcon,
@@ -21,7 +22,10 @@ import {
 } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
+import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
+import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
+import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -68,6 +72,11 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
   const searchParams = useSearchParams();
   const isOnboarding = searchParams.get("onboarding") === "true";
   const isEditing = Boolean(shopId);
+  const pageTitle = isEditing
+    ? `${t("shop.editTitle")} ${t("shop.editAccent")}`
+    : `${t("shop.titleBefore")} ${t("shop.titleAccent")} ${t("shop.titleAfter")}`
+        .replace(/\s+/g, " ")
+        .trim();
   const [isLoadingShop, setIsLoadingShop] = useState(isEditing);
   const [savedImageUrl, setSavedImageUrl] = useState("");
   const [objectPreviewUrl, setObjectPreviewUrl] = useState<string | null>(null);
@@ -265,22 +274,37 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
   const previewUrl = objectPreviewUrl || savedImageUrl;
 
   return (
-    <MobileContainer>
-      <div className="flex min-h-svh flex-col">
-        <div className="px-1 pb-5">
-          <Badge className="mb-4 uppercase">
+    <MobileContainer
+      header={
+        <MobileTopHeader
+          title={pageTitle}
+          titleClassName="text-xl"
+          leading={
+            <Button asChild variant="ghost" size="icon-sm">
+              <Link
+                href={isOnboarding && !isEditing ? "/home" : "/my-shops"}
+                aria-label={t("shop.backToShops")}
+              >
+                <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
+              </Link>
+            </Button>
+          }
+          actions={
+            <MobileHeaderAvatar
+              label={pageTitle}
+              icon={<HugeiconsIcon icon={Store04Icon} size={18} />}
+            />
+          }
+        />
+      }
+      bottomBar={!isOnboarding ? <MobileBottomNavbar /> : undefined}
+    >
+      <div className="flex h-full flex-col">
+        <div className="space-y-3 pb-5">
+          <Badge className="uppercase">
             {isOnboarding ? t("shop.badgeOnboarding") : t("shop.badge")}
           </Badge>
-
-          <h1>
-            {isEditing ? t("shop.editTitle") : t("shop.titleBefore")}{" "}
-            <span className="italic text-primary">
-              {isEditing ? t("shop.editAccent") : t("shop.titleAccent")}
-            </span>{" "}
-            {!isEditing ? t("shop.titleAfter") : null}
-          </h1>
-
-          <p className="mt-2 text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {isEditing
               ? t("shop.editIntro")
               : isOnboarding

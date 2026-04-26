@@ -8,13 +8,17 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
+  ArrowLeft01Icon,
   ArrowRight01Icon,
   Location01Icon,
   UserIcon,
 } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
+import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
+import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
+import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldError, FieldLabel } from "@/components/ui/field";
@@ -47,6 +51,9 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
   const searchParams = useSearchParams();
   const [isLoadingProfile, setIsLoadingProfile] = useState(true);
   const isOnboarding = searchParams.get("onboarding") === "true";
+  const pageTitle = `${t("account.titleBefore")} ${t("account.titleAccent")} ${t("account.titleAfter")}`
+    .replace(/\s+/g, " ")
+    .trim();
 
   const schema = useMemo(() => createAccountProfileSchema(v), [v]);
   const {
@@ -138,20 +145,41 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
   }
 
   return (
-    <MobileContainer>
-      <div className="flex min-h-svh flex-col">
-        <div className="px-1 pb-6">
-          <Badge className="mb-4 uppercase">
+    <MobileContainer
+      header={
+        <MobileTopHeader
+          title={pageTitle}
+          titleClassName="text-xl"
+          leading={
+            !isOnboarding ? (
+              <Button asChild variant="ghost" size="icon-sm">
+                <Link href="/home" aria-label={t("common.backHome")}>
+                  <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
+                </Link>
+              </Button>
+            ) : (
+              <MobileHeaderAvatar
+                label={pageTitle}
+                icon={<HugeiconsIcon icon={UserIcon} size={18} />}
+              />
+            )
+          }
+          actions={
+            <MobileHeaderAvatar
+              label={pageTitle}
+              icon={<HugeiconsIcon icon={UserIcon} size={18} />}
+            />
+          }
+        />
+      }
+      bottomBar={!isOnboarding ? <MobileBottomNavbar /> : undefined}
+    >
+      <div className="flex h-full flex-col">
+        <div className="space-y-3 pb-6">
+          <Badge className="uppercase">
             {isOnboarding ? t("account.badgeOnboarding") : t("account.badge")}
           </Badge>
-
-          <h1>
-            {t("account.titleBefore")}{" "}
-            <span className="italic text-primary">{t("account.titleAccent")}</span>{" "}
-            {t("account.titleAfter")}
-          </h1>
-
-          <p className="mt-3 text-muted-foreground">{t("account.intro")}</p>
+          <p className="text-sm text-muted-foreground">{t("account.intro")}</p>
         </div>
 
         <form

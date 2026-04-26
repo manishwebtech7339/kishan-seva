@@ -1,10 +1,22 @@
 {
   "Metadata": {
-    "title": "Kishan Seva",
+    "title": "Kishan Kalyan",
     "description": "Your smart farming assistant"
   },
   "LanguageSwitcher": {
     "label": "Language"
+  },
+  "AppShell": {
+    "header": {
+      "notifications": "Notifications",
+      "settings": "Settings"
+    },
+    "bottomNav": {
+      "home": "Home",
+      "transactions": "Transactions",
+      "shops": "Shops",
+      "weather": "Weather"
+    }
   },
   "Home": {
     "authenticated": {

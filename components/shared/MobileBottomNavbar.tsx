@@ -1,0 +1,110 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import {
+  CloudAngledRainIcon,
+  Home09Icon,
+  Store04Icon,
+  TransactionHistoryIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
+import { cn } from "@/lib/utils";
+
+type BottomNavKey = "home" | "transactions" | "shops" | "weather";
+
+type BottomNavItem = {
+  key: BottomNavKey;
+  href?: string;
+  disabled?: boolean;
+};
+
+type MobileBottomNavbarProps = {
+  items?: BottomNavItem[];
+  className?: string;
+};
+
+const defaultItems: BottomNavItem[] = [
+  { key: "home", href: "/home" },
+  { key: "transactions", href: "/transactions/new" },
+  { key: "shops", href: "/my-shops" },
+  { key: "weather", href: "/weather"},
+];
+
+const navMeta = {
+  home: {
+    icon: Home09Icon,
+    isActive: (pathname: string) => pathname === "/home",
+  },
+  transactions: {
+    icon: TransactionHistoryIcon,
+    isActive: (pathname: string) => pathname.startsWith("/transactions"),
+  },
+  shops: {
+    icon: Store04Icon,
+    isActive: (pathname: string) => pathname.startsWith("/my-shops"),
+  },
+  weather: {
+    icon: CloudAngledRainIcon,
+    isActive: (pathname: string) => pathname.startsWith("/weather"),
+  },
+} satisfies Record<
+  BottomNavKey,
+  {
+    icon: typeof Home09Icon;
+    isActive: (pathname: string) => boolean;
+  }
+>;
+
+export default function MobileBottomNavbar({
+  items = defaultItems,
+  className,
+}: MobileBottomNavbarProps) {
+  const pathname = usePathname();
+  const t = useTranslations("AppShell.bottomNav");
+
+  return (
+    <nav
+      aria-label="Primary"
+      className={cn(
+        "rounded-full border border-border/70 bg-background/95 p-2 shadow-[0_-12px_30px_-20px_rgba(15,23,42,0.45)] backdrop-blur",
+        className,
+      )}
+    >
+      <ul className="grid grid-cols-4 gap-1">
+        {items.map((item) => {
+          const meta = navMeta[item.key];
+          const href = item.href ?? "#";
+          const isActive = !item.disabled && meta.isActive(pathname);
+          const content = (
+            <>
+              <HugeiconsIcon icon={meta.icon} size={18} />
+              <span>{t(item.key)}</span>
+            </>
+          );
+
+          return (
+            <li key={item.key}>
+               
+                <Link
+                  href={href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-12 flex-col items-center justify-center gap-1 rounded-full px-2 text-[11px] font-semibold leading-none transition-colors",
+                    isActive
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+                  )}
+                >
+                  {content}
+                </Link>
+              
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

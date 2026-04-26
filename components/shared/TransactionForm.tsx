@@ -7,18 +7,24 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { 
+  ArrowLeft01Icon,
   CheckCircle,
   CornIcon,
   Location01Icon,
   Plant01Icon,
   Store04Icon,
+  TransactionHistoryIcon,
   ToolsIcon,
   UserIcon,
 } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
+import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
+import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
-import { Button } from "@/components/ui/button"; 
+import MobileTopHeader from "@/components/shared/MobileTopHeader";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Field,
   FieldContent,
@@ -155,13 +161,35 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
   }
 
   return (
-    <MobileContainer>
-      <div className="flex min-h-svh flex-col gap-4 py-2">
-        
-   
+    <MobileContainer
+      header={
+        <MobileTopHeader
+          title={t("title")} 
+          leading={
+            <Button asChild variant="ghost" size="icon-sm">
+              <Link href="/home" aria-label={t("back")}>
+                <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
+              </Link>
+            </Button>
+          }
+          actions={
+            <MobileHeaderAvatar
+              label={t("title")}
+              icon={<HugeiconsIcon icon={TransactionHistoryIcon} size={16} />}
+            />
+          }
+        />
+      }
+      bottomBar={<MobileBottomNavbar />}
+    >
+      <div className="flex flex-1 flex-col gap-4">
+        <div className="space-y-3">
+          <Badge>{t("eyebrow")}</Badge>
+          <p className="text-sm text-muted-foreground">{t("description")}</p>
+        </div>
 
-            <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-               <div className="flex items-center gap-2">
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <div className="flex items-center gap-2">
             <Controller
               name="scope"
               control={control}
@@ -406,8 +434,7 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
                 <HugeiconsIcon icon={CheckCircle} className="ml-2" />
                 {isSubmitting ? t("savePending") : t("save")}
               </Button>
-            </form>
-         
+        </form>
       </div>
     </MobileContainer>
   );

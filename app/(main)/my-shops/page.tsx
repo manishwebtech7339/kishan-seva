@@ -4,7 +4,10 @@ import { redirect } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon, Shop, Store04Icon } from "@hugeicons/core-free-icons";
 
+import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
+import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
+import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,10 +31,7 @@ import { checkSession } from "@/db/helper";
 import { ShopModel } from "@/db/schemas";
 
 export default async function MyShopsPage() {
-  
-
   const session = await checkSession();
-   
 
   if (!session?.user) {
     redirect("/");
@@ -48,12 +48,32 @@ export default async function MyShopsPage() {
     .lean();
 
   return (
-    <MobileContainer>
-      <div className="flex min-h-svh flex-col gap-6">
+    <MobileContainer
+      header={
+        <MobileTopHeader
+          title={t("title")}
+          titleClassName="text-xl"
+          leading={
+            <MobileHeaderAvatar
+              label={t("title")}
+              icon={<HugeiconsIcon icon={Shop} size={18} />}
+            />
+          }
+          actions={
+            <Button asChild variant="ghost" size="icon-sm">
+              <Link href="/my-shops/new" aria-label={t("addShop")}>
+                <HugeiconsIcon icon={ArrowRight01Icon} size={16} />
+              </Link>
+            </Button>
+          }
+        />
+      }
+      bottomBar={<MobileBottomNavbar />}
+    >
+      <div className="flex flex-1 flex-col gap-6">
         <div className="space-y-3">
           <Badge>{t("badge")}</Badge>
-          <h1>{t("title")}</h1>
-          <p className="text-muted-foreground">{t("intro")}</p>
+          <p className="text-sm text-muted-foreground">{t("intro")}</p>
         </div>
 
         <Button asChild className="h-14 w-full font-black">

@@ -4,13 +4,17 @@ import { redirect } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
+  Notification03Icon,
   Shop,
+  Settings02Icon,
   Store04Icon,
   UserIcon,
 } from "@hugeicons/core-free-icons";
-
+ 
+import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import SignOutButton from "@/components/shared/SignOutButton";
 import MobileContainer from "@/components/shared/MobileContainer";
+import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,11 +31,10 @@ import { ShopModel } from "@/db/schemas";
 import { isUserProfileComplete } from "@/lib/common/auth";
 
 export default async function HomePage() {
-  
-
-  const  session = await checkSession();
- 
+  const session = await checkSession();
+  const tMeta = await getTranslations("Metadata");
   const t = await getTranslations("Home");
+  const shellT = await getTranslations("AppShell.header");
 
   if (!session?.user) {
     redirect("/");
@@ -49,13 +52,42 @@ export default async function HomePage() {
     redirect("/profile?onboarding=true");
   }
 
+ 
   return (
-    <MobileContainer>
-      <div className="flex min-h-svh flex-col gap-6 py-8">
+    <MobileContainer
+      header={
+        <MobileTopHeader
+          title={tMeta("title")}
+       
+          actions={
+            <>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                disabled
+                aria-label={shellT("notifications")}
+              >
+                <HugeiconsIcon icon={Notification03Icon} size={18} />
+              </Button>
+              <Button asChild variant="ghost" size="icon-sm">
+                <Link href="/profile" aria-label={shellT("settings")}>
+                  <HugeiconsIcon icon={Settings02Icon} size={18} />
+                </Link>
+              </Button>
+            </>
+          }
+        />
+      }
+      bottomBar={<MobileBottomNavbar />}
+    >
+      <div className="flex flex-1 flex-col gap-6">
         <div className="space-y-4">
           <Badge>{t("authenticated.readyBadge")}</Badge>
           <div className="space-y-2">
-            <h1>{t("authenticated.title", { name: session.user.name || session.user.phone })}</h1>
+            <p className="text-lg font-semibold text-foreground">
+              {t("authenticated.title", { name:tMeta("title") })}
+            </p>
             <p className="text-muted-foreground">{t("authenticated.summary")}</p>
           </div>
 
