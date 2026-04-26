@@ -30,7 +30,7 @@ export default function MobileTopHeader({
         className,
       )}
     >
-      <div className="flex items-center gap-1 px-2 py-2 pr-4">
+      <div className="flex items-center gap-2 px-2 py-2 pr-4">
         {leading ? (
           <div className="shrink-0">{leading}</div>
         ) : null}

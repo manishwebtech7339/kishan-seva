@@ -238,11 +238,30 @@
     }
   },
   "ShopManager": {
-    "badge": "Multiple shops",
+    "headerTitle": "Harvest",
+    "eyebrow": "Management",
     "title": "My Shops",
-    "intro": "Manage all your shops from one phone-based account.",
-    "addShop": "Add another shop",
-    "editShop": "Edit shop",
+    "intro": "One account, multiple shops. Manage all your businesses here.",
+    "shopCount": "{count, plural, =0 {No active shops yet} one {# active shop} other {# active shops}}",
+    "addShop": "Add New Shop",
+    "status": {
+      "active": "Active"
+    },
+    "actions": {
+      "edit": "Edit",
+      "transactions": "Transactions"
+    },
+    "growth": {
+      "title": "New Business?",
+      "description": "Start managing your next shop in just a few taps whenever you are ready.",
+      "cta": "Register Shop"
+    },
+    "tip": {
+      "eyebrow": "Pro Tip",
+      "title": "Optimizing Your Listings",
+      "description": "Clear photos and accurate location details help customers discover your shop faster.",
+      "learnMore": "Learn More"
+    },
     "empty": {
       "title": "No shops yet",
       "description": "You can start with one shop and keep adding more whenever your business grows.",
@@ -339,6 +358,7 @@
       }
     },
     "validation": {
+      "required": "This field is required.",
       "requiredScope": "Choose personal or shop.",
       "requiredType": "Choose income or expense.",
       "invalidAmount": "Enter an amount greater than zero.",

@@ -363,8 +363,8 @@ export default async function Home({
                 <Button
                   key={action.href}
                   asChild
-                  variant={action.variant}
-                  className="h-auto min-h-16 min-w-40 shrink-0 justify-start rounded-3xl px-4 py-4 text-left"
+                  variant={action.variant} 
+                  size={"sm"}
                 >
                   <Link href={action.href}>
                     <HugeiconsIcon icon={action.icon} size={18} />
