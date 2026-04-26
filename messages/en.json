@@ -211,7 +211,7 @@
     "eyebrow": "Transaction entry",
     "title": "New Transaction",
     "description": "Capture farm or shop money movement quickly with the details you may need later.",
-    "back": "Back to home",
+    "back": "Back to transactions",
     "fields": {
       "scope": "Scope",
       "type": "Type",
@@ -258,6 +258,43 @@
     "toast": {
       "saved": "Transaction saved.",
       "saveFailed": "Unable to save the transaction right now."
+    },
+    "history": {
+      "eyebrow": "Transactions overview",
+      "title": "Transactions",
+      "description": "Search and filter your personal and shop entries in one place.",
+      "notifications": "Notifications",
+      "new": "Add transaction",
+      "monthlyIncome": "Monthly income",
+      "monthlyExpense": "Monthly expense",
+      "monthLabel": "{month}",
+      "searchPlaceholder": "Search by name or category",
+      "results": "{count} transactions",
+      "filters": {
+        "dateRange": "Date range",
+        "type": "Type",
+        "scope": "Scope",
+        "shop": "Shop",
+        "allTypes": "All types",
+        "allScopes": "All scopes",
+        "allShops": "All shops",
+        "clear": "Clear filters"
+      },
+      "range": {
+        "clear": "Remove range"
+      },
+      "dayLabels": {
+        "today": "Today",
+        "yesterday": "Yesterday"
+      },
+      "empty": {
+        "title": "No transactions yet",
+        "description": "Start with your first income or expense entry and it will appear here."
+      },
+      "noResults": {
+        "title": "No matching transactions",
+        "description": "Try changing the search text or clearing some filters."
+      }
     },
     "validation": {
       "requiredScope": "Choose personal or shop.",

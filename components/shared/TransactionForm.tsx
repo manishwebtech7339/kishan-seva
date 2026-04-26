@@ -167,7 +167,7 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
           title={t("title")} 
           leading={
             <Button asChild variant="ghost" size="icon-sm">
-              <Link href="/home" aria-label={t("back")}>
+              <Link href="/transactions" aria-label={t("back")}>
                 <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
               </Link>
             </Button>

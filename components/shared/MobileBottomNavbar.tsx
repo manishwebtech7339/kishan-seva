@@ -28,7 +28,7 @@ type MobileBottomNavbarProps = {
 
 const defaultItems: BottomNavItem[] = [
   { key: "home", href: "/home" },
-  { key: "transactions", href: "/transactions/new" },
+  { key: "transactions", href: "/transactions" },
   { key: "shops", href: "/my-shops" },
   { key: "weather", href: "/weather"},
 ];
