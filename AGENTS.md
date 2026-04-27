@@ -81,7 +81,7 @@ Onboarding -> Home
   shopId: string,
   ownerId: string,
   name: string,
-  image?: string,
+  images?: string[], // max 5
   category: string,
   price: number,
   unit: string,
@@ -269,7 +269,7 @@ Shop transactions
 Products under each shop
 Each product should support:
 - name
-- image
+- multiple images (max 5)
 - category
 - price
 - unit
@@ -312,7 +312,9 @@ Keep layouts mobile-first responsive
 Reuse components only when truly shared
 Keep page-specific UI in the page folder
 Keep products scoped under a shop, not as a top-level standalone owner feature
+Support up to 5 product images per product
 Support dynamic product custom fields as name/value pairs
+Keep repeated file-upload logic shared and reusable when used across multiple features
 ```
 
 ### Never Do

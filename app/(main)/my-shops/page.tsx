@@ -37,11 +37,5 @@ export default async function MyShopsPage() {
     image: shop.image ?? null,
   }));
 
-  const userLabel =
-    session.user.name?.trim() ||
-    session.user.phone?.trim() ||
-    session.user.email?.trim() ||
-    "User";
-
-  return <MyShops shops={shops} userLabel={userLabel} />;
+  return <MyShops shops={shops} />;
 }

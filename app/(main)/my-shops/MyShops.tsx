@@ -10,7 +10,6 @@ import {
   Settings02Icon,
   Store04Icon,
   ToolsIcon,
-  TransactionHistoryIcon,
   WaterPumpIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -35,7 +34,6 @@ export type MyShopItem = {
 
 type MyShopsProps = {
   shops: MyShopItem[];
-  userLabel: string;
 };
 
 const categoryMeta: Record<
@@ -64,7 +62,7 @@ const categoryMeta: Record<
 };
  
 
-export default async function MyShops({ shops, userLabel }: MyShopsProps) {
+export default async function MyShops({ shops }: MyShopsProps) {
   const [t, categoryT] = await Promise.all([
     getTranslations("ShopManager"),
     getTranslations("AuthProfile.shop.categories"),
@@ -226,9 +224,9 @@ export default async function MyShops({ shops, userLabel }: MyShopsProps) {
                         </Button>
 
                         <Button asChild  size={"sm"}>
-                          <Link href="/transactions">
-                            <HugeiconsIcon icon={TransactionHistoryIcon} size={16} />
-                            {t("actions.transactions")}
+                          <Link href={`/my-shops/${shop.id}/products`}>
+                            <HugeiconsIcon icon={Store04Icon} size={16} />
+                            {t("actions.products")}
                           </Link>
                         </Button>
                       </div>

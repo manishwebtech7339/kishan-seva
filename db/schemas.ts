@@ -1,5 +1,12 @@
-import { model, models, Schema, type InferSchemaType, type Model } from "mongoose";
+import mongoose, {
+  model,
+  models,
+  Schema,
+  type InferSchemaType,
+  type Model,
+} from "mongoose";
 import {
+  productUnitValues,
   shopCategoryValues,
   transactionCategoryValues,
   transactionScopeValues,
@@ -47,6 +54,101 @@ export type ShopDocument = InferSchemaType<typeof shopSchema>;
 export const ShopModel =
   (models.Shop as Model<ShopDocument> | undefined) ??
   model<ShopDocument>("Shop", shopSchema);
+
+const productCustomFieldSchema = new Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    value: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+  },
+  {
+    _id: false,
+  },
+);
+
+const productSchema = new Schema(
+  {
+    shopId: {
+      type: String,
+      required: true,
+      trim: true,
+      index: true,
+    },
+    ownerId: {
+      type: String,
+      required: true,
+      trim: true,
+      index: true,
+    },
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    images: {
+      type: [String],
+      default: [],
+    },
+    image: {
+      type: String,
+      default: null,
+    },
+    category: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    price: {
+      type: Number,
+      required: true,
+      min: 0.01,
+    },
+    unit: {
+      type: String,
+      enum: productUnitValues,
+      required: true,
+    },
+    stockQuantity: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    description: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    customFields: {
+      type: [productCustomFieldSchema],
+      default: [],
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+productSchema.index({ ownerId: 1, shopId: 1, updatedAt: -1, createdAt: -1 });
+productSchema.index({ ownerId: 1, shopId: 1, category: 1 });
+
+export type ProductDocument = InferSchemaType<typeof productSchema>;
+
+const existingProductModel = models.Product as Model<ProductDocument> | undefined;
+
+if (existingProductModel && !existingProductModel.schema.path("images")) {
+  mongoose.deleteModel("Product");
+}
+
+export const ProductModel =
+  (models.Product as Model<ProductDocument> | undefined) ??
+  model<ProductDocument>("Product", productSchema);
 
 const transactionReferenceSchema = new Schema(
   {

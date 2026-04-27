@@ -233,6 +233,7 @@
       },
       "submit": "Save shop",
       "submitEdit": "Update shop",
+      "manageProducts": "Manage products",
       "skipForNow": "Skip for now",
       "backToShops": "Back to my shops"
     }
@@ -249,7 +250,8 @@
     },
     "actions": {
       "edit": "Edit",
-      "transactions": "Transactions"
+      "transactions": "Transactions",
+      "products": "Products"
     },
     "growth": {
       "title": "New Business?",
@@ -266,6 +268,157 @@
       "title": "No shops yet",
       "description": "You can start with one shop and keep adding more whenever your business grows.",
       "cta": "Create first shop"
+    }
+  },
+  "Products": {
+    "units": {
+      "kg": "kg",
+      "g": "g",
+      "liter": "liter",
+      "ml": "ml",
+      "packet": "packet",
+      "piece": "piece",
+      "bag": "bag",
+      "box": "box",
+      "quintal": "quintal"
+    },
+    "stock": {
+      "inStock": "In stock",
+      "lowStock": "Low stock",
+      "outOfStock": "Out of stock"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "minName": "Enter at least 2 characters.",
+      "minCategory": "Enter at least 2 characters.",
+      "invalidAmount": "Enter an amount greater than zero.",
+      "requiredUnit": "Choose a unit.",
+      "invalidStockQuantity": "Enter a valid stock quantity.",
+      "maxProductImages": "Upload up to {count} product images.",
+      "maxDescription": "Description is too long.",
+      "maxCustomFieldName": "Field name is too long.",
+      "maxCustomFieldValue": "Field value is too long."
+    },
+    "inventory": {
+      "title": "Inventory",
+      "heading": "Product inventory",
+      "description": "Manage all products listed under {shop}.",
+      "backToShops": "Back to shops",
+      "addProduct": "Add Product",
+      "searchPlaceholder": "Search products by name, category, or details",
+      "filters": {
+        "all": "All Categories"
+      },
+      "stats": {
+        "totalProducts": "Total Products",
+        "lowStock": "Low Stock Alerts"
+      },
+      "stockLine": "{quantity} {unit} available",
+      "actions": {
+        "view": "View",
+        "edit": "Edit"
+      },
+      "empty": {
+        "title": "No products yet",
+        "description": "Add the first product for this shop to start managing stock and pricing.",
+        "cta": "Add first product"
+      },
+      "noResults": {
+        "title": "No matching products",
+        "description": "Try another search or switch the category filter."
+      }
+    },
+    "form": {
+      "addTitle": "Add Product",
+      "editTitle": "Edit Product",
+      "addDescription": "Create a product for {shop} with pricing, stock, photos, and extra fields.",
+      "editDescription": "Update product details, stock, pricing, photos, and extra fields.",
+      "saveAction": "Save",
+      "save": "Save Product",
+      "update": "Update Product",
+      "saving": "Saving...",
+      "back": "Back",
+      "imageAlt": "Product image preview",
+      "removeImage": "Remove image",
+      "fields": {
+        "productImages": "Product photos",
+        "productImagesHelper": "Choose up to {count} photos.",
+        "productImagesCount": "{count}/{max}",
+        "name": "Product name",
+        "category": "Category",
+        "price": "Price",
+        "unit": "Unit",
+        "stockQuantity": "Stock quantity",
+        "description": "Description / notes"
+      },
+      "placeholders": {
+        "name": "e.g. Hybrid Seeds",
+        "category": "Type a category if needed",
+        "price": "0.00",
+        "stockQuantity": "0",
+        "description": "Enter product details, usage notes, or batch information..."
+      },
+      "customFields": {
+        "title": "Extra fields",
+        "description": "Add short name and value details one by one.",
+        "add": "Add field",
+        "empty": "No extra fields added yet.",
+        "fieldName": "Field name",
+        "fieldValue": "Field value",
+        "fieldNamePlaceholder": "e.g. Brand",
+        "fieldValuePlaceholder": "e.g. Pioneer",
+        "remove": "Remove field"
+      },
+      "toast": {
+        "created": "Product created successfully.",
+        "updated": "Product updated successfully.",
+        "saveFailed": "Unable to save the product right now.",
+        "maxImages": "You can add up to {count} product images.",
+        "imageUploadFailed": "Unable to upload the product images right now."
+      }
+    },
+    "detail": {
+      "title": "Product Details",
+      "back": "Back to inventory",
+      "heroEyebrow": "Product overview",
+      "heroFallback": "Photo will appear here once you add one.",
+      "previewImage": "Preview image",
+      "fromShop": "From {shop}",
+      "pricePerUnit": "Price per {unit}",
+      "highlightsTitle": "Key highlights",
+      "specsTitle": "Technical specs",
+      "descriptionTitle": "Description",
+      "additionalFieldsTitle": "Additional fields",
+      "shopInfoTitle": "Shop information",
+      "updatedOn": "Updated on {date}",
+      "notAvailable": "Not available",
+      "labels": {
+        "category": "Category",
+        "shop": "Shop",
+        "address": "Address",
+        "updated": "Last updated",
+        "shopTypes": "Shop types"
+      },
+      "stats": {
+        "stock": "Available stock",
+        "unit": "Unit"
+      },
+      "actions": {
+        "edit": "Edit Product",
+        "delete": "Delete Product",
+        "backToInventory": "Back to Inventory"
+      },
+      "toast": {
+        "deleted": "Product deleted successfully.",
+        "deleteFailed": "Unable to delete the product right now."
+      }
+    },
+    "deleteDialog": {
+      "title": "Delete this product?",
+      "description": "This product will be removed from the shop inventory. You cannot undo this action.",
+      "cancel": "Cancel",
+      "confirm": "Delete Product",
+      "deleting": "Deleting..."
     }
   },
   "Transactions": {

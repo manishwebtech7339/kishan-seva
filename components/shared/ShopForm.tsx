@@ -1,6 +1,5 @@
 "use client";
 
-import imageCompression from "browser-image-compression";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -46,8 +45,8 @@ import {
   shopCategoryValues,
   type ShopApiResponse,
   type ShopCategory,
-  type UploadApiResponse,
 } from "@/lib/types";
+import { uploadImageFile } from "@/lib/uploadImageFiles";
 import { cn } from "@/lib/utils";
 
 export default function ShopForm({ shopId }: { shopId?: string }) {
@@ -169,30 +168,10 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
   }
 
   async function uploadBrandingImage(file: File) {
-    const compressedFile = await imageCompression(file, {
-      maxWidthOrHeight: 1280,
-      maxSizeMB: 1,
-      useWebWorker: true,
+    return uploadImageFile(file, {
+      folder: "/kishan-seva/shops",
+      uploadFailedMessage: t("shop.upload.failed"),
     });
-
-    const formData = new FormData();
-    formData.append("file", compressedFile, compressedFile.name);
-    formData.append("folder", "/kishan-seva/shops");
-
-    const response = await fetch("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
-
-    const data = (await response.json().catch(() => null)) as
-      | UploadApiResponse
-      | null;
-
-    if (!response.ok || !data?.success || !data.data.url) {
-      throw new Error(data?.message || t("shop.upload.failed"));
-    }
-
-    return data.data.url;
   }
 
   async function onSubmit(values: ShopFormValues) {
@@ -542,9 +521,19 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
                 <Link href="/home">{t("shop.skipForNow")}</Link>
               </Button>
             ) : (
-              <Button asChild variant="ghost" className="w-full">
-                <Link href="/my-shops">{t("shop.backToShops")}</Link>
-              </Button>
+              <div className="grid gap-3">
+                {shopId ? (
+                  <Button asChild variant="outline" className="w-full">
+                    <Link href={`/my-shops/${shopId}/products`}>
+                      {t("shop.manageProducts")}
+                    </Link>
+                  </Button>
+                ) : null}
+
+                <Button asChild variant="ghost" className="w-full">
+                  <Link href="/my-shops">{t("shop.backToShops")}</Link>
+                </Button>
+              </div>
             )}
           </div>
         </form>

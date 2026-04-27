@@ -1,0 +1,52 @@
+import { notFound, redirect } from "next/navigation";
+
+import ProductForm from "@/app/(main)/my-shops/[id]/products/ProductForm";
+import { dbConnect } from "@/db";
+import { checkSession } from "@/db/helper";
+import { ShopModel } from "@/db/schemas";
+import type { ShopCategory } from "@/lib/types";
+
+type ShopRecord = {
+  _id: { toString(): string };
+  name: string;
+  address: string;
+  categories?: ShopCategory[];
+};
+
+type NewProductPageProps = {
+  params: Promise<{
+    id: string;
+  }>;
+};
+
+export default async function NewProductPage({ params }: NewProductPageProps) {
+  const session = await checkSession();
+
+  if (!session?.user) {
+    redirect("/");
+  }
+
+  const { id } = await params;
+
+  await dbConnect();
+
+  const shop = await ShopModel.findOne({
+    _id: id,
+    ownerId: session.user.id,
+  }).lean<ShopRecord | null>();
+
+  if (!shop) {
+    notFound();
+  }
+
+  return (
+    <ProductForm
+      shop={{
+        id: shop._id.toString(),
+        name: shop.name,
+        address: shop.address,
+        categories: shop.categories ?? [],
+      }}
+    />
+  );
+}

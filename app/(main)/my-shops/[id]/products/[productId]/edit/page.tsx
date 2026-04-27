@@ -1,0 +1,103 @@
+import { notFound, redirect } from "next/navigation";
+
+import ProductForm from "@/app/(main)/my-shops/[id]/products/ProductForm";
+import { dbConnect } from "@/db";
+import { checkSession } from "@/db/helper";
+import { ProductModel, ShopModel } from "@/db/schemas";
+import type { ProductDto, ShopCategory } from "@/lib/types";
+
+type ShopRecord = {
+  _id: { toString(): string };
+  name: string;
+  address: string;
+  categories?: ShopCategory[];
+};
+
+type ProductRecord = {
+  _id: { toString(): string };
+  shopId: string;
+  name: string;
+  images?: string[] | null;
+  image?: string | null;
+  category: string;
+  price: number;
+  unit: ProductDto["unit"];
+  stockQuantity: number;
+  description?: string | null;
+  customFields?: ProductDto["customFields"];
+  createdAt?: Date;
+  updatedAt?: Date;
+};
+
+type EditProductPageProps = {
+  params: Promise<{
+    id: string;
+    productId: string;
+  }>;
+};
+
+export default async function EditProductPage({
+  params,
+}: EditProductPageProps) {
+  const session = await checkSession();
+
+  if (!session?.user) {
+    redirect("/");
+  }
+
+  const { id, productId } = await params;
+
+  await dbConnect();
+
+  const [shop, product] = await Promise.all([
+    ShopModel.findOne({
+      _id: id,
+      ownerId: session.user.id,
+    }).lean<ShopRecord | null>(),
+    ProductModel.findOne({
+      _id: productId,
+      ownerId: session.user.id,
+      shopId: id,
+    }).lean<ProductRecord | null>(),
+  ]);
+
+  if (!shop || !product) {
+    notFound();
+  }
+
+  const imageUrls =
+    product.images?.filter((value): value is string => Boolean(value?.trim())) ??
+    [];
+  const normalizedImageUrls =
+    imageUrls.length > 0
+      ? imageUrls
+      : product.image?.trim()
+        ? [product.image.trim()]
+        : [];
+
+  return (
+    <ProductForm
+      shop={{
+        id: shop._id.toString(),
+        name: shop.name,
+        address: shop.address,
+        categories: shop.categories ?? [],
+      }}
+      product={{
+        id: product._id.toString(),
+        shopId: product.shopId,
+        name: product.name,
+        imageUrl: normalizedImageUrls[0] ?? "",
+        imageUrls: normalizedImageUrls,
+        category: product.category,
+        price: product.price,
+        unit: product.unit,
+        stockQuantity: product.stockQuantity,
+        description: product.description ?? "",
+        customFields: product.customFields ?? [],
+        createdAt: product.createdAt?.toISOString() ?? "",
+        updatedAt: product.updatedAt?.toISOString() ?? "",
+      }}
+    />
+  );
+}

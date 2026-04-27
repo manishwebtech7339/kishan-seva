@@ -8,6 +8,8 @@ import {
   positiveAmountFieldSchema,
 } from "@/lib/formSchemaFunctions";
 import {
+  maxProductImages,
+  productUnitValues,
   shopCategoryValues,
   transactionCategoryValues,
   transactionScopeValues,
@@ -15,6 +17,7 @@ import {
 } from "@/lib/types";
 
 export {
+  productUnitValues,
   farmerCropValues,
   shopCategoryValues,
   transactionCategoryValues,
@@ -24,6 +27,7 @@ export {
 
 export type {
   FarmerCrop,
+  ProductUnit,
   ShopCategory,
   TransactionCategory,
   TransactionScope,
@@ -60,6 +64,52 @@ export function createShopSchema(t: TranslationFn) {
 export function createPhoneAuthSchema(t: TranslationFn) {
   return z.object({
     phone: localPhoneNumberSchema(t),
+  });
+}
+
+export function createProductSchema(t: TranslationFn) {
+  return z.object({
+    name: commonFieldSchema(t).min(2, { message: t("minName") }),
+    images: z
+      .array(z.any())
+      .max(maxProductImages, {
+        message: t("maxProductImages", { count: maxProductImages }),
+      })
+      .default([]),
+    imageUrls: z
+      .array(z.string().trim().url())
+      .max(maxProductImages, {
+        message: t("maxProductImages", { count: maxProductImages }),
+      })
+      .default([]),
+    category: commonFieldSchema(t).min(2, { message: t("minCategory") }),
+    price: positiveAmountFieldSchema(t),
+    unit: z.enum(productUnitValues, {
+      invalid_type_error: t("requiredUnit"),
+    }),
+    stockQuantity: z.coerce
+      .number({
+        invalid_type_error: t("invalidStockQuantity"),
+      })
+      .min(0, {
+        message: t("invalidStockQuantity"),
+      }),
+    description: optionalTextFieldSchema(t, {
+      maxLength: 500,
+      maxMessageKey: "maxDescription",
+    }),
+    customFields: z
+      .array(
+        z.object({
+          name: commonFieldSchema(t).max(60, {
+            message: t("maxCustomFieldName"),
+          }),
+          value: commonFieldSchema(t).max(120, {
+            message: t("maxCustomFieldValue"),
+          }),
+        }),
+      )
+      .default([]),
   });
 }
 
@@ -132,6 +182,10 @@ export type AccountProfileFormValues = z.infer<
 
 export type ShopFormValues = z.infer<
   ReturnType<typeof createShopSchema>
+>;
+
+export type ProductFormValues = z.input<
+  ReturnType<typeof createProductSchema>
 >;
 
 export type TransactionFormValues = z.infer<
