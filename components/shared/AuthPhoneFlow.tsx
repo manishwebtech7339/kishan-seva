@@ -37,6 +37,11 @@ import {
   type PhoneAuthFormValues,
 } from "@/lib/formSchemas";
 import { firebaseAuth } from "@/lib/firebase";
+import {
+  canRequestNotificationPermission,
+  readNotificationPermissionStatus,
+  requestNotificationPermission,
+} from "@/lib/notificationPermission";
 
 type AuthIntent = "get-started" | "login";
 
@@ -163,6 +168,12 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
 
       if (!response.ok || !data?.data?.nextPath) {
         throw new Error(data?.message || t("otp.completeFailed"));
+      }
+
+      const permissionStatus = readNotificationPermissionStatus();
+
+      if (canRequestNotificationPermission(permissionStatus)) {
+        await requestNotificationPermission();
       }
 
       await signOut(firebaseAuth);

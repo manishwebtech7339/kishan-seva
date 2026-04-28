@@ -4,16 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
-  CloudAngledRainIcon,
   Home09Icon,
   Store04Icon,
   TransactionHistoryIcon,
+  UserIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import { cn } from "@/lib/utils";
 
-type BottomNavKey = "home" | "transactions" | "shops" | "weather";
+type BottomNavKey = "home" | "transactions" | "shops" | "profile";
 
 type BottomNavItem = {
   key: BottomNavKey;
@@ -28,9 +28,9 @@ type MobileBottomNavbarProps = {
 
 const defaultItems: BottomNavItem[] = [
   { key: "home", href: "/home" },
-  { key: "transactions", href: "/transactions" },
   { key: "shops", href: "/my-shops" },
-  { key: "weather", href: "/weather"},
+  { key: "transactions", href: "/transactions" },
+  { key: "profile", href: "/profile" },
 ];
 
 const navMeta = {
@@ -46,9 +46,9 @@ const navMeta = {
     icon: Store04Icon,
     isActive: (pathname: string) => pathname.startsWith("/my-shops"),
   },
-  weather: {
-    icon: CloudAngledRainIcon,
-    isActive: (pathname: string) => pathname.startsWith("/weather"),
+  profile: {
+    icon: UserIcon,
+    isActive: (pathname: string) => pathname.startsWith("/profile"),
   },
 } satisfies Record<
   BottomNavKey,

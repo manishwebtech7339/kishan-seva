@@ -2,13 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  ArrowLeft01Icon,
   ArrowRight01Icon,
   Location01Icon,
   UserIcon,
@@ -16,10 +15,6 @@ import {
 import { toast } from "sonner";
 
 import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
-import MobileContainer from "@/components/shared/MobileContainer";
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldError, FieldLabel } from "@/components/ui/field";
 import {
@@ -34,18 +29,29 @@ import {
 } from "@/lib/formSchemas";
 import type { AccountProfileApiResponse } from "@/lib/types";
 
-export default function AccountProfileForm({ phone }: { phone: string }) {
-  const t = useTranslations("AuthProfile");
-  const v = useTranslations("AuthProfile.validation");
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [isLoadingProfile, setIsLoadingProfile] = useState(true);
-  const isOnboarding = searchParams.get("onboarding") === "true";
-  const pageTitle = `${t("account.titleBefore")} ${t("account.titleAccent")} ${t("account.titleAfter")}`
-    .replace(/\s+/g, " ")
-    .trim();
+import ProfilePageShell from "./ProfilePageShell";
 
-  const schema = useMemo(() => createAccountProfileSchema(v), [v]);
+type ProfileDetailsFormProps = {
+  phone: string;
+  mode: "onboarding" | "edit";
+};
+
+export default function ProfileDetailsForm({
+  phone,
+  mode,
+}: ProfileDetailsFormProps) {
+  const authProfileT = useTranslations("AuthProfile");
+  const profileT = useTranslations("Profile");
+  const validationT = useTranslations("AuthProfile.validation");
+  const router = useRouter();
+  const [isLoadingProfile, setIsLoadingProfile] = useState(true);
+  const isOnboarding = mode === "onboarding";
+
+  const schema = useMemo(
+    () => createAccountProfileSchema(validationT),
+    [validationT],
+  );
+
   const {
     control,
     handleSubmit,
@@ -76,7 +82,7 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
         }
 
         if (!response.ok) {
-          throw new Error(t("common.loadFailed"));
+          throw new Error(authProfileT("common.loadFailed"));
         }
 
         const data = (await response.json().catch(() => null)) as
@@ -84,7 +90,7 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
           | null;
 
         if (!data?.success) {
-          throw new Error(t("common.loadFailed"));
+          throw new Error(authProfileT("common.loadFailed"));
         }
 
         if (!isActive) {
@@ -97,7 +103,9 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
         });
       } catch (error) {
         toast.error(
-          error instanceof Error ? error.message : t("common.loadFailed"),
+          error instanceof Error
+            ? error.message
+            : authProfileT("common.loadFailed"),
         );
       } finally {
         if (isActive) {
@@ -111,7 +119,7 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
     return () => {
       isActive = false;
     };
-  }, [reset, router, t]);
+  }, [authProfileT, reset, router]);
 
   async function onSubmit(values: AccountProfileFormValues) {
     try {
@@ -128,75 +136,90 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
         | null;
 
       if (!response.ok) {
-        throw new Error(data?.message || t("common.saveFailed"));
+        throw new Error(data?.message || authProfileT("common.saveFailed"));
       }
 
-      router.push(isOnboarding ? "/my-shops/new?onboarding=true" : "/home");
+      if (isOnboarding) {
+        router.push("/my-shops/new?onboarding=true");
+      } else {
+        toast.success(profileT("editForm.saved"));
+        router.push("/profile");
+      }
+
       router.refresh();
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : t("common.saveFailed"),
+        error instanceof Error
+          ? error.message
+          : authProfileT("common.saveFailed"),
       );
     }
   }
 
+  const pageTitle = isOnboarding
+    ? `${authProfileT("account.titleBefore")} ${authProfileT("account.titleAccent")} ${authProfileT("account.titleAfter")}`
+        .replace(/\s+/g, " ")
+        .trim()
+    : profileT("editForm.title");
+
   return (
-    <MobileContainer
-      header={
-        <MobileTopHeader
-          title={pageTitle}
-          titleClassName="text-xl"
-          leading={
-            !isOnboarding ? (
-              <Button asChild variant="ghost" size="icon-sm">
-                <Link href="/home" aria-label={t("common.backHome")}>
-                  <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
-                </Link>
-              </Button>
-            ) : (
-              <MobileHeaderAvatar
-                label={pageTitle}
-                icon={<HugeiconsIcon icon={UserIcon} size={18} />}
-              />
-            )
-          }
-          actions={
-            <MobileHeaderAvatar
-              label={pageTitle}
-              icon={<HugeiconsIcon icon={UserIcon} size={18} />}
-            />
-          }
+    <ProfilePageShell
+      title={pageTitle}
+      backHref={isOnboarding ? undefined : "/profile"}
+      backLabel={profileT("common.backToProfile")}
+      leading={
+        <MobileHeaderAvatar
+          label={pageTitle}
+          icon={<HugeiconsIcon icon={UserIcon} size={18} />}
         />
       }
-      bottomBar={!isOnboarding ? <MobileBottomNavbar /> : undefined}
+      actions={
+        isOnboarding ? (
+          <MobileHeaderAvatar
+            label={pageTitle}
+            icon={<HugeiconsIcon icon={UserIcon} size={18} />}
+          />
+        ) : undefined
+      }
+      showBottomBar={!isOnboarding}
+      contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
     >
-      <div className="flex h-full flex-col">
-        <div className="space-y-3 pb-6">
-          <Badge className="uppercase">
-            {isOnboarding ? t("account.badgeOnboarding") : t("account.badge")}
-          </Badge>
-          <p className="text-sm text-muted-foreground">{t("account.intro")}</p>
-        </div>
+      <div className="flex h-full flex-col gap-6">
+        <section className="space-y-3 px-1">
+          <small className="font-black uppercase tracking-[0.18em] text-primary">
+            {isOnboarding
+              ? authProfileT("account.badgeOnboarding")
+              : profileT("editForm.badge")}
+          </small>
+          <div className="space-y-2">
+            <h1 className="text-3xl leading-tight">{pageTitle}</h1>
+            <p className="text-muted-foreground">
+              {isOnboarding
+                ? authProfileT("account.intro")
+                : profileT("editForm.intro")}
+            </p>
+          </div>
+        </section>
 
         <form
           noValidate
           onSubmit={handleSubmit(onSubmit)}
           className="flex grow flex-col gap-5"
         >
-          <div className="space-y-5">
-            <section className="rounded-3xl border border-border/70 bg-muted/40 p-4">
-              <small className="font-black uppercase text-muted-foreground">
-                {t("account.phoneLabel")}
-              </small>
-              <p className="mt-1 text-base font-semibold">{phone}</p>
-            </section>
+          <section className="rounded-4xl border border-border/70 bg-card p-4 shadow-sm">
+            <small className="font-black uppercase tracking-[0.16em] text-muted-foreground">
+              {authProfileT("account.phoneLabel")}
+            </small>
+            <p className="mt-2 text-base font-semibold">{phone}</p>
+          </section>
 
+          <section className="space-y-5 rounded-4xl border border-border/70 bg-card p-4 shadow-sm">
             <Controller
               name="fullName"
               control={control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>{t("account.fields.fullName")}</FieldLabel>
+                  <FieldLabel>{authProfileT("account.fields.fullName")}</FieldLabel>
                   <FieldContent>
                     <InputGroup>
                       <InputGroupAddon>
@@ -205,13 +228,13 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
 
                       <InputGroupInput
                         {...field}
-                        placeholder={t("account.placeholders.fullName")}
+                        placeholder={authProfileT("account.placeholders.fullName")}
                       />
                     </InputGroup>
 
-                    {fieldState.invalid && (
+                    {fieldState.invalid ? (
                       <FieldError errors={[fieldState.error]} />
-                    )}
+                    ) : null}
                   </FieldContent>
                 </Field>
               )}
@@ -222,29 +245,29 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
               control={control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>{t("account.fields.address")}</FieldLabel>
+                  <FieldLabel>{authProfileT("account.fields.address")}</FieldLabel>
                   <FieldContent>
                     <div className="rounded-3xl border border-transparent bg-input/50 p-3">
                       <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-primary">
                         <HugeiconsIcon icon={Location01Icon} size={18} />
-                        <span>{t("account.addressHelper")}</span>
+                        <span>{authProfileT("account.addressHelper")}</span>
                       </div>
 
                       <Textarea
                         {...field}
-                        placeholder={t("account.placeholders.address")}
+                        placeholder={authProfileT("account.placeholders.address")}
                         className="min-h-24 border-0 bg-background"
                       />
                     </div>
 
-                    {fieldState.invalid && (
+                    {fieldState.invalid ? (
                       <FieldError errors={[fieldState.error]} />
-                    )}
+                    ) : null}
                   </FieldContent>
                 </Field>
               )}
             />
-          </div>
+          </section>
 
           <div className="mt-auto space-y-3 pb-4">
             <Button
@@ -253,27 +276,27 @@ export default function AccountProfileForm({ phone }: { phone: string }) {
               className="h-14 w-full font-black"
             >
               {isLoadingProfile
-                ? t("common.loading")
+                ? authProfileT("common.loading")
                 : isSubmitting
-                  ? t("common.saving")
+                  ? authProfileT("common.saving")
                   : isOnboarding
-                    ? t("account.submitOnboarding")
-                    : t("account.submit")}
+                    ? authProfileT("account.submitOnboarding")
+                    : profileT("editForm.submit")}
               <HugeiconsIcon icon={ArrowRight01Icon} className="ml-2" />
             </Button>
 
             {isOnboarding ? (
               <p className="text-center text-xs font-medium text-muted-foreground">
-                {t("account.onboardingHelper")}
+                {authProfileT("account.onboardingHelper")}
               </p>
             ) : (
               <Button asChild variant="ghost" className="w-full">
-                <Link href="/home">{t("common.backHome")}</Link>
+                <Link href="/profile">{profileT("common.backToProfile")}</Link>
               </Button>
             )}
           </div>
         </form>
       </div>
-    </MobileContainer>
+    </ProfilePageShell>
   );
 }

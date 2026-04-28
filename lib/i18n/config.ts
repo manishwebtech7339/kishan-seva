@@ -1,8 +1,8 @@
-export const APP_LOCALES = ["en"] as const;
+export const APP_LOCALES = ["en", "hi"] as const;
 export type AppLocale = (typeof APP_LOCALES)[number];
 
 export const DEFAULT_LOCALE: AppLocale = "en";
-export const LOCALE_COOKIE_NAME = "NEXT_LOCALE";
+export const LOCALE_COOKIE_NAME = "locale";
 
 export function isAppLocale(value: unknown): value is AppLocale {
   return (

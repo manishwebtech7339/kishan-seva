@@ -1,0 +1,19 @@
+import { redirect } from "next/navigation";
+
+import ProfileDetailsForm from "@/app/(main)/profile/ProfileDetailsForm";
+import { checkSession } from "@/db/helper";
+import { isUserProfileComplete } from "@/lib/common/auth";
+
+export default async function ProfileEditPage() {
+  const session = await checkSession();
+
+  if (!session?.user) {
+    redirect("/");
+  }
+
+  if (!isUserProfileComplete(session.user)) {
+    redirect("/profile?onboarding=true");
+  }
+
+  return <ProfileDetailsForm phone={session.user.phone} mode="edit" />;
+}

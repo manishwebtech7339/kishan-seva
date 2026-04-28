@@ -15,7 +15,8 @@
       "home": "Home",
       "transactions": "Transactions",
       "shops": "Shops",
-      "weather": "Weather"
+      "weather": "Weather",
+      "profile": "Profile"
     }
   },
   "Home": {
@@ -522,6 +523,99 @@
       "requiredReferenceName": "Add a name when a phone number is provided.",
       "maxReferenceName": "Name is too long.",
       "maxNote": "Notes are too long."
+    }
+  },
+  "Profile": {
+    "headerTitle": "Settings & Profile",
+    "common": {
+      "backToProfile": "Back to profile"
+    },
+    "main": {
+      "fallbackName": "Farmer",
+      "accountSettings": "Account settings",
+      "appPreferences": "App preferences",
+      "support": "Support",
+      "editProfile": "Edit profile",
+      "myShops": "My shops",
+      "shopCount": "{count, plural, =0 {No shops yet} one {# shop ready} other {# shops ready}}",
+      "version": "Kisan Seva v{version}"
+    },
+    "editForm": {
+      "title": "Edit Profile",
+      "badge": "Profile details",
+      "intro": "Update your farmer details so receipts, alerts, and account information stay accurate.",
+      "submit": "Save changes",
+      "saved": "Profile updated successfully."
+    },
+    "language": {
+      "title": "Language",
+      "description": "Choose the language you want to use in Kishan Seva.",
+      "englishLabel": "English",
+      "englishDescription": "Use the app in English.",
+      "hindiLabel": "\u0939\u093f\u0902\u0926\u0940",
+      "hindiDescription": "Use the app in Hindi.",
+      "selected": "Selected",
+      "choose": "Choose",
+      "updated": "Language updated.",
+      "updateFailed": "Unable to update language right now."
+    },
+    "notification": {
+      "title": "Notifications",
+      "description": "We ask for browser notification permission after login or account creation so weather updates and reminders can reach this device.",
+      "loadingShort": "Checking",
+      "enabledShort": "On",
+      "blockedShort": "Blocked",
+      "unsupportedShort": "Not supported",
+      "askShort": "Ask me",
+      "enabledTitle": "Notifications are on",
+      "enabledDescription": "This device is ready to receive browser alerts when weather and reminder features are available.",
+      "askTitle": "Permission not chosen yet",
+      "askDescription": "You can allow browser notifications now for this device.",
+      "blockedTitle": "Notifications are blocked",
+      "blockedDescription": "This browser has notifications blocked for Kishan Seva. You can allow them again from browser site settings.",
+      "unsupportedTitle": "Notifications are not supported here",
+      "unsupportedDescription": "This browser or device does not currently support web notifications.",
+      "enableButton": "Enable notifications",
+      "enabling": "Enabling...",
+      "enabledToast": "Notifications enabled.",
+      "blockedToast": "Notification permission was blocked.",
+      "enableFailed": "Unable to update notification permission right now.",
+      "whenWeAskTitle": "When we ask",
+      "whenWeAskDescription": "A notification prompt appears after login or account creation so alert setup stays part of onboarding.",
+      "browserHint": "If you blocked notifications earlier, open your browser site settings and allow notifications for this site."
+    },
+    "helpCenter": {
+      "title": "Help Center",
+      "description": "Quick answers for the most common daily questions.",
+      "items": {
+        "profileTitle": "Why should I complete my profile?",
+        "profileDescription": "Your saved name and address help the app personalize farmer tools and keep account details ready.",
+        "otpTitle": "What if OTP verification does not work?",
+        "otpDescription": "Wait for the 60 second resend timer, request a new OTP, and make sure you use the same phone number tied to your account.",
+        "shopsTitle": "How do I manage shops?",
+        "shopsDescription": "Open My Shops to create, edit, and organize every business under the same account.",
+        "transactionsTitle": "Where can I see transactions?",
+        "transactionsDescription": "All personal and shop entries appear on the Transactions screen where you can review and filter them."
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How Kishan Seva uses your account information inside the app.",
+      "sections": {
+        "accountTitle": "Account information",
+        "accountDescription": "Your phone number, name, and address are used to identify your account and personalize your experience.",
+        "usageTitle": "App usage data",
+        "usageDescription": "Shop, product, and transaction details are used only to power the features inside your account.",
+        "notificationsTitle": "Notification permission",
+        "notificationsDescription": "Browser notification permission is device-based and is only used after you allow it.",
+        "controlTitle": "Your control",
+        "controlDescription": "You can update profile details, change language, and manage notification permission from your browser settings at any time."
+      }
+    },
+    "logout": {
+      "label": "Logout",
+      "pending": "Logging out...",
+      "failed": "Unable to log out right now."
     }
   }
 }

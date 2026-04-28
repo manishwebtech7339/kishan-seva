@@ -1,0 +1,621 @@
+{
+  "Metadata": {
+    "title": "Kisan Seva",
+    "description": "Your smart farming assistant"
+  },
+  "LanguageSwitcher": {
+    "label": "Language"
+  },
+  "AppShell": {
+    "header": {
+      "notifications": "Notifications",
+      "settings": "Settings"
+    },
+    "bottomNav": {
+      "home": "Home",
+      "transactions": "Transactions",
+      "shops": "Shops",
+      "weather": "Weather",
+      "profile": "प्रोफाइल"
+    }
+  },
+  "Home": {
+    "dashboard": {
+      "welcome": "Welcome back",
+      "greeting": "Hello, {name}",
+      "greetingFallback": "Farmer",
+      "subtitle": "Track your farm and shop money from one place with a quick daily overview.",
+      "advisory": {
+        "warningEyebrow": "Warning",
+        "importantEyebrow": "Important",
+        "importantTransactionTitle": "Start with today's entries",
+        "importantTransactionDescription": "Add your first income or expense entry to unlock a clearer view of your monthly progress.",
+        "importantShopTitle": "Add your first shop when ready",
+        "importantShopDescription": "You can continue tracking personal money now and add a shop later when you need business entries.",
+        "warningTitle": "Expenses are running higher than income",
+        "warningDescription": "Review recent costs and record any missing income so your dashboard stays accurate."
+      },
+      "summary": {
+        "net": "Net profit/loss",
+        "period": "Based on all transactions",
+        "expense": "All-time expenses",
+        "income": "All-time income",
+        "statusProfit": "Profit",
+        "statusLoss": "Loss",
+        "statusNeutral": "No activity"
+      },
+      "quickActions": {
+        "title": "Quick Actions",
+        "addTransaction": "Add Transaction",
+        "viewLedger": "View Ledger",
+        "manageShops": "My Shops",
+        "editProfile": "Edit Profile",
+        "helperWithShops": "{count} shops ready for entries",
+        "helperWithoutShops": "You can add your first shop anytime"
+      },
+      "activity": {
+        "eyebrow": "Activity",
+        "title": "Recent Transactions",
+        "viewAll": "View Ledger",
+        "emptyTitle": "No transactions yet",
+        "emptyDescription": "Your latest income and expense entries will appear here once you start tracking them.",
+        "emptyCta": "Add transaction"
+      }
+    },
+    "authenticated": {
+      "readyBadge": "Account ready",
+      "title": "Welcome, {name}",
+      "summary": "Your phone account is active. Start with your farmer profile and daily tools, then add shops whenever you need them.",
+      "phoneLabel": "Phone",
+      "addressLabel": "Address",
+      "signOut": "Sign out",
+      "signingOut": "Signing out...",
+      "profileCard": {
+        "title": "Farmer profile",
+        "description": "Keep your name and local address ready for farmer-focused features.",
+        "cta": "Review profile"
+      },
+      "shopCard": {
+        "title": "My shops",
+        "hasShops": "You currently manage {count} shops in this account.",
+        "noShops": "No shops added yet. You can still use the app and add shops later.",
+        "emptyTitle": "Add your first shop",
+        "emptyDescription": "Each shop gets its own details, categories, and branding image.",
+        "addCta": "Add shop",
+        "manageCta": "Manage shops"
+      },
+      "farmerCard": {
+        "title": "Farmer tools",
+        "description": "This account is designed to start with the farmer journey first. We can grow this next with transactions, weather, and crop support.",
+        "cta": "Continue farmer setup"
+      },
+      "transactionCard": {
+        "title": "Daily transactions",
+        "description": "Save personal or shop income and expenses with category, date, and contact details.",
+        "cta": "Add transaction"
+      }
+    }
+  },
+  "AuthStart": {
+    "badge": "Phone-only access",
+    "titleBefore": "One",
+    "titleAccent": "account",
+    "titleAfter": "for every farmer",
+    "description": "Start with your phone number, finish your farmer profile, and add shops later only if you need them.",
+    "featureBadge": "Simple setup",
+    "featureTitle": "Farmer-first setup with optional shops",
+    "featureDescription": "A single account can manage your farmer details first, then one or more local shops when the time is right.",
+    "getStarted": "Get Started",
+    "login": "Login",
+    "helpText": "Phone OTP keeps access simple and secure"
+  },
+  "AuthPhone": {
+    "common": {
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "Phone number",
+      "sendOtp": "Send OTP",
+      "sendingOtp": "Sending OTP...",
+      "otpSent": "OTP sent successfully.",
+      "sendOtpFailed": "Unable to send OTP right now.",
+      "unavailable": "Phone verification is not available right now.",
+      "terms": "By continuing, you agree to our Terms of Service.",
+      "farmImageAlt": "Green farm field"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "invalidPhone": "Enter a valid 10-digit phone number.",
+      "otpRequired": "Enter the OTP we sent to your phone.",
+      "invalidOtp": "Enter the 6-digit OTP."
+    },
+    "otp": {
+      "title": "Verify OTP",
+      "description": "We sent a 6-digit code to {phone}.",
+      "fieldLabel": "One-time password",
+      "helper": "Enter the code to continue to your profile setup.",
+      "verify": "Verify and continue",
+      "verifying": "Verifying...",
+      "editNumber": "Edit number",
+      "resend": "Resend OTP",
+      "resending": "Resending...",
+      "resendIn": "Resend available in {seconds}s",
+      "noCode": "Didn't get the code?",
+      "sessionExpired": "Your OTP session expired. Please request a new code.",
+      "completeFailed": "We could not complete sign in. Please try again.",
+      "resendFailed": "We could not resend the OTP. Please try again."
+    },
+    "get-started": {
+      "badge": "New account setup",
+      "title": "Start with your phone",
+      "intro": "We will verify your number first, then guide you through a short profile setup.",
+      "helper": "Use the same phone number whenever you come back.",
+      "cardTitle": "Step-by-step onboarding",
+      "cardText": "Phone verification first, then your farmer profile. Shops stay available as an optional next step.",
+      "alternatePrompt": "Already have an account?",
+      "alternateAction": "Login"
+    },
+    "login": {
+      "badge": "Welcome back",
+      "title": "Login with phone",
+      "intro": "Enter the phone number linked to your Kishan Seva account.",
+      "helper": "If this is your first time, you can still continue with the same OTP flow.",
+      "cardTitle": "No separate role login",
+      "cardText": "The same account keeps your farmer journey first and can also manage multiple shops.",
+      "alternatePrompt": "Need a new account?",
+      "alternateAction": "Get started"
+    }
+  },
+  "AuthProfile": {
+    "common": {
+      "loading": "Loading...",
+      "loadFailed": "Unable to load your details right now.",
+      "saveFailed": "Unable to save your details right now.",
+      "saving": "Saving...",
+      "removeImage": "Remove image",
+      "backHome": "Back to home"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "minName": "Enter at least 2 characters.",
+      "minShopName": "Enter at least 2 characters.",
+      "minAddress": "Enter a complete address.",
+      "selectProductType": "Choose at least one category."
+    },
+    "account": {
+      "badge": "Profile details",
+      "badgeOnboarding": "Farmer setup",
+      "titleBefore": "Set up your",
+      "titleAccent": "farmer",
+      "titleAfter": "profile",
+      "intro": "These details help us personalize your account around you first, with village and local information ready for farmer features.",
+      "phoneLabel": "Verified phone",
+      "addressHelper": "Add your village, home, or farm address",
+      "fields": {
+        "fullName": "Full name",
+        "address": "Address"
+      },
+      "placeholders": {
+        "fullName": "e.g. Kishan Patel",
+        "address": "Village, area, town, district"
+      },
+      "submit": "Save profile",
+      "submitOnboarding": "Continue to shop setup",
+      "onboardingHelper": "Next, you can create your first shop or skip this step."
+    },
+    "shop": {
+      "badge": "Shop details",
+      "badgeOnboarding": "Optional shop setup",
+      "titleBefore": "Add your first",
+      "titleAccent": "shop",
+      "titleAfter": "",
+      "intro": "Use this if you run a local business and want to manage it inside the same account.",
+      "introOnboarding": "This step is optional. Add your first shop now, or skip and do it later from home.",
+      "editTitle": "Edit your",
+      "editAccent": "shop",
+      "editIntro": "Update your shop information, categories, or branding image.",
+      "fields": {
+        "shopName": "Shop name",
+        "shopAddress": "Shop address",
+        "products": "What does this shop sell?"
+      },
+      "placeholders": {
+        "shopName": "e.g. Patel Agro Center",
+        "shopAddress": "Street, village, town, district"
+      },
+      "categories": {
+        "seeds": "Seeds",
+        "fertilizer": "Fertilizer",
+        "tools": "Tools",
+        "irrigation": "Irrigation"
+      },
+      "upload": {
+        "title": "Shop image",
+        "helper": "Recommended size: 500x500px",
+        "failed": "Unable to upload the shop image right now."
+      },
+      "submit": "Save shop",
+      "submitEdit": "Update shop",
+      "manageProducts": "Manage products",
+      "skipForNow": "Skip for now",
+      "backToShops": "Back to my shops"
+    }
+  },
+  "ShopManager": {
+    "headerTitle": "Harvest",
+    "eyebrow": "Management",
+    "title": "My Shops",
+    "intro": "One account, multiple shops. Manage all your businesses here.",
+    "shopCount": "{count, plural, =0 {No active shops yet} one {# active shop} other {# active shops}}",
+    "addShop": "Add New Shop",
+    "status": {
+      "active": "Active"
+    },
+    "actions": {
+      "edit": "Edit",
+      "transactions": "Transactions",
+      "products": "Products"
+    },
+    "growth": {
+      "title": "New Business?",
+      "description": "Start managing your next shop in just a few taps whenever you are ready.",
+      "cta": "Register Shop"
+    },
+    "tip": {
+      "eyebrow": "Pro Tip",
+      "title": "Optimizing Your Listings",
+      "description": "Clear photos and accurate location details help customers discover your shop faster.",
+      "learnMore": "Learn More"
+    },
+    "empty": {
+      "title": "No shops yet",
+      "description": "You can start with one shop and keep adding more whenever your business grows.",
+      "cta": "Create first shop"
+    }
+  },
+  "Products": {
+    "units": {
+      "kg": "kg",
+      "g": "g",
+      "liter": "liter",
+      "ml": "ml",
+      "packet": "packet",
+      "piece": "piece",
+      "bag": "bag",
+      "box": "box",
+      "quintal": "quintal"
+    },
+    "stock": {
+      "inStock": "In stock",
+      "lowStock": "Low stock",
+      "outOfStock": "Out of stock"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "minName": "Enter at least 2 characters.",
+      "minCategory": "Enter at least 2 characters.",
+      "invalidAmount": "Enter an amount greater than zero.",
+      "requiredUnit": "Choose a unit.",
+      "invalidStockQuantity": "Enter a valid stock quantity.",
+      "maxProductImages": "Upload up to {count} product images.",
+      "maxDescription": "Description is too long.",
+      "maxCustomFieldName": "Field name is too long.",
+      "maxCustomFieldValue": "Field value is too long."
+    },
+    "inventory": {
+      "title": "Inventory",
+      "heading": "Product inventory",
+      "description": "Manage all products listed under {shop}.",
+      "backToShops": "Back to shops",
+      "addProduct": "Add Product",
+      "searchPlaceholder": "Search products by name, category, or details",
+      "filters": {
+        "all": "All Categories"
+      },
+      "stats": {
+        "totalProducts": "Total Products",
+        "lowStock": "Low Stock Alerts"
+      },
+      "stockLine": "{quantity} {unit} available",
+      "actions": {
+        "view": "View",
+        "edit": "Edit"
+      },
+      "empty": {
+        "title": "No products yet",
+        "description": "Add the first product for this shop to start managing stock and pricing.",
+        "cta": "Add first product"
+      },
+      "noResults": {
+        "title": "No matching products",
+        "description": "Try another search or switch the category filter."
+      }
+    },
+    "form": {
+      "addTitle": "Add Product",
+      "editTitle": "Edit Product",
+      "addDescription": "Create a product for {shop} with pricing, stock, photos, and extra fields.",
+      "editDescription": "Update product details, stock, pricing, photos, and extra fields.",
+      "saveAction": "Save",
+      "save": "Save Product",
+      "update": "Update Product",
+      "saving": "Saving...",
+      "back": "Back",
+      "imageAlt": "Product image preview",
+      "removeImage": "Remove image",
+      "fields": {
+        "productImages": "Product photos",
+        "productImagesHelper": "Choose up to {count} photos.",
+        "productImagesCount": "{count}/{max}",
+        "name": "Product name",
+        "category": "Category",
+        "price": "Price",
+        "unit": "Unit",
+        "stockQuantity": "Stock quantity",
+        "description": "Description / notes"
+      },
+      "placeholders": {
+        "name": "e.g. Hybrid Seeds",
+        "category": "Type a category if needed",
+        "price": "0.00",
+        "stockQuantity": "0",
+        "description": "Enter product details, usage notes, or batch information..."
+      },
+      "customFields": {
+        "title": "Extra fields",
+        "description": "Add short name and value details one by one.",
+        "add": "Add field",
+        "empty": "No extra fields added yet.",
+        "fieldName": "Field name",
+        "fieldValue": "Field value",
+        "fieldNamePlaceholder": "e.g. Brand",
+        "fieldValuePlaceholder": "e.g. Pioneer",
+        "remove": "Remove field"
+      },
+      "toast": {
+        "created": "Product created successfully.",
+        "updated": "Product updated successfully.",
+        "saveFailed": "Unable to save the product right now.",
+        "maxImages": "You can add up to {count} product images.",
+        "imageUploadFailed": "Unable to upload the product images right now."
+      }
+    },
+    "detail": {
+      "title": "Product Details",
+      "back": "Back to inventory",
+      "heroEyebrow": "Product overview",
+      "heroFallback": "Photo will appear here once you add one.",
+      "previewImage": "Preview image",
+      "fromShop": "From {shop}",
+      "pricePerUnit": "Price per {unit}",
+      "highlightsTitle": "Key highlights",
+      "specsTitle": "Technical specs",
+      "descriptionTitle": "Description",
+      "additionalFieldsTitle": "Additional fields",
+      "shopInfoTitle": "Shop information",
+      "updatedOn": "Updated on {date}",
+      "notAvailable": "Not available",
+      "labels": {
+        "category": "Category",
+        "shop": "Shop",
+        "address": "Address",
+        "updated": "Last updated",
+        "shopTypes": "Shop types"
+      },
+      "stats": {
+        "stock": "Available stock",
+        "unit": "Unit"
+      },
+      "actions": {
+        "edit": "Edit Product",
+        "delete": "Delete Product",
+        "backToInventory": "Back to Inventory"
+      },
+      "toast": {
+        "deleted": "Product deleted successfully.",
+        "deleteFailed": "Unable to delete the product right now."
+      }
+    },
+    "deleteDialog": {
+      "title": "Delete this product?",
+      "description": "This product will be removed from the shop inventory. You cannot undo this action.",
+      "cancel": "Cancel",
+      "confirm": "Delete Product",
+      "deleting": "Deleting..."
+    }
+  },
+  "Transactions": {
+    "eyebrow": "Transaction entry",
+    "title": "New Transaction",
+    "description": "Capture farm or shop money movement quickly with the details you may need later.",
+    "back": "Back to transactions",
+    "fields": {
+      "scope": "Scope",
+      "type": "Type",
+      "shop": "Shop",
+      "amount": "Amount",
+      "category": "Select category",
+      "date": "Date",
+      "referenceName": "Name",
+      "referencePhone": "Phone number",
+      "note": "Notes"
+    },
+    "scope": {
+      "personal": "Personal",
+      "shop": "Shop"
+    },
+    "type": {
+      "income": "Income",
+      "expense": "Expense"
+    },
+    "categories": {
+      "seeds": "Seeds",
+      "fertilizer": "Fertilizer",
+      "food": "Food",
+      "medical": "Medical",
+      "sale": "Sale",
+      "diesel": "Diesel",
+      "repair": "Repair",
+      "other": "Other"
+    },
+    "placeholders": {
+      "shop": "Choose a shop",
+      "amount": "0.00",
+      "referenceName": "Supplier or customer name",
+      "referencePhone": "9100000000",
+      "note": "Describe the transaction..."
+    },
+    "emptyShop": {
+      "title": "Add a shop first",
+      "description": "Shop transactions need one saved shop under your account.",
+      "cta": "Create shop"
+    },
+    "save": "Save Transaction",
+    "savePending": "Saving...",
+    "toast": {
+      "saved": "Transaction saved.",
+      "saveFailed": "Unable to save the transaction right now."
+    },
+    "history": {
+      "eyebrow": "Transactions overview",
+      "title": "Transactions",
+      "description": "Search and filter your personal and shop entries in one place.",
+      "notifications": "Notifications",
+      "new": "Add transaction",
+      "monthlyIncome": "Monthly income",
+      "monthlyExpense": "Monthly expense",
+      "monthLabel": "{month}",
+      "searchPlaceholder": "Search by name or category",
+      "results": "{count} transactions",
+      "filters": {
+        "dateRange": "Date range",
+        "type": "Type",
+        "scope": "Scope",
+        "shop": "Shop",
+        "allTypes": "All types",
+        "allScopes": "All scopes",
+        "allShops": "All shops",
+        "clear": "Clear filters"
+      },
+      "range": {
+        "clear": "Remove range"
+      },
+      "dayLabels": {
+        "today": "Today",
+        "yesterday": "Yesterday"
+      },
+      "empty": {
+        "title": "No transactions yet",
+        "description": "Start with your first income or expense entry and it will appear here."
+      },
+      "noResults": {
+        "title": "No matching transactions",
+        "description": "Try changing the search text or clearing some filters."
+      }
+    },
+    "validation": {
+      "required": "This field is required.",
+      "requiredScope": "Choose personal or shop.",
+      "requiredType": "Choose income or expense.",
+      "invalidAmount": "Enter an amount greater than zero.",
+      "requiredCategory": "Choose a category.",
+      "requiredDate": "Choose a valid date.",
+      "invalidReferencePhone": "Enter a valid 10-digit phone number.",
+      "requiredShop": "Choose a shop for shop transactions.",
+      "requiredReferenceName": "Add a name when a phone number is provided.",
+      "maxReferenceName": "Name is too long.",
+      "maxNote": "Notes are too long."
+    }
+  },
+  "Profile": {
+    "headerTitle": "सेटिंग्स और प्रोफाइल",
+    "common": {
+      "backToProfile": "प्रोफाइल पर वापस जाएं"
+    },
+    "main": {
+      "fallbackName": "किसान",
+      "accountSettings": "अकाउंट सेटिंग्स",
+      "appPreferences": "एप प्रेफरेंसेस",
+      "support": "सहायता",
+      "editProfile": "प्रोफाइल एडिट करें",
+      "myShops": "मेरी दुकानें",
+      "shopCount": "{count, plural, =0 {अभी कोई दुकान नहीं} one {# दुकान तैयार है} other {# दुकानें तैयार हैं}}",
+      "version": "Kisan Seva v{version}"
+    },
+    "editForm": {
+      "title": "प्रोफाइल एडिट करें",
+      "badge": "प्रोफाइल",
+      "intro": "अपने किसान विवरण अपडेट करें ताकि अलर्ट और अकाउंट जानकारी सही रहे।",
+      "submit": "बदलाव सेव करें",
+      "saved": "प्रोफाइल अपडेट हो गई।"
+    },
+    "language": {
+      "title": "भाषा",
+      "description": "Kishan Seva में दिखने वाली भाषा चुनें।",
+      "englishLabel": "English",
+      "englishDescription": "एप को अंग्रेज़ी में देखें।",
+      "hindiLabel": "हिंदी",
+      "hindiDescription": "एप को हिंदी में देखें।",
+      "selected": "चुनी गई",
+      "choose": "चुनें",
+      "updated": "भाषा अपडेट हो गई।",
+      "updateFailed": "अभी भाषा अपडेट नहीं हो सकी।"
+    },
+    "notification": {
+      "title": "नोटिफिकेशन्स",
+      "description": "लॉगिन या नया अकाउंट बनने के बाद हम इस डिवाइस पर नोटिफिकेशन अनुमति मांगते हैं ताकि मौसम और रिमाइंडर अलर्ट मिल सकें।",
+      "loadingShort": "जांच हो रही है",
+      "enabledShort": "चालू",
+      "blockedShort": "ब्लॉक्ड",
+      "unsupportedShort": "सपोर्ट नहीं है",
+      "askShort": "पूछें",
+      "enabledTitle": "नोटिफिकेशन्स चालू हैं",
+      "enabledDescription": "यह डिवाइस मौसम और जरूरी अलर्ट लेने के लिए तैयार है।",
+      "askTitle": "अभी अनुमति नहीं चुनी गई",
+      "askDescription": "आप चाहें तो अभी नोटिफिकेशन की अनुमति दे सकते हैं।",
+      "blockedTitle": "नोटिफिकेशन्स ब्लॉक हैं",
+      "blockedDescription": "इन्हें फिर से चालू करने के लिए अपने ब्राउज़र की साइट सेटिंग्स में अनुमति दें।",
+      "unsupportedTitle": "यह ब्राउज़र सपोर्ट नहीं करता",
+      "unsupportedDescription": "इस डिवाइस या ब्राउज़र में वेब नोटिफिकेशन उपलब्ध नहीं हैं।",
+      "enableButton": "नोटिफिकेशन्स चालू करें",
+      "enabling": "चालू किया जा रहा है...",
+      "enabledToast": "नोटिफिकेशन्स चालू हो गए।",
+      "blockedToast": "नोटिफिकेशन अनुमति ब्लॉक हो गई।",
+      "enableFailed": "अभी नोटिफिकेशन अनुमति नहीं मिल सकी।",
+      "whenWeAskTitle": "हम कब पूछते हैं",
+      "whenWeAskDescription": "नए अकाउंट या लॉगिन के तुरंत बाद हम पहली बार अनुमति मांगते हैं ताकि शुरू से ही अलर्ट चालू किए जा सकें।",
+      "browserHint": "अगर आपने पहले ब्लॉक किया है, तो ब्राउज़र साइट सेटिंग्स में जाकर फिर से अनुमति दें।"
+    },
+    "helpCenter": {
+      "title": "हेल्प सेंटर",
+      "description": "रोज़मर्रा के इस्तेमाल के लिए छोटे और साफ जवाब।",
+      "items": {
+        "profileTitle": "प्रोफाइल क्यों पूरी करें?",
+        "profileDescription": "नाम और पता सेव होने से अकाउंट बेहतर तरीके से फीचर दिखा सकता है।",
+        "otpTitle": "OTP काम न करे तो क्या करें?",
+        "otpDescription": "60 सेकंड बाद दोबारा OTP मांगें और वही फोन नंबर इस्तेमाल करें जो अकाउंट से जुड़ा है।",
+        "shopsTitle": "दुकानें कैसे जोड़ें?",
+        "shopsDescription": "एक ही अकाउंट में कई दुकानें जोड़ सकते हैं। हर दुकान के लिए नाम, पता और कैटेगरी सेव करें।",
+        "transactionsTitle": "लेनदेन कहाँ दिखेंगे?",
+        "transactionsDescription": "सारे पर्सनल और दुकान वाले लेनदेन ट्रांजैक्शन्स स्क्रीन पर दिखते हैं।"
+      }
+    },
+    "privacy": {
+      "title": "प्राइवेसी पॉलिसी",
+      "description": "Kishan Seva आपकी अकाउंट जानकारी का उपयोग कैसे करता है।",
+      "sections": {
+        "accountTitle": "अकाउंट जानकारी",
+        "accountDescription": "हम आपके फोन नंबर, नाम और पते का उपयोग आपके अकाउंट की पहचान और सही जानकारी दिखाने के लिए करते हैं।",
+        "usageTitle": "एप उपयोग",
+        "usageDescription": "दुकान, प्रोडक्ट और ट्रांजैक्शन डेटा सिर्फ आपके अनुभव और फीचर चलाने के लिए इस्तेमाल होता है।",
+        "notificationsTitle": "नोटिफिकेशन अनुमति",
+        "notificationsDescription": "ब्राउज़र नोटिफिकेशन अनुमति डिवाइस-आधारित होती है और तभी इस्तेमाल होती है जब आप अनुमति देते हैं।",
+        "controlTitle": "आपका नियंत्रण",
+        "controlDescription": "आप प्रोफाइल अपडेट कर सकते हैं, भाषा बदल सकते हैं और ब्राउज़र सेटिंग्स से नोटिफिकेशन अनुमति बदल सकते हैं।"
+      }
+    },
+    "logout": {
+      "label": "लॉगआउट",
+      "pending": "लॉगआउट हो रहा है...",
+      "failed": "अभी लॉगआउट नहीं हो सका।"
+    }
+  }
+}

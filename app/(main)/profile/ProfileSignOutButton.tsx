@@ -1,16 +1,18 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { Logout03Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 
-export default function SignOutButton() {
-  const t = useTranslations("Home");
+export default function ProfileSignOutButton() {
   const router = useRouter();
+  const t = useTranslations("Profile");
   const [isPending, setIsPending] = useState(false);
 
   async function handleSignOut() {
@@ -20,14 +22,14 @@ export default function SignOutButton() {
       const response = await authClient.signOut();
 
       if (response.error) {
-        throw new Error(response.error.message || "Unable to sign out");
+        throw new Error(response.error.message || t("logout.failed"));
       }
 
       router.push("/");
       router.refresh();
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Unable to sign out",
+        error instanceof Error ? error.message : t("logout.failed"),
       );
     } finally {
       setIsPending(false);
@@ -37,12 +39,13 @@ export default function SignOutButton() {
   return (
     <Button
       type="button"
-      variant="outline"
+      variant="destructive"
+       className="w-full"
       onClick={handleSignOut}
       disabled={isPending}
-      className="w-full"
     >
-      {isPending ? t("authenticated.signingOut") : t("authenticated.signOut")}
+      <HugeiconsIcon icon={Logout03Icon} size={18} />
+      {isPending ? t("logout.pending") : t("logout.label")}
     </Button>
   );
 }
