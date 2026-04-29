@@ -617,5 +617,10 @@
       "pending": "लॉगआउट हो रहा है...",
       "failed": "अभी लॉगआउट नहीं हो सका।"
     }
+  },
+  "AppNotifications": {
+    "foreground": {
+      "fallbackTitle": "नया नोटिफिकेशन"
+    }
   }
 }

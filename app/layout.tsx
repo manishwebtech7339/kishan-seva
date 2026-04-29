@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import NotificationBootstrap from "@/components/shared/NotificationBootstrap";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import "./globals.css";
@@ -33,6 +34,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getLocale();
+  const firebaseCloudMessagingWebPushKey =
+    process.env.FIREBASE_CLOUD_MESSAGING_WEB_PUSH_KEY ??
+    "";
 
   return (
     <html
@@ -47,7 +51,10 @@ export default async function RootLayout({
       )}
     >
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <NotificationBootstrap webPushKey={firebaseCloudMessagingWebPushKey} />
+          {children}
+        </NextIntlClientProvider>
         <Toaster />
       </body>
     </html>

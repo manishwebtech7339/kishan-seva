@@ -552,7 +552,7 @@
       "description": "Choose the language you want to use in Kishan Seva.",
       "englishLabel": "English",
       "englishDescription": "Use the app in English.",
-      "hindiLabel": "\u0939\u093f\u0902\u0926\u0940",
+      "hindiLabel": "हिंदी",
       "hindiDescription": "Use the app in Hindi.",
       "selected": "Selected",
       "choose": "Choose",
@@ -616,6 +616,11 @@
       "label": "Logout",
       "pending": "Logging out...",
       "failed": "Unable to log out right now."
+    }
+  },
+  "AppNotifications": {
+    "foreground": {
+      "fallbackTitle": "New notification"
     }
   }
 }

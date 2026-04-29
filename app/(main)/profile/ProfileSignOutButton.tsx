@@ -9,6 +9,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
+import { clearFirebaseMessagingToken } from "@/lib/firebaseMessaging";
 
 export default function ProfileSignOutButton() {
   const router = useRouter();
@@ -18,6 +19,18 @@ export default function ProfileSignOutButton() {
   async function handleSignOut() {
     try {
       setIsPending(true);
+
+      const token = await clearFirebaseMessagingToken();
+
+      if (token) {
+        await fetch("/api/users/notification-devices", {
+          method: "DELETE",
+          headers: {
+            "content-type": "application/json",
+          },
+          body: JSON.stringify({ token }),
+        }).catch(() => undefined);
+      }
 
       const response = await authClient.signOut();
 

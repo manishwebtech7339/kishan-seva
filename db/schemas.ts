@@ -229,3 +229,56 @@ export type TransactionDocument = InferSchemaType<typeof transactionSchema>;
 export const TransactionModel =
   (models.Transaction as Model<TransactionDocument> | undefined) ??
   model<TransactionDocument>("Transaction", transactionSchema);
+
+const notificationDeviceSchema = new Schema(
+  {
+    userId: {
+      type: String,
+      required: true,
+      trim: true,
+      index: true,
+    },
+    token: {
+      type: String,
+      required: true,
+      trim: true,
+      unique: true,
+    },
+    platform: {
+      type: String,
+      required: true,
+      trim: true,
+      default: "web",
+    },
+    userAgent: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+    lastSeenAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+notificationDeviceSchema.index({ userId: 1, updatedAt: -1 });
+notificationDeviceSchema.index({ userId: 1, isActive: 1 });
+
+export type NotificationDeviceDocument = InferSchemaType<
+  typeof notificationDeviceSchema
+>;
+
+export const NotificationDeviceModel =
+  (models.NotificationDevice as Model<NotificationDeviceDocument> | undefined) ??
+  model<NotificationDeviceDocument>(
+    "NotificationDevice",
+    notificationDeviceSchema,
+  );
