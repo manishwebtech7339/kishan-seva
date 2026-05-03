@@ -1,0 +1,223 @@
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Location01Icon, Plant01Icon, Store04Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import { formatCurrency } from "@/lib/formatCurrency";
+import {
+  createMarketplaceQueryString,
+  marketplacePageSize,
+  type MarketplacePageResult,
+  type MarketplacePageSearchParams,
+  type MarketplaceProductListItem,
+  type MarketplaceShopListItem,
+  type MarketplaceTab,
+} from "@/lib/marketplace";
+import { cn } from "@/lib/utils";
+
+type MarketplaceProps = {
+  activeTab: MarketplaceTab;
+  params: MarketplacePageSearchParams;
+  products: MarketplacePageResult<MarketplaceProductListItem>;
+  shops: MarketplacePageResult<MarketplaceShopListItem>;
+};
+
+function ProductCard({
+  item,
+  unitLabel,
+}: {
+  item: MarketplaceProductListItem;
+  unitLabel: string;
+}) {
+  return (
+    <Link href={`/marketplace/${item.shopId}/${item.id}`} className="block">
+      <Card size="sm" className="transition-colors hover:bg-muted/40">
+        <CardContent className="flex items-start gap-3">
+          <div
+            className="size-16 shrink-0 rounded-2xl bg-muted bg-cover bg-center"
+            style={item.image ? { backgroundImage: `url(${item.image})` } : undefined}
+          >
+            {!item.image ? (
+              <div className="grid size-full place-content-center text-muted-foreground">
+                <HugeiconsIcon icon={Plant01Icon} size={20} />
+              </div>
+            ) : null}
+          </div>
+
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="truncate text-base">{item.name}</h3>
+                <p className="truncate text-sm text-muted-foreground">{item.shopName}</p>
+              </div>
+
+              <p className="shrink-0 text-sm font-semibold text-primary">
+                {formatCurrency({ amount: item.price })}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <Badge variant="secondary">{item.category}</Badge>
+              <Badge variant="outline">{unitLabel}</Badge>
+            </div>
+
+            <p className="truncate text-xs text-muted-foreground">
+              {item.stockQuantity} {unitLabel} available
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+    </Link>
+  );
+}
+
+function ShopCard({
+  item,
+  categoryLabels,
+}: {
+  item: MarketplaceShopListItem;
+  categoryLabels: Record<string, string>;
+}) {
+  return (
+    <Link href={`/marketplace/${item.id}`} className="block">
+      <Card size="sm" className="transition-colors hover:bg-muted/40">
+        <CardContent className="flex items-start gap-3">
+          <div
+            className="size-16 shrink-0 rounded-2xl bg-muted bg-cover bg-center"
+            style={item.image ? { backgroundImage: `url(${item.image})` } : undefined}
+          >
+            {!item.image ? (
+              <div className="grid size-full place-content-center text-muted-foreground">
+                <HugeiconsIcon icon={Store04Icon} size={20} />
+              </div>
+            ) : null}
+          </div>
+
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="space-y-1">
+              <h3 className="truncate text-base">{item.name}</h3>
+              <div className="flex items-start gap-2 text-sm text-muted-foreground">
+                <HugeiconsIcon icon={Location01Icon} size={14} className="mt-0.5 shrink-0" />
+                <p className="line-clamp-2">{item.address}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {item.categories.slice(0, 3).map((category) => (
+                <Badge key={category} variant="outline">
+                  {categoryLabels[category] ?? category}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </Link>
+  );
+}
+
+export default async function Marketplace({
+  activeTab,
+  params,
+  products,
+  shops,
+}: MarketplaceProps) {
+  const [t, productUnitT, shopCategoryT] = await Promise.all([
+    getTranslations("Marketplace"),
+    getTranslations("Products.units"),
+    getTranslations("AuthProfile.shop.categories"),
+  ]);
+  const categoryLabels = {
+    seeds: shopCategoryT("seeds"),
+    fertilizer: shopCategoryT("fertilizer"),
+    tools: shopCategoryT("tools"),
+    irrigation: shopCategoryT("irrigation"),
+  };
+
+  const currentState = activeTab === "products" ? products : shops;
+  const tabHref = (tab: MarketplaceTab) => {
+    const queryString = createMarketplaceQueryString(params, { tab });
+    return `/marketplace${queryString ? `?${queryString}` : ""}`;
+  };
+  const loadMoreHref =
+    activeTab === "products"
+      ? `/marketplace?${createMarketplaceQueryString(params, {
+          tab: "products",
+          productsLimit: params.productsLimit + marketplacePageSize,
+        })}`
+      : `/marketplace?${createMarketplaceQueryString(params, {
+          tab: "shops",
+          shopsLimit: params.shopsLimit + marketplacePageSize,
+        })}`;
+
+  return (
+    <section className="flex flex-1 flex-col gap-4">
+      <div className="grid w-full grid-cols-2 rounded-full bg-muted p-1">
+        {(["products", "shops"] as const).map((tab) => (
+          <Link
+            key={tab}
+            href={tabHref(tab)}
+            className={cn(
+              "flex h-10 items-center justify-center rounded-full text-sm font-medium transition-colors",
+              activeTab === tab
+                ? "bg-background text-foreground"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {tab === "products" ? t("tabs.products") : t("tabs.shops")}
+          </Link>
+        ))}
+      </div>
+
+      {currentState.items.length === 0 ? (
+        <Empty className="border border-dashed border-border bg-card py-12">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <HugeiconsIcon icon={activeTab === "products" ? Plant01Icon : Store04Icon} />
+            </EmptyMedia>
+            <EmptyTitle>
+              {activeTab === "products"
+                ? t("states.emptyProductsTitle")
+                : t("states.emptyShopsTitle")}
+            </EmptyTitle>
+            <EmptyDescription>
+              {activeTab === "products"
+                ? t("states.emptyProductsDescription")
+                : t("states.emptyShopsDescription")}
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      ) : (
+        <div className="space-y-3">
+          {activeTab === "products"
+            ? products.items.map((item) => (
+                <ProductCard
+                  key={item.id}
+                  item={item}
+                  unitLabel={productUnitT(item.unit)}
+                />
+              ))
+            : shops.items.map((item) => (
+                <ShopCard key={item.id} item={item} categoryLabels={categoryLabels} />
+              ))}
+        </div>
+      )}
+
+      {currentState.hasMore ? (
+        <Button asChild variant="outline" className="w-full">
+          <Link href={loadMoreHref}>{t("states.loadMore")}</Link>
+        </Button>
+      ) : null}
+    </section>
+  );
+}

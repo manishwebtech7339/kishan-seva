@@ -643,6 +643,51 @@
       "failed": "Unable to log out right now."
     }
   },
+  "Marketplace": {
+    "title": "Marketplace",
+    "description": "Browse products and shops with simple search and location filters.",
+    "header": {
+      "notifications": "Notifications",
+      "settings": "Settings"
+    },
+    "filters": {
+      "searchLabel": "Search products or shops",
+      "searchPlaceholder": "Search products or shops...",
+      "locationPlaceholder": "Enter location",
+      "locationHelper": "Filter by location",
+      "apply": "Apply Filters",
+      "useCurrentLocation": "Use Current Location",
+      "locating": "Getting location...",
+      "searchingLocations": "Searching locations...",
+      "noLocationsFound": "No matching locations found.",
+      "locationUnavailable": "Location search is not available right now.",
+      "locationUnsupported": "This device does not support current location.",
+      "locationDenied": "Location permission was denied. Please allow it and try again.",
+      "locationFetchFailed": "We could not fetch your current location right now.",
+      "locationAddressFailed": "We found your location, but could not convert it into an address.",
+      "placeDetailsFailed": "We could not load the selected address."
+    },
+    "tabs": {
+      "products": "Products",
+      "shops": "Shops"
+    },
+    "states": {
+      "loading": "Loading marketplace items...",
+      "loadMore": "Load More",
+      "loadingMore": "Loading more...",
+      "loadFailed": "Unable to load marketplace items right now.",
+      "emptyProductsTitle": "No products found",
+      "emptyProductsDescription": "Try another search or location to find products.",
+      "emptyShopsTitle": "No shops found",
+      "emptyShopsDescription": "Try another search or location to find shops."
+    },
+    "detail": {
+      "backToMarketplace": "Back to Marketplace",
+      "backToShop": "Back to Shop",
+      "shopPlaceholder": "This shop detail page is ready for the next UI pass.",
+      "productPlaceholder": "This product detail page is ready for the next UI pass."
+    }
+  },
   "AppNotifications": {
     "foreground": {
       "fallbackTitle": "New notification"
