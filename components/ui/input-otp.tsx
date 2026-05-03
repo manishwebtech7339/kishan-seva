@@ -31,13 +31,7 @@ function InputOTP({
     >
       {Array.from({ length }).map((_, index) => (
         <React.Fragment key={index}>
-          {index === Math.ceil(length / 2) && (
-            <span
-              aria-hidden="true"
-              className="mx-1 h-1.5 w-1.5 rounded-full bg-border"
-            />
-          )}
-          <OTPFieldPreview.Input
+                   <OTPFieldPreview.Input
             className={cn(
               "size-12 rounded-md border border-border bg-background text-center text-lg font-black shadow-xs outline-none transition",
               "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20",

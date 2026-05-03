@@ -131,19 +131,19 @@
   }
 
   h1 {
-    @apply font-heading scroll-m-20 text-4xl font-semibold tracking-tight;
+    @apply font-heading scroll-m-20 text-3xl font-semibold tracking-tight;
   }
 
   h2 {
-    @apply font-heading scroll-m-20 text-2xl font-semibold tracking-tight;
-  }
-
-  h3 {
     @apply font-heading scroll-m-20 text-xl font-semibold tracking-tight;
   }
 
-  h4 {
+  h3 {
     @apply font-heading scroll-m-20 text-lg font-semibold tracking-tight;
+  }
+
+  h4 {
+    @apply font-heading scroll-m-20 text-base font-semibold tracking-tight;
   }
 
   h5 {

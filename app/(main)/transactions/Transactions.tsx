@@ -554,7 +554,7 @@ export default function TransactionsHistoryView({
                       <Card
                         key={transaction.id}
                         size="sm"
-                        className="rounded-[1.35rem] y-4 shadow-[0_14px_28px_-24px_rgba(15,23,42,0.55)]"
+                        
                       >
                         <CardContent className="flex items-center gap-3">
                           <div
