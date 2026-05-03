@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import usePlacesAutocompleteService from "react-google-autocomplete/lib/usePlacesAutocompleteService";
+import usePlacesAutocompleteService, {
+  type PlaceDetailsResult,
+  type PlacePrediction,
+} from "react-google-autocomplete/lib/usePlacesAutocompleteService";
 import {
   Location01Icon,
   MapsLocation01Icon,
@@ -90,6 +93,58 @@ export default function AddressField({
     setInputValue(value.address);
   }, [value.address]);
 
+  function getGoogleMaps() {
+    return (
+      window as Window & {
+        google?: {
+          maps?: {
+            Geocoder?: new () => {
+              geocode: (
+                request: { location: { lat: number; lng: number } },
+                callback: (
+                  results: Array<{
+                    formatted_address?: string;
+                    place_id?: string;
+                  }> | null,
+                  status: string,
+                ) => void,
+              ) => void;
+            };
+            places?: {
+              PlacesService: new (
+                container: HTMLDivElement,
+              ) => {
+                getDetails: (
+                  request: {
+                    placeId: string;
+                    fields: string[];
+                  },
+                  callback: (place: PlaceDetailsResult | null) => void,
+                ) => void;
+              };
+            };
+          };
+        };
+      }
+    ).google;
+  }
+
+  function getPlacesService() {
+    if (placesService) {
+      return placesService;
+    }
+
+    const googleMaps = getGoogleMaps();
+
+    if (!googleMaps?.maps?.places?.PlacesService) {
+      return null;
+    }
+
+    return new googleMaps.maps.places.PlacesService(
+      document.createElement("div"),
+    );
+  }
+
   useEffect(() => {
     function handlePointerDown(event: MouseEvent) {
       if (!containerRef.current?.contains(event.target as Node)) {
@@ -105,7 +160,9 @@ export default function AddressField({
   }, []);
 
   async function ensureApiReady() {
-    if (apiKey && placesService) {
+    const googleMaps = getGoogleMaps();
+
+    if (apiKey && googleMaps?.maps) {
       return true;
     }
 
@@ -138,18 +195,19 @@ export default function AddressField({
 
   async function handleSuggestionSelect(placeId: string) {
     const ready = await ensureApiReady();
+    const livePlacesService = getPlacesService();
 
-    if (!ready || !placesService) {
+    if (!ready || !livePlacesService) {
       return;
     }
 
     try {
-      placesService.getDetails(
+      livePlacesService.getDetails(
         {
           placeId,
           fields: ["formatted_address", "geometry", "place_id"],
         },
-        (place) => {
+        (place: PlaceDetailsResult | null) => {
           if (!place?.formatted_address) {
             toast.error(messages.placeDetailsFailed);
             return;
@@ -192,26 +250,7 @@ export default function AddressField({
     navigator.geolocation.getCurrentPosition(
       async (position) => {
         try {
-          const googleMaps = (
-            window as Window & {
-              google?: {
-                maps?: {
-                  Geocoder: new () => {
-                    geocode: (
-                      request: { location: { lat: number; lng: number } },
-                      callback: (
-                        results: Array<{
-                          formatted_address?: string;
-                          place_id?: string;
-                        }> | null,
-                        status: string,
-                      ) => void,
-                    ) => void;
-                  };
-                };
-              };
-            }
-          ).google;
+          const googleMaps = getGoogleMaps();
 
           if (!googleMaps?.maps?.Geocoder) {
             throw new Error("Geocoder unavailable");
@@ -333,7 +372,7 @@ export default function AddressField({
                 </div>
               ) : placePredictions.length > 0 ? (
                 <div className="divide-y divide-border/60">
-                  {placePredictions.map((suggestion) => (
+                  {placePredictions.map((suggestion: PlacePrediction) => (
                     <button
                       key={suggestion.place_id}
                       type="button"

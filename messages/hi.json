@@ -233,6 +233,19 @@
         "shopName": "e.g. Patel Agro Center",
         "shopAddress": "Street, village, town, district"
       },
+      "addressField": {
+        "helperText": "Add your shop location for accurate address details",
+        "useCurrentLocation": "Use current location",
+        "locating": "Getting location...",
+        "searching": "Searching addresses...",
+        "noResults": "No matching addresses found.",
+        "apiUnavailable": "Address search is not available right now.",
+        "locationUnsupported": "This device does not support current location.",
+        "locationDenied": "Location permission was denied. Please allow it and try again.",
+        "locationUnavailable": "We could not fetch your current location right now.",
+        "locationAddressFailed": "We found your location, but could not convert it into an address.",
+        "placeDetailsFailed": "We could not load the selected address."
+      },
       "categories": {
         "seeds": "Seeds",
         "fertilizer": "Fertilizer",

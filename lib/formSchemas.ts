@@ -53,6 +53,9 @@ export function createShopSchema(t: TranslationFn) {
   return z.object({
     shopName: commonFieldSchema(t).min(2, { message: t("minShopName") }),
     shopAddress: commonFieldSchema(t).min(5, { message: t("minAddress") }),
+    shopAddressLatitude: z.number().min(-90).max(90).nullable().optional(),
+    shopAddressLongitude: z.number().min(-180).max(180).nullable().optional(),
+    shopAddressPlaceId: z.string().trim().nullable().optional(),
     categories: z
       .array(
         z.enum(shopCategoryValues, {

@@ -13,7 +13,6 @@ import {
   ArrowRight01Icon,
   Cancel01Icon,
   CornIcon,
-  Location01Icon,
   Plant01Icon,
   Store04Icon,
   ToolsIcon,
@@ -21,6 +20,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
+import AddressField from "@/components/shared/AddressField";
 import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
 import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
@@ -71,17 +71,26 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
     control,
     handleSubmit,
     reset,
+    setValue,
+    watch,
     formState: { isSubmitting },
   } = useForm<ShopFormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       shopName: "",
       shopAddress: "",
+      shopAddressLatitude: null,
+      shopAddressLongitude: null,
+      shopAddressPlaceId: null,
       categories: [defaultShopCategory],
       brandingImage: undefined,
     },
     mode: "onBlur",
   });
+
+  const shopAddressLatitude = watch("shopAddressLatitude");
+  const shopAddressLongitude = watch("shopAddressLongitude");
+  const shopAddressPlaceId = watch("shopAddressPlaceId");
 
   useEffect(() => {
     return () => {
@@ -129,6 +138,9 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
         reset({
           shopName: data.data.shop.shopName || "",
           shopAddress: data.data.shop.shopAddress || "",
+          shopAddressLatitude: data.data.shop.shopAddressLatitude ?? null,
+          shopAddressLongitude: data.data.shop.shopAddressLongitude ?? null,
+          shopAddressPlaceId: data.data.shop.shopAddressPlaceId ?? null,
           categories:
             data.data.shop.categories?.length > 0
               ? data.data.shop.categories
@@ -190,6 +202,9 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
           body: JSON.stringify({
             shopName: values.shopName,
             shopAddress: values.shopAddress,
+            shopAddressLatitude: values.shopAddressLatitude ?? null,
+            shopAddressLongitude: values.shopAddressLongitude ?? null,
+            shopAddressPlaceId: values.shopAddressPlaceId ?? null,
             categories: values.categories,
             brandingImageUrl,
           }),
@@ -325,19 +340,52 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel>{t("shop.fields.shopAddress")}</FieldLabel>
                   <FieldContent>
-                    <InputGroup>
-                      <InputGroupAddon>
-                        <HugeiconsIcon
-                          icon={Location01Icon}
-                          className="text-primary"
-                        />
-                      </InputGroupAddon>
-
-                      <InputGroupInput
-                        {...field}
-                        placeholder={t("shop.placeholders.shopAddress")}
-                      />
-                    </InputGroup>
+                    <AddressField
+                      value={{
+                        address: field.value ?? "",
+                        latitude: shopAddressLatitude ?? null,
+                        longitude: shopAddressLongitude ?? null,
+                        placeId: shopAddressPlaceId ?? null,
+                      }}
+                      onChange={(nextValue) => {
+                        field.onChange(nextValue.address);
+                        setValue("shopAddressLatitude", nextValue.latitude, {
+                          shouldDirty: true,
+                        });
+                        setValue("shopAddressLongitude", nextValue.longitude, {
+                          shouldDirty: true,
+                        });
+                        setValue("shopAddressPlaceId", nextValue.placeId, {
+                          shouldDirty: true,
+                        });
+                      }}
+                      onBlur={field.onBlur}
+                      placeholder={t("shop.placeholders.shopAddress")}
+                      invalid={fieldState.invalid}
+                      messages={{
+                        helperText: t("shop.addressField.helperText"),
+                        useCurrentLocation: t(
+                          "shop.addressField.useCurrentLocation",
+                        ),
+                        locating: t("shop.addressField.locating"),
+                        searching: t("shop.addressField.searching"),
+                        noResults: t("shop.addressField.noResults"),
+                        apiUnavailable: t("shop.addressField.apiUnavailable"),
+                        locationUnsupported: t(
+                          "shop.addressField.locationUnsupported",
+                        ),
+                        locationDenied: t("shop.addressField.locationDenied"),
+                        locationUnavailable: t(
+                          "shop.addressField.locationUnavailable",
+                        ),
+                        locationAddressFailed: t(
+                          "shop.addressField.locationAddressFailed",
+                        ),
+                        placeDetailsFailed: t(
+                          "shop.addressField.placeDetailsFailed",
+                        ),
+                      }}
+                    />
 
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />

@@ -30,6 +30,19 @@ const shopSchema = new Schema(
       required: true,
       trim: true,
     },
+    addressLatitude: {
+      type: Number,
+      default: null,
+    },
+    addressLongitude: {
+      type: Number,
+      default: null,
+    },
+    addressPlaceId: {
+      type: String,
+      trim: true,
+      default: null,
+    },
     categories: {
       type: [
         {
@@ -50,6 +63,12 @@ const shopSchema = new Schema(
 );
 
 export type ShopDocument = InferSchemaType<typeof shopSchema>;
+
+const existingShopModel = models.Shop as Model<ShopDocument> | undefined;
+
+if (existingShopModel && !existingShopModel.schema.path("addressLatitude")) {
+  mongoose.deleteModel("Shop");
+}
 
 export const ShopModel =
   (models.Shop as Model<ShopDocument> | undefined) ??

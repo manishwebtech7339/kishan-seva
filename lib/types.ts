@@ -69,6 +69,9 @@ export type ShopDto = {
   id: string;
   shopName: string;
   shopAddress: string;
+  shopAddressLatitude?: number | null;
+  shopAddressLongitude?: number | null;
+  shopAddressPlaceId?: string | null;
   categories: ShopCategory[];
   brandingImageUrl: string;
 };
