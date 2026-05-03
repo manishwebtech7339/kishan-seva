@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { dbConnect } from "@/db";
-import { getMarketplaceShopById } from "@/lib/marketplace";
+import { getMarketplaceShopById } from "@/lib/marketplace.server";
 
 export default async function MarketplaceShopPage({
   params,

@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { dbConnect } from "@/db";
 import { formatCurrency } from "@/lib/formatCurrency";
-import { getMarketplaceProductById } from "@/lib/marketplace";
+import { getMarketplaceProductById } from "@/lib/marketplace.server";
 
 export default async function MarketplaceProductPage({
   params,

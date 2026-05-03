@@ -168,7 +168,7 @@ export default async function Marketplace({
             key={tab}
             href={tabHref(tab)}
             className={cn(
-              "flex h-10 items-center justify-center rounded-full text-sm font-medium transition-colors",
+              "flex h-7 items-center justify-center rounded-full text-sm font-medium transition-colors",
               activeTab === tab
                 ? "bg-background text-foreground"
                 : "text-muted-foreground hover:text-foreground",

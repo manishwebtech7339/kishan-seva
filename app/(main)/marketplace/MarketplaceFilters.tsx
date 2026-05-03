@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 
 import AddressField from "@/components/shared/AddressField";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
   createMarketplaceQueryString,
@@ -65,9 +64,7 @@ export default function MarketplaceFilters({
   }
 
   return (
-    <Card>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-3">
+    <form onSubmit={handleSubmit} className="space-y-3">
           <Input
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
@@ -98,7 +95,5 @@ export default function MarketplaceFilters({
             {t("filters.apply")}
           </Button>
         </form>
-      </CardContent>
-    </Card>
   );
 }

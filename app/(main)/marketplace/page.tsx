@@ -14,6 +14,8 @@ import { dbConnect } from "@/db";
 import {
   getMarketplaceProducts,
   getMarketplaceShops,
+} from "@/lib/marketplace.server";
+import {
   parseMarketplacePageSearchParams,
 } from "@/lib/marketplace";
 
@@ -73,7 +75,7 @@ export default async function MarketplacePage({
     >
       <div className="flex flex-1 flex-col gap-5">
         <section className="space-y-4">
-          <div className="space-y-1 px-1">
+          <div className="space-y-1 px-1 sr-only">
             <h1>{t("title")}</h1>
             <p className="text-muted-foreground">{t("description")}</p>
           </div>
