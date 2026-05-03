@@ -13,7 +13,7 @@ import {
   FilterHorizontalIcon,
   Location01Icon,
   Notification03Icon,
-  Plant01Icon,
+  Plant01Icon, 
   Search01Icon,
   Settings02Icon,
   Store04Icon,
@@ -57,6 +57,7 @@ import {
 } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import MobileTopHeader from "@/components/shared/MobileTopHeader";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 
 type TransactionHistoryItem = {
   id: string;
@@ -359,19 +360,23 @@ export default function TransactionsHistoryView({
                 bottomBar={<MobileBottomNavbar />}
     >
       <div className="flex flex-1 flex-col gap-4">
-        <div className="relative">
-          <HugeiconsIcon
-            icon={Search01Icon}
-            size={18}
-            className="pointer-events-none absolute top-1/2 left-4 z-10 -translate-y-1/2 text-slate-400"
-          />
-          <Input
-            value={search}
+         
+
+  <InputGroup>
+      <InputGroupInput  value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder={t("history.searchPlaceholder")}
-            className="h-12 rounded-[1.15rem] border-[#e5e8ef] bg-white pl-11 text-sm shadow-[0_4px_18px_-16px_rgba(15,23,42,0.55)] placeholder:text-slate-400"
+             
+           />
+      <InputGroupAddon>
+         <HugeiconsIcon
+            icon={Search01Icon}
+            size={18}
+           
           />
-        </div>
+      </InputGroupAddon> 
+    </InputGroup>
+
 
         <div className="grid grid-cols-2 gap-3">
           <section className="rounded-[1.15rem] bg-primary px-4 py-4 text-primary-foreground">

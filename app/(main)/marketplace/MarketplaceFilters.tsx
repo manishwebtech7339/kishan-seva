@@ -9,6 +9,9 @@ import {
   marketplacePageSize,
   type MarketplaceTab,
 } from "@/lib/marketplace";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Search01Icon } from "@hugeicons/core-free-icons";
 
 type MarketplaceFiltersProps = {
   search: string;
@@ -55,12 +58,24 @@ export default function MarketplaceFilters({
 
   return (
     <div className="space-y-3">
-      <Input
-        value={searchValue}
+
+       <InputGroup>
+      <InputGroupInput   value={searchValue}
         onChange={(event) => setSearchValue(event.target.value)}
         placeholder={t("filters.searchPlaceholder")}
         aria-label={t("filters.searchLabel")}
-      />
+           />
+      <InputGroupAddon>
+         <HugeiconsIcon
+            icon={Search01Icon}
+            size={18}
+           
+          />
+      </InputGroupAddon> 
+    </InputGroup>
+
+
+      
     </div>
   );
 }
