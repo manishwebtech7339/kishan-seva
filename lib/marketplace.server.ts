@@ -34,13 +34,11 @@ function normalizeProductImage(product: { images?: string[] | null; image?: stri
 }
 
 export async function getMarketplaceShops({
-  search,
-  location,
+  search, 
   limit,
   offset,
 }: MarketplaceQueryParams): Promise<MarketplacePageResult<MarketplaceShopListItem>> {
-  const searchRegex = createRegex(search);
-  const locationRegex = createRegex(location);
+  const searchRegex = createRegex(search); 
   const filters: Record<string, unknown> = {};
   const andFilters: Array<Record<string, unknown>> = [];
 
@@ -49,12 +47,7 @@ export async function getMarketplaceShops({
       $or: [{ name: searchRegex }, { address: searchRegex }, { categories: searchRegex }],
     });
   }
-
-  if (locationRegex) {
-    andFilters.push({
-      address: locationRegex,
-    });
-  }
+ 
 
   if (andFilters.length === 1) {
     Object.assign(filters, andFilters[0]);
@@ -84,23 +77,13 @@ export async function getMarketplaceShops({
 }
 
 export async function getMarketplaceProducts({
-  search,
-  location,
+  search, 
   limit,
   offset,
 }: MarketplaceQueryParams): Promise<MarketplacePageResult<MarketplaceProductListItem>> {
-  const searchRegex = createRegex(search);
-  const locationRegex = createRegex(location);
+  const searchRegex = createRegex(search); 
 
-  const [locationShopIds, searchShopIds] = await Promise.all([
-    locationRegex
-      ? ShopModel.find({
-          address: locationRegex,
-        })
-          .select({ _id: 1 })
-          .lean()
-          .then((shops) => shops.map((shop) => String(shop._id)))
-      : Promise.resolve<string[] | null>(null),
+  const [searchShopIds] = await Promise.all([ 
     searchRegex
       ? ShopModel.find({
           $or: [{ name: searchRegex }, { address: searchRegex }, { categories: searchRegex }],
@@ -111,20 +94,10 @@ export async function getMarketplaceProducts({
       : Promise.resolve<string[]>([]),
   ]);
 
-  if (locationShopIds && locationShopIds.length === 0) {
-    return {
-      items: [],
-      hasMore: false,
-    };
-  }
+  
 
   const filters: Record<string, unknown> = {};
-
-  if (locationShopIds) {
-    filters.shopId = {
-      $in: locationShopIds,
-    };
-  }
+ 
 
   if (searchRegex) {
     const searchFilters: Array<Record<string, unknown>> = [

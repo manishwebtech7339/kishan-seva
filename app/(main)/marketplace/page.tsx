@@ -31,14 +31,12 @@ export default async function MarketplacePage({
 
   const [products, shops] = await Promise.all([
     getMarketplaceProducts({
-      search: params.search,
-      location: params.location,
+      search: params.search, 
       limit: params.productsLimit,
       offset: 0,
     }),
     getMarketplaceShops({
-      search: params.search,
-      location: params.location,
+      search: params.search, 
       limit: params.shopsLimit,
       offset: 0,
     }),
@@ -81,8 +79,7 @@ export default async function MarketplacePage({
           </div>
 
           <MarketplaceFilters
-            search={params.search}
-            location={params.location}
+            search={params.search} 
             activeTab={params.tab}
           />
         </section>

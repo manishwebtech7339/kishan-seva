@@ -7,16 +7,14 @@ export const marketplaceTabValues = ["products", "shops"] as const;
 export type MarketplaceTab = (typeof marketplaceTabValues)[number];
 
 export type MarketplaceQueryParams = {
-  search: string;
-  location: string;
+  search: string; 
   limit: number;
   offset: number;
 };
 
 export type MarketplacePageSearchParams = {
   tab: MarketplaceTab;
-  search: string;
-  location: string;
+  search: string; 
   productsLimit: number;
   shopsLimit: number;
 };
@@ -56,8 +54,7 @@ const marketplaceQuerySchema = z.object({
 
 const marketplacePageSearchParamsSchema = z.object({
   tab: z.enum(marketplaceTabValues).catch("products").optional(),
-  search: z.string().trim().max(100).catch("").optional(),
-  location: z.string().trim().max(160).catch("").optional(),
+  search: z.string().trim().max(100).catch("").optional(), 
   productsLimit: z.coerce.number().int().min(marketplacePageSize).max(500).catch(marketplacePageSize),
   shopsLimit: z.coerce.number().int().min(marketplacePageSize).max(500).catch(marketplacePageSize),
 });
@@ -71,8 +68,7 @@ export function parseMarketplaceQueryParams(searchParams: URLSearchParams) {
   });
 
   return {
-    search: parsed.search ?? "",
-    location: parsed.location ?? "",
+    search: parsed.search ?? "", 
     limit: parsed.limit,
     offset: parsed.offset,
   } satisfies MarketplaceQueryParams;
@@ -97,8 +93,7 @@ export function parseMarketplacePageSearchParams(
 
   return {
     tab: parsed.tab ?? "products",
-    search: parsed.search ?? "",
-    location: parsed.location ?? "",
+    search: parsed.search ?? "", 
     productsLimit: parsed.productsLimit,
     shopsLimit: parsed.shopsLimit,
   } satisfies MarketplacePageSearchParams;
@@ -118,10 +113,6 @@ export function createMarketplaceQueryString(
 
   if (nextParams.search.trim()) {
     searchParams.set("search", nextParams.search.trim());
-  }
-
-  if (nextParams.location.trim()) {
-    searchParams.set("location", nextParams.location.trim());
   }
 
   if (nextParams.productsLimit !== marketplacePageSize) {

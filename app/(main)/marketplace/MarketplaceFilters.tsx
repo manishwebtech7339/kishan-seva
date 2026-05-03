@@ -1,11 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-
-import AddressField from "@/components/shared/AddressField";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   createMarketplaceQueryString,
@@ -13,87 +10,57 @@ import {
   type MarketplaceTab,
 } from "@/lib/marketplace";
 
-type LocationFilterValue = {
-  address: string;
-  latitude: number | null;
-  longitude: number | null;
-  placeId: string | null;
-};
-
 type MarketplaceFiltersProps = {
   search: string;
-  location: string;
   activeTab: MarketplaceTab;
 };
 
 export default function MarketplaceFilters({
   search,
-  location,
   activeTab,
 }: MarketplaceFiltersProps) {
   const router = useRouter();
   const t = useTranslations("Marketplace");
+
   const [searchValue, setSearchValue] = useState(search);
-  const [locationValue, setLocationValue] = useState<LocationFilterValue>({
-    address: location,
-    latitude: null,
-    longitude: null,
-    placeId: null,
-  });
+  const [debouncedValue, setDebouncedValue] = useState(search);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  // Debounce  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedValue(searchValue.trim());
+    }, 1000);
 
+    return () => clearTimeout(timer);
+  }, [searchValue]);
+
+  // Trigger search when debounced value changes
+  useEffect(() => {
     const queryString = createMarketplaceQueryString(
       {
         tab: activeTab,
         search,
-        location,
         productsLimit: marketplacePageSize,
         shopsLimit: marketplacePageSize,
       },
       {
-        search: searchValue.trim(),
-        location: locationValue.address.trim(),
+        search: debouncedValue,
         productsLimit: marketplacePageSize,
         shopsLimit: marketplacePageSize,
-      },
+      }
     );
 
     router.push(`/marketplace${queryString ? `?${queryString}` : ""}`);
-  }
+  }, [debouncedValue, activeTab, router]); // eslint-disable-line
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
-          <Input
-            value={searchValue}
-            onChange={(event) => setSearchValue(event.target.value)}
-            placeholder={t("filters.searchPlaceholder")}
-            aria-label={t("filters.searchLabel")}
-          />
-
-          <AddressField
-            value={locationValue}
-            onChange={setLocationValue}
-            placeholder={t("filters.locationPlaceholder")}
-            messages={{
-              helperText: t("filters.locationHelper"),
-              useCurrentLocation: t("filters.useCurrentLocation"),
-              locating: t("filters.locating"),
-              searching: t("filters.searchingLocations"),
-              noResults: t("filters.noLocationsFound"),
-              apiUnavailable: t("filters.locationUnavailable"),
-              locationUnsupported: t("filters.locationUnsupported"),
-              locationDenied: t("filters.locationDenied"),
-              locationUnavailable: t("filters.locationFetchFailed"),
-              locationAddressFailed: t("filters.locationAddressFailed"),
-              placeDetailsFailed: t("filters.placeDetailsFailed"),
-            }}
-          />
-
-          <Button type="submit" className="w-full">
-            {t("filters.apply")}
-          </Button>
-        </form>
+    <div className="space-y-3">
+      <Input
+        value={searchValue}
+        onChange={(event) => setSearchValue(event.target.value)}
+        placeholder={t("filters.searchPlaceholder")}
+        aria-label={t("filters.searchLabel")}
+      />
+    </div>
   );
 }
