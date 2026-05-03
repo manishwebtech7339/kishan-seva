@@ -1,4 +1,4 @@
-import mongoose, {
+import {
   model,
   models,
   Schema,
@@ -62,13 +62,7 @@ const shopSchema = new Schema(
   },
 );
 
-export type ShopDocument = InferSchemaType<typeof shopSchema>;
-
-const existingShopModel = models.Shop as Model<ShopDocument> | undefined;
-
-if (existingShopModel && !existingShopModel.schema.path("addressLatitude")) {
-  mongoose.deleteModel("Shop");
-}
+export type ShopDocument = InferSchemaType<typeof shopSchema>; 
 
 export const ShopModel =
   (models.Shop as Model<ShopDocument> | undefined) ??
@@ -158,13 +152,7 @@ productSchema.index({ ownerId: 1, shopId: 1, updatedAt: -1, createdAt: -1 });
 productSchema.index({ ownerId: 1, shopId: 1, category: 1 });
 
 export type ProductDocument = InferSchemaType<typeof productSchema>;
-
-const existingProductModel = models.Product as Model<ProductDocument> | undefined;
-
-if (existingProductModel && !existingProductModel.schema.path("images")) {
-  mongoose.deleteModel("Product");
-}
-
+ 
 export const ProductModel =
   (models.Product as Model<ProductDocument> | undefined) ??
   model<ProductDocument>("Product", productSchema);
