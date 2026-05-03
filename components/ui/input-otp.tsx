@@ -33,7 +33,7 @@ function InputOTP({
         <React.Fragment key={index}>
                    <OTPFieldPreview.Input
             className={cn(
-              "size-12 rounded-md border border-border bg-background text-center text-lg font-black shadow-xs outline-none transition",
+              "size-10 rounded-md border border-border bg-background text-center text-lg font-black shadow-xs outline-none transition",
               "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20",
               "data-[filled=true]:border-primary data-[filled=true]:bg-primary/5",
               "disabled:cursor-not-allowed disabled:opacity-50",
