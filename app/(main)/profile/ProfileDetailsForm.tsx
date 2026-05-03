@@ -9,11 +9,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
-  Location01Icon,
   UserIcon,
 } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
+import AddressField from "@/components/shared/AddressField";
 import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldError, FieldLabel } from "@/components/ui/field";
@@ -22,7 +22,6 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { Textarea } from "@/components/ui/textarea";
 import {
   createAccountProfileSchema,
   type AccountProfileFormValues,
@@ -56,12 +55,17 @@ export default function ProfileDetailsForm({
     control,
     handleSubmit,
     reset,
+    setValue,
+    watch,
     formState: { isSubmitting },
   } = useForm<AccountProfileFormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       fullName: "",
       address: "",
+      addressLatitude: null,
+      addressLongitude: null,
+      addressPlaceId: null,
     },
     mode: "onBlur",
   });
@@ -100,6 +104,9 @@ export default function ProfileDetailsForm({
         reset({
           fullName: data.data.profile.fullName || "",
           address: data.data.profile.address || "",
+          addressLatitude: data.data.profile.addressLatitude ?? null,
+          addressLongitude: data.data.profile.addressLongitude ?? null,
+          addressPlaceId: data.data.profile.addressPlaceId ?? null,
         });
       } catch (error) {
         toast.error(
@@ -120,6 +127,10 @@ export default function ProfileDetailsForm({
       isActive = false;
     };
   }, [authProfileT, reset, router]);
+
+  const addressLatitude = watch("addressLatitude");
+  const addressLongitude = watch("addressLongitude");
+  const addressPlaceId = watch("addressPlaceId");
 
   async function onSubmit(values: AccountProfileFormValues) {
     try {
@@ -247,18 +258,56 @@ export default function ProfileDetailsForm({
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel>{authProfileT("account.fields.address")}</FieldLabel>
                   <FieldContent>
-                    <div className="rounded-3xl border border-transparent bg-input/50 p-3">
-                      <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-primary">
-                        <HugeiconsIcon icon={Location01Icon} size={18} />
-                        <span>{authProfileT("account.addressHelper")}</span>
-                      </div>
-
-                      <Textarea
-                        {...field}
-                        placeholder={authProfileT("account.placeholders.address")}
-                        className="min-h-24 border-0 bg-background"
-                      />
-                    </div>
+                    <AddressField
+                      value={{
+                        address: field.value ?? "",
+                        latitude: addressLatitude ?? null,
+                        longitude: addressLongitude ?? null,
+                        placeId: addressPlaceId ?? null,
+                      }}
+                      onChange={(nextValue) => {
+                        field.onChange(nextValue.address);
+                        setValue("addressLatitude", nextValue.latitude, {
+                          shouldDirty: true,
+                        });
+                        setValue("addressLongitude", nextValue.longitude, {
+                          shouldDirty: true,
+                        });
+                        setValue("addressPlaceId", nextValue.placeId, {
+                          shouldDirty: true,
+                        });
+                      }}
+                      onBlur={field.onBlur}
+                      placeholder={authProfileT("account.placeholders.address")}
+                      invalid={fieldState.invalid}
+                      messages={{
+                        helperText: authProfileT("addressField.helperText"),
+                        useCurrentLocation: authProfileT(
+                          "addressField.useCurrentLocation",
+                        ),
+                        locating: authProfileT("addressField.locating"),
+                        searching: authProfileT("addressField.searching"),
+                        noResults: authProfileT("addressField.noResults"),
+                        apiUnavailable: authProfileT(
+                          "addressField.apiUnavailable",
+                        ),
+                        locationUnsupported: authProfileT(
+                          "addressField.locationUnsupported",
+                        ),
+                        locationDenied: authProfileT(
+                          "addressField.locationDenied",
+                        ),
+                        locationUnavailable: authProfileT(
+                          "addressField.locationUnavailable",
+                        ),
+                        locationAddressFailed: authProfileT(
+                          "addressField.locationAddressFailed",
+                        ),
+                        placeDetailsFailed: authProfileT(
+                          "addressField.placeDetailsFailed",
+                        ),
+                      }}
+                    />
 
                     {fieldState.invalid ? (
                       <FieldError errors={[fieldState.error]} />

@@ -57,6 +57,9 @@ export type AccountProfileResponseData = {
     fullName: string;
     address: string;
     phone: string;
+    addressLatitude?: number | null;
+    addressLongitude?: number | null;
+    addressPlaceId?: string | null;
   };
 };
 

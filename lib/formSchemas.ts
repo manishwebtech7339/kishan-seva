@@ -43,6 +43,9 @@ export function createAccountProfileSchema(t: TranslationFn) {
   return z.object({
     fullName: commonFieldSchema(t).min(2, { message: t("minName") }),
     address: commonFieldSchema(t).min(5, { message: t("minAddress") }),
+    addressLatitude: z.number().min(-90).max(90).nullable().optional(),
+    addressLongitude: z.number().min(-180).max(180).nullable().optional(),
+    addressPlaceId: z.string().trim().nullable().optional(),
   });
 }
 

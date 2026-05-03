@@ -10,6 +10,9 @@ import type { AccountProfileResponseData } from "@/lib/types";
 const accountProfileSchema = z.object({
   fullName: z.string().trim().min(2),
   address: z.string().trim().min(5),
+  addressLatitude: z.number().min(-90).max(90).nullable().optional(),
+  addressLongitude: z.number().min(-180).max(180).nullable().optional(),
+  addressPlaceId: z.string().trim().nullable().optional(),
 });
 
 export async function GET() {
@@ -24,6 +27,9 @@ export async function GET() {
       fullName: session.user.name ?? "",
       address: session.user.address ?? "",
       phone: session.user.phone,
+      addressLatitude: session.user.addressLatitude ?? null,
+      addressLongitude: session.user.addressLongitude ?? null,
+      addressPlaceId: session.user.addressPlaceId ?? null,
     },
   });
 }
@@ -43,6 +49,9 @@ export async function POST(request: NextRequest) {
       body: {
         name: body.fullName,
         address: body.address,
+        addressLatitude: body.addressLatitude ?? null,
+        addressLongitude: body.addressLongitude ?? null,
+        addressPlaceId: body.addressPlaceId ?? null,
       },
       returnHeaders: true,
     });

@@ -12,6 +12,9 @@ export type AuthUser = {
   image?: string | null;
   phone: string;
   address?: string | null;
+  addressLatitude?: number | null;
+  addressLongitude?: number | null;
+  addressPlaceId?: string | null;
 };
 
 export type AuthSession = {
@@ -41,6 +44,9 @@ export type AuthInstance = {
         name: string;
         phone: string;
         address?: string | null;
+        addressLatitude?: number | null;
+        addressLongitude?: number | null;
+        addressPlaceId?: string | null;
       };
       headers: Headers;
       returnHeaders: true;
@@ -88,6 +94,21 @@ export async function getAuth(): Promise<AuthInstance> {
               returned: true,
             },
             address: {
+              type: "string",
+              required: false,
+              returned: true,
+            },
+            addressLatitude: {
+              type: "number",
+              required: false,
+              returned: true,
+            },
+            addressLongitude: {
+              type: "number",
+              required: false,
+              returned: true,
+            },
+            addressPlaceId: {
               type: "string",
               required: false,
               returned: true,

@@ -188,7 +188,6 @@
       "titleAfter": "profile",
       "intro": "These details help us personalize your account around you first, with village and local information ready for farmer features.",
       "phoneLabel": "Verified phone",
-      "addressHelper": "Add your village, home, or farm address",
       "fields": {
         "fullName": "Full name",
         "address": "Address"
@@ -200,6 +199,19 @@
       "submit": "Save profile",
       "submitOnboarding": "Continue to shop setup",
       "onboardingHelper": "Next, you can create your first shop or skip this step."
+    },
+    "addressField": {
+      "helperText": "Add your village, home, or farm address",
+      "useCurrentLocation": "Use current location",
+      "locating": "Getting location...",
+      "searching": "Searching addresses...",
+      "noResults": "No matching addresses found.",
+      "apiUnavailable": "Address search is not available right now.",
+      "locationUnsupported": "This device does not support current location.",
+      "locationDenied": "Location permission was denied. Please allow it and try again.",
+      "locationUnavailable": "We could not fetch your current location right now.",
+      "locationAddressFailed": "We found your location, but could not convert it into an address.",
+      "placeDetailsFailed": "We could not load the selected address."
     },
     "shop": {
       "badge": "Shop details",
