@@ -13,6 +13,7 @@
     },
     "bottomNav": {
       "home": "Home",
+      "marketplace": "Marketplace",
       "transactions": "Transactions",
       "shops": "Shops",
       "weather": "Weather",

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   Home09Icon,
+  Plant01Icon,
   Store04Icon,
   TransactionHistoryIcon,
   UserIcon,
@@ -13,7 +14,12 @@ import { HugeiconsIcon } from "@hugeicons/react";
 
 import { cn } from "@/lib/utils";
 
-type BottomNavKey = "home" | "transactions" | "shops" | "profile";
+type BottomNavKey =
+  | "home"
+  | "marketplace"
+  | "transactions"
+  | "shops"
+  | "profile";
 
 type BottomNavItem = {
   key: BottomNavKey;
@@ -28,15 +34,20 @@ type MobileBottomNavbarProps = {
 
 const defaultItems: BottomNavItem[] = [
   { key: "home", href: "/home" },
-  { key: "shops", href: "/my-shops" },
   { key: "transactions", href: "/transactions" },
-  { key: "profile", href: "/profile" },
+  { key: "marketplace", href: "/marketplace" },
+  { key: "shops", href: "/my-shops" },
+  // { key: "profile", href: "/profile" },
 ];
 
 const navMeta = {
   home: {
     icon: Home09Icon,
     isActive: (pathname: string) => pathname === "/home",
+  },
+  marketplace: {
+    icon: Plant01Icon,
+    isActive: (pathname: string) => pathname.startsWith("/marketplace"),
   },
   transactions: {
     icon: TransactionHistoryIcon,
@@ -92,7 +103,7 @@ export default function MobileBottomNavbar({
                   href={href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex min-h-12 flex-col items-center justify-center gap-1 rounded-full px-2 text-[11px] font-semibold leading-none transition-colors",
+                    "flex min-h-12 flex-col items-center justify-center gap-1 rounded-full px-1.5 text-[10px] font-semibold leading-none transition-colors",
                     isActive
                       ? "bg-primary/10 text-primary"
                       : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
