@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
+import NextTopLoader from 'nextjs-toploader';
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -51,6 +52,17 @@ export default async function RootLayout({
       )}
     >
       <body>
+       <NextTopLoader
+        color="#22c55e"  
+        initialPosition={0.08}
+        crawlSpeed={200}
+        height={3}
+        crawl={true}
+        showSpinner={false}
+        easing="ease"
+        speed={300}
+        shadow="0 0 10px #22c55e, 0 0 5px #22c55e"
+      />
         <NextIntlClientProvider>
           <NotificationBootstrap webPushKey={firebaseCloudMessagingWebPushKey} />
           {children}
