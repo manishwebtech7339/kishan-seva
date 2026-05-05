@@ -38,6 +38,23 @@ export type MarketplaceProductListItem = {
   price: number;
   unit: ProductUnit;
   stockQuantity: number;
+  description: string | null;
+};
+
+export type MarketplaceProductDetails = {
+  id: string;
+  shopId: string;
+  shopName: string;
+  shopAddress: string;
+  name: string;
+  images: string[];
+  image: string | null;
+  category: string;
+  price: number;
+  unit: ProductUnit;
+  stockQuantity: number;
+  description: string | null;
+  customFields: { name: string; value: string }[];
 };
 
 export type MarketplacePageResult<T> = {

@@ -706,7 +706,11 @@
         "openProduct": "Open product"
       },
       "shopPlaceholder": "This shop detail page is ready for the next UI pass.",
-      "productPlaceholder": "This product detail page is ready for the next UI pass."
+      "productPlaceholder": "यह उत्पाद विवरण पृष्ठ अगले UI पास के लिए तैयार है।",
+      "description": "विवरण",
+      "additionalDetails": "अतिरिक्त विवरण",
+      "latestFromShop": "{shopName} से नवीनतम",
+      "viewMore": "और देखें"
     }
   },
   "AppNotifications": {

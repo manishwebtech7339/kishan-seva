@@ -4,16 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import {
-  Add01Icon,
+import { 
   ArrowLeft01Icon,
-  Directions01Icon,
   Location,
   Location01Icon,
   Plant01Icon,
   Search01Icon,
   ShoppingCart01Icon,
   Store04Icon,
+  Eye,
+  Notification03Icon,
+  Settings02Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
@@ -34,35 +35,14 @@ import type {
   MarketplaceShopListItem,
 } from "@/lib/marketplace";
 import { shopCategoryValues, type ProductUnit, type ShopCategory } from "@/lib/types";
+import ProductImage from "@/components/shared/ProductImage";
 
 type MarketplaceShopViewProps = {
   shop: MarketplaceShopListItem;
   products: MarketplaceProductListItem[];
 };
 
-function ProductImage({
-  src,
-  alt,
-  className,
-}: {
-  src: string | null;
-  alt: string;
-  className?: string;
-}) {
-  if (!src) {
-    return (
-      <div className={`grid place-content-center bg-muted text-primary ${className ?? ""}`}>
-        <HugeiconsIcon icon={Plant01Icon} size={24} />
-      </div>
-    );
-  }
 
-  return (
-    <div className={`relative overflow-hidden bg-muted ${className ?? ""}`}>
-      <Image src={src} alt={alt} fill unoptimized className="object-cover" />
-    </div>
-  );
-}
 
 export default function MarketplaceShopView({
   shop,
@@ -123,16 +103,23 @@ export default function MarketplaceShopView({
               </Link>
             </Button>
           }
-          actions={
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              disabled
-              aria-label={t("detail.actions.cart")}
-            >
-              <HugeiconsIcon icon={ShoppingCart01Icon} size={18} />
-            </Button>
+        actions={
+            <>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                disabled
+                aria-label={t("header.notifications")}
+              >
+                <HugeiconsIcon icon={Notification03Icon} size={18} />
+              </Button>
+              <Button asChild variant="ghost" size="icon-sm">
+                <Link href="/profile" aria-label={t("header.settings")}>
+                  <HugeiconsIcon icon={Settings02Icon} size={18} />
+                </Link>
+              </Button>
+            </>
           }
           className="border-b border-border/60"
           titleClassName="text-foreground"
@@ -329,9 +316,9 @@ export default function MarketplaceShopView({
                       />
                     </Link>
 
-                    <div className="flex min-w-0 items-start justify-between gap-3">
-                      <div className="min-w-0 space-y-6">
-                        <div>
+                    <div >
+                      <div>
+                        
                           <Link
                             href={`/marketplace/${featuredProduct.shopId}/${featuredProduct.id}`}
                             className="block"
@@ -343,20 +330,26 @@ export default function MarketplaceShopView({
                           <p className="line-clamp-1 text-sm text-muted-foreground">
                             {getCategoryLabel(featuredProduct.category)}
                           </p>
-                        </div> 
-                        <p className="text-base font-black text-primary">
-                          {formatCurrency({ amount: featuredProduct.price })}/{getUnitLabel(featuredProduct.unit)}
-                        </p>
+                          <p className="line-clamp-1 text-sm text-muted-foreground">
+                            {featuredProduct.description}
+                          </p>
+                         
+                       
                       </div>
 
+<div className="flex justify-between items-center gap-2">
+ <p className="text-base font-black text-primary">
+                          {formatCurrency({ amount: featuredProduct.price })}/{getUnitLabel(featuredProduct.unit)}
+                        </p>
                       <Button asChild size="icon-sm" className="mt-auto shrink-0">
                         <Link
                           href={`/marketplace/${featuredProduct.shopId}/${featuredProduct.id}`}
                           aria-label={t("detail.actions.openProduct")}
                         >
-                          <HugeiconsIcon icon={Add01Icon} size={16} />
+                          <HugeiconsIcon icon={Eye} size={16} />
                         </Link>
                       </Button>
+                          </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -408,7 +401,7 @@ export default function MarketplaceShopView({
                                 href={`/marketplace/${product.shopId}/${product.id}`}
                                 aria-label={t("detail.actions.openProduct")}
                               >
-                                <HugeiconsIcon icon={Add01Icon} size={14} />
+                                <HugeiconsIcon icon={Eye} size={14} />
                               </Link>
                             </Button>
                           </div>

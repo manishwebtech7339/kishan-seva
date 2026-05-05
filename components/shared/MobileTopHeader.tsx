@@ -42,7 +42,7 @@ export default function MobileTopHeader({
             ) : null}
             <p
               className={cn(
-                "truncate text-base font-semibold tracking-tight text-primary",
+                "truncate text-base font-semibold tracking-tight text-primary line-clamp-1",
                 titleClassName,
               )}
             >

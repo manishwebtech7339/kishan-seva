@@ -3,6 +3,7 @@ import "server-only";
 import { ProductModel, ShopModel } from "@/db/schemas";
 import type {
   MarketplacePageResult,
+  MarketplaceProductDetails,
   MarketplaceProductListItem,
   MarketplaceQueryParams,
   MarketplaceShopListItem,
@@ -159,6 +160,7 @@ export async function getMarketplaceProducts({
         price: product.price,
         unit: product.unit,
         stockQuantity: product.stockQuantity,
+        description: product.description ?? null,
       };
     }),
     hasMore,
@@ -199,6 +201,35 @@ export async function getMarketplaceProductsByShopId(shopId: string) {
     price: product.price,
     unit: product.unit,
     stockQuantity: product.stockQuantity,
+    description: product.description ?? null,
+  })) satisfies MarketplaceProductListItem[];
+}
+
+export async function getLatestProductsByShopId(shopId: string, excludeProductId?: string, limit = 6) {
+  const filter: Record<string, unknown> = { shopId };
+  if (excludeProductId) {
+    filter._id = { $ne: excludeProductId };
+  }
+
+  const productRecords = await ProductModel.find(filter)
+    .sort({ updatedAt: -1, createdAt: -1 })
+    .limit(limit)
+    .lean();
+
+  const shop = await ShopModel.findById(shopId).select({ name: 1, address: 1 }).lean();
+
+  return productRecords.map((product) => ({
+    id: String(product._id),
+    shopId: product.shopId,
+    shopName: shop?.name ?? "",
+    shopAddress: shop?.address ?? "",
+    name: product.name,
+    image: normalizeProductImage(product),
+    category: product.category,
+    price: product.price,
+    unit: product.unit,
+    stockQuantity: product.stockQuantity,
+    description: product.description ?? null,
   })) satisfies MarketplaceProductListItem[];
 }
 
@@ -225,5 +256,35 @@ export async function getMarketplaceProductById(shopId: string, productId: strin
     price: product.price,
     unit: product.unit,
     stockQuantity: product.stockQuantity,
+    description: product.description ?? null,
   } satisfies MarketplaceProductListItem;
+}
+
+export async function getMarketplaceProductDetailsById(shopId: string, productId: string) {
+  const product = await ProductModel.findOne({
+    _id: productId,
+    shopId,
+  }).lean();
+
+  if (!product) {
+    return null;
+  }
+
+  const shop = await ShopModel.findById(shopId).select({ name: 1, address: 1 }).lean();
+
+  return {
+    id: String(product._id),
+    shopId: product.shopId,
+    shopName: shop?.name ?? "",
+    shopAddress: shop?.address ?? "",
+    name: product.name,
+    images: product.images ?? [],
+    image: product.image ?? null,
+    category: product.category,
+    price: product.price,
+    unit: product.unit,
+    stockQuantity: product.stockQuantity,
+    description: product.description ?? null,
+    customFields: product.customFields ?? [],
+  } satisfies MarketplaceProductDetails;
 }

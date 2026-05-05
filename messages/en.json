@@ -706,7 +706,11 @@
         "openProduct": "Open product"
       },
       "shopPlaceholder": "This shop detail page is ready for the next UI pass.",
-      "productPlaceholder": "This product detail page is ready for the next UI pass."
+      "productPlaceholder": "This product detail page is ready for the next UI pass.",
+      "description": "Description",
+      "additionalDetails": "Additional Details",
+      "latestProducts": "Latest products",
+      "viewMore": "View More"
     }
   },
   "AppNotifications": {
