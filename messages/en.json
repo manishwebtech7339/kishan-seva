@@ -685,6 +685,26 @@
     "detail": {
       "backToMarketplace": "Back to Marketplace",
       "backToShop": "Back to Shop",
+      "shopDetailsTitle": "Shop Details",
+      "marketplaceBadge": "Marketplace Shop",
+      "locationLabel": "Location",
+      "specializationLabel": "Specialization",
+      "searchProductsPlaceholder": "Search products in this shop...",
+      "catalogTitle": "Shop Catalog",
+      "catalogDescription": "{count} products available right now.",
+      "viewAll": "View All",
+      "clearSearch": "Clear",
+      "productCount": "{count} products",
+      "emptyProductsTitle": "No products added yet",
+      "emptyProductsDescription": "This shop has not listed products in the marketplace yet.",
+      "noProductsTitle": "No matching products",
+      "noProductsDescription": "Try a different product name or category.",
+      "actions": {
+        "cart": "Cart",
+        "viewProducts": "View Products",
+        "directions": "Directions",
+        "openProduct": "Open product"
+      },
       "shopPlaceholder": "This shop detail page is ready for the next UI pass.",
       "productPlaceholder": "This product detail page is ready for the next UI pass."
     }

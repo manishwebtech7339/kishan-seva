@@ -181,6 +181,27 @@ export async function getMarketplaceShopById(shopId: string) {
   } satisfies MarketplaceShopListItem;
 }
 
+export async function getMarketplaceProductsByShopId(shopId: string) {
+  const productRecords = await ProductModel.find({ shopId })
+    .sort({ updatedAt: -1, createdAt: -1 })
+    .lean();
+
+  const shop = await ShopModel.findById(shopId).select({ name: 1, address: 1 }).lean();
+
+  return productRecords.map((product) => ({
+    id: String(product._id),
+    shopId: product.shopId,
+    shopName: shop?.name ?? "",
+    shopAddress: shop?.address ?? "",
+    name: product.name,
+    image: normalizeProductImage(product),
+    category: product.category,
+    price: product.price,
+    unit: product.unit,
+    stockQuantity: product.stockQuantity,
+  })) satisfies MarketplaceProductListItem[];
+}
+
 export async function getMarketplaceProductById(shopId: string, productId: string) {
   const product = await ProductModel.findOne({
     _id: productId,
