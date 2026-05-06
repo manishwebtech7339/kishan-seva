@@ -326,12 +326,7 @@ export default function AddressField({
   return (
     <div ref={containerRef} className="space-y-3">
       <div className="flex flex-col gap-3 rounded-3xl border border-transparent bg-input/50 p-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 text-sm font-semibold text-primary">
-            <HugeiconsIcon icon={Location01Icon} size={18} />
-            <span>{messages.helperText}</span>
-          </div>
-
+        
           <Button
             type="button"
             variant="secondary"
@@ -343,7 +338,6 @@ export default function AddressField({
             {isLocating ? <Spinner className="size-4" strokeWidth={2} /> : null}
             {isLocating ? messages.locating : messages.useCurrentLocation}
           </Button>
-        </div>
 
         <div className="space-y-2">
           <InputGroup className="h-12 bg-background">
@@ -403,6 +397,12 @@ export default function AddressField({
             </div>
           ) : null}
         </div>
+
+        <small className="flex items-center gap-1">
+            <HugeiconsIcon icon={Location01Icon} size={16} />
+            <span>{messages.helperText}</span>
+          </small>
+
       </div>
     </div>
   );
