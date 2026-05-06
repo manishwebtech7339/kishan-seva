@@ -135,21 +135,7 @@ export default function TransactionDetailsModal({
                 <DialogDescription className="mt-1">
                   {t("history.details.description")}
                 </DialogDescription>
-              </div>
-
-              <div
-                className={`flex h-12 w-12 items-center justify-center rounded-2xl mr-6 ${
-                  isIncome
-                    ? "bg-green-500/10 text-green-600"
-                    : "bg-red-500/10 text-red-500"
-                }`}
-              >
-                {isIncome ? (
-                  <HugeiconsIcon icon={ArrowDown01Icon} className="size-5" />
-                ) : (
-                  <HugeiconsIcon icon={ArrowUp01Icon} className="size-5" />
-                )}
-              </div>
+              </div> 
             </div>
           </DialogHeader>
 
