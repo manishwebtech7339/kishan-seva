@@ -535,6 +535,21 @@
       "noResults": {
         "title": "No matching transactions",
         "description": "Try changing the search text or clearing some filters."
+      },
+      "details": {
+        "title": "लेनदेन विवरण",
+        "description": "यहां से चयनित रिकॉर्ड शेयर या डाउनलोड करें।",
+        "category": "श्रेणी",
+        "amount": "राशि",
+        "scope": "स्कोप",
+        "date": "तारीख",
+        "shop": "दुकान",
+        "reference": "संदर्भ",
+        "phone": "फोन",
+        "note": "नोट",
+        "emptyNote": "कोई नोट नहीं जोड़ा गया",
+        "sendWhatsapp": "WhatsApp पर शेयर करें",
+        "downloadReceipt": "रसीद डाउनलोड करें"
       }
     },
     "validation": {

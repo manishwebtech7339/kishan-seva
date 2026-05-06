@@ -36,7 +36,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Input } from "@/components/ui/input";
 import {
   Popover,
   PopoverContent,
@@ -57,6 +56,7 @@ import {
 } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import MobileTopHeader from "@/components/shared/MobileTopHeader";
+import TransactionDetailsModal from "@/components/shared/TransactionDetailsModal";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 
 type TransactionHistoryItem = {
@@ -211,7 +211,16 @@ export default function TransactionsHistoryView({
   const [typeFilter, setTypeFilter] = useState<"all" | TransactionType>("all");
   const [shopFilter, setShopFilter] = useState<"all" | string>("all");
   const [dateRange, setDateRange] = useState<DateRange | undefined>();
+  const [selectedTransaction, setSelectedTransaction] = useState<DecoratedTransaction | null>(null);
   const deferredSearch = useDeferredValue(search);
+
+  const detailsOpen = selectedTransaction !== null;
+
+  function handleDetailsOpenChange(open: boolean) {
+    if (!open) {
+      setSelectedTransaction(null);
+    }
+  }
 
   const decoratedTransactions = useMemo<DecoratedTransaction[]>(() => {
     return transactions.map((transaction) => {
@@ -556,22 +565,27 @@ export default function TransactionsHistoryView({
                     const isIncome = transaction.type === "income";
 
                     return (
-                      <Card
+                      <button
                         key={transaction.id}
-                        size="sm"
-                        
+                        type="button"
+                        className="w-full text-left"
+                        onClick={() => setSelectedTransaction(transaction)}
                       >
-                        <CardContent className="flex items-center gap-3">
-                          <div
-                            className={cn(
-                              "grid size-12 shrink-0 place-content-center rounded-2xl",
-                              categoryColorClasses[transaction.category],
-                            )}
-                          >
-                            <HugeiconsIcon icon={icon} size={20} />
-                          </div>
+                        <Card
+                          size="sm"
+                          className="cursor-pointer transition-colors hover:bg-slate-50"
+                        >
+                          <CardContent className="flex items-center gap-3">
+                            <div
+                              className={cn(
+                                "grid size-12 shrink-0 place-content-center rounded-2xl",
+                                categoryColorClasses[transaction.category],
+                              )}
+                            >
+                              <HugeiconsIcon icon={icon} size={20} />
+                            </div>
 
-                          <div className="min-w-0 flex-1">
+                            <div className="min-w-0 flex-1">
                             <h3>
                               {transaction.title}
                             </h3>
@@ -595,8 +609,8 @@ export default function TransactionsHistoryView({
                             </div>
 
                             {transaction.supportingText ? (
-                              <p className="mt-1 truncate text-xs text-slate-400">
-                                {transaction.supportingText}
+                              <p className="mt-1 ps-1 truncate text-xs text-slate-400">
+                                To: {transaction.supportingText}
                               </p>
                             ) : null}
                           </div>
@@ -614,6 +628,7 @@ export default function TransactionsHistoryView({
                           </div>
                         </CardContent>
                       </Card>
+                    </button>
                     );
                   })}
                 </div>
@@ -634,6 +649,11 @@ export default function TransactionsHistoryView({
           </Button>
         </div>
       </div>
+      <TransactionDetailsModal
+        open={detailsOpen}
+        transaction={selectedTransaction}
+        onOpenChange={handleDetailsOpenChange}
+      />
     </MobileContainer>
   );
 }

@@ -535,6 +535,21 @@
       "noResults": {
         "title": "No matching transactions",
         "description": "Try changing the search text or clearing some filters."
+      },
+      "details": {
+        "title": "Transaction details",
+        "description": "Share or download the selected record from here.",
+        "category": "Category",
+        "amount": "Amount",
+        "scope": "Scope",
+        "date": "Date",
+        "shop": "Shop",
+        "reference": "Reference",
+        "phone": "Phone",
+        "note": "Note",
+        "emptyNote": "No note added",
+        "sendWhatsapp": "Share on WhatsApp",
+        "downloadReceipt": "Download receipt"
       }
     },
     "validation": {
