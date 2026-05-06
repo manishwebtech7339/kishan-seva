@@ -569,15 +569,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
                 <Link href="/home">{t("shop.skipForNow")}</Link>
               </Button>
             ) : (
-              <div className="grid gap-3">
-                {shopId ? (
-                  <Button asChild variant="outline" className="w-full">
-                    <Link href={`/my-shops/${shopId}/products`}>
-                      {t("shop.manageProducts")}
-                    </Link>
-                  </Button>
-                ) : null}
-
+              <div className="grid gap-3"> 
                 <Button asChild variant="ghost" className="w-full">
                   <Link href="/my-shops">{t("shop.backToShops")}</Link>
                 </Button>
