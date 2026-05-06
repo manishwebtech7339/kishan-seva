@@ -552,7 +552,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
             <Button
               type="submit"
               disabled={isSubmitting || isLoadingShop}
-              className="h-14 w-full font-black"
+              className="w-full font-black"
             >
               {isLoadingShop
                 ? t("common.loading")

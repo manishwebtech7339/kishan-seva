@@ -741,7 +741,7 @@ export default function ProductForm({ shop, product }: ProductFormProps) {
           </Card>
 
           <div className="mt-auto space-y-3 pb-4">
-            <Button type="submit" disabled={isSubmitting} className="h-14 w-full">
+            <Button type="submit" disabled={isSubmitting} className="w-full">
               <HugeiconsIcon icon={CheckCircle} size={18} />
               {isSubmitting
                 ? t("form.saving")

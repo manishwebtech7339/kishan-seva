@@ -2,8 +2,7 @@ import Link from "next/link";
 import { format } from "date-fns";
 import { getTranslations } from "next-intl/server";
 import {
-  Add01Icon,
-  CloudAngledRainIcon,
+  Add01Icon, 
   CornIcon,
   Notification03Icon,
   Plant01Icon,
@@ -33,7 +32,7 @@ import {
 import { formatCurrency } from "@/lib/formatCurrency";
 import type { TransactionCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
-type AdvisoryTone = "warning" | "important";
+// type AdvisoryTone = "warning" | "important";
 
 export type HomeTransactionItem = {
   id: string;
@@ -102,67 +101,67 @@ function getTransactionMeta(
   return scopeLabel;
 }
 
-function getAdvisoryTone({
-  shopCount,
-  totalIncome,
-  totalExpense,
-  transactionCount,
-}: {
-  shopCount: number;
-  totalIncome: number;
-  totalExpense: number;
-  transactionCount: number;
-}) {
-  if (transactionCount > 0 && totalExpense > totalIncome) {
-    return "warning" satisfies AdvisoryTone;
-  }
+// function getAdvisoryTone({
+//   shopCount,
+//   totalIncome,
+//   totalExpense,
+//   transactionCount,
+// }: {
+//   shopCount: number;
+//   totalIncome: number;
+//   totalExpense: number;
+//   transactionCount: number;
+// }) {
+//   if (transactionCount > 0 && totalExpense > totalIncome) {
+//     return "warning" satisfies AdvisoryTone;
+//   }
 
-  if (transactionCount === 0 || shopCount === 0) {
-    return "important" satisfies AdvisoryTone;
-  }
+//   if (transactionCount === 0 || shopCount === 0) {
+//     return "important" satisfies AdvisoryTone;
+//   }
 
-  return null;
-}
+//   return null;
+// }
 
-function getAdvisoryContent(
-  tone: AdvisoryTone,
-  t: Awaited<ReturnType<typeof getTranslations>>,
-  {
-    shopCount,
-    transactionCount,
-  }: {
-    shopCount: number;
-    transactionCount: number;
-  },
-) {
-  if (tone === "warning") {
-    return {
-      eyebrow: t("dashboard.advisory.warningEyebrow"),
-      title: t("dashboard.advisory.warningTitle"),
-      description: t("dashboard.advisory.warningDescription"),
-    };
-  }
+// function getAdvisoryContent(
+//   tone: AdvisoryTone,
+//   t: Awaited<ReturnType<typeof getTranslations>>,
+//   {
+//     shopCount,
+//     transactionCount,
+//   }: {
+//     shopCount: number;
+//     transactionCount: number;
+//   },
+// ) {
+//   if (tone === "warning") {
+//     return {
+//       eyebrow: t("dashboard.advisory.warningEyebrow"),
+//       title: t("dashboard.advisory.warningTitle"),
+//       description: t("dashboard.advisory.warningDescription"),
+//     };
+//   }
 
-  if (transactionCount === 0) {
-    return {
-      eyebrow: t("dashboard.advisory.importantEyebrow"),
-      title: t("dashboard.advisory.importantTransactionTitle"),
-      description: t("dashboard.advisory.importantTransactionDescription"),
-    };
-  }
+//   if (transactionCount === 0) {
+//     return {
+//       eyebrow: t("dashboard.advisory.importantEyebrow"),
+//       title: t("dashboard.advisory.importantTransactionTitle"),
+//       description: t("dashboard.advisory.importantTransactionDescription"),
+//     };
+//   }
 
-  return {
-    eyebrow: t("dashboard.advisory.importantEyebrow"),
-    title:
-      shopCount === 0
-        ? t("dashboard.advisory.importantShopTitle")
-        : t("dashboard.advisory.importantTransactionTitle"),
-    description:
-      shopCount === 0
-        ? t("dashboard.advisory.importantShopDescription")
-        : t("dashboard.advisory.importantTransactionDescription"),
-  };
-}
+//   return {
+//     eyebrow: t("dashboard.advisory.importantEyebrow"),
+//     title:
+//       shopCount === 0
+//         ? t("dashboard.advisory.importantShopTitle")
+//         : t("dashboard.advisory.importantTransactionTitle"),
+//     description:
+//       shopCount === 0
+//         ? t("dashboard.advisory.importantShopDescription")
+//         : t("dashboard.advisory.importantTransactionDescription"),
+//   };
+// }
 
 export default async function Home({
   userName,
@@ -180,18 +179,18 @@ export default async function Home({
 
   const netBalance = totalIncome - totalExpense;
   const greetingName = getGreetingName(userName, t("dashboard.greetingFallback"));
-  const advisoryTone = getAdvisoryTone({
-    shopCount,
-    totalIncome,
-    totalExpense,
-    transactionCount: activityItems.length,
-  });
-  const advisory = advisoryTone
-    ? getAdvisoryContent(advisoryTone, t, {
-        shopCount,
-        transactionCount: activityItems.length,
-      })
-    : null;
+  // const advisoryTone = getAdvisoryTone({
+  //   shopCount,
+  //   totalIncome,
+  //   totalExpense,
+  //   transactionCount: activityItems.length,
+  // });
+  // const advisory = advisoryTone
+  //   ? getAdvisoryContent(advisoryTone, t, {
+  //       shopCount,
+  //       transactionCount: activityItems.length,
+  //     })
+  //   : null;
   const shopHelperText =
     shopCount > 0
       ? t("dashboard.quickActions.helperWithShops", { count: shopCount })
@@ -257,7 +256,7 @@ export default async function Home({
       bottomBar={<MobileBottomNavbar />}
       contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
     >
-      <div className="flex flex-1 flex-col gap-8">
+      <div className="flex flex-1 flex-col gap-6">
         <section className="space-y-2 px-1">
           <small className="font-black uppercase tracking-[0.18em] text-primary">
             {t("dashboard.welcome")}
@@ -268,7 +267,7 @@ export default async function Home({
           </div>
         </section>
 
-        {advisory ? (
+        {/* {advisory ? (
           <Card>
             <CardContent className="flex items-start gap-4">
               <div
@@ -290,7 +289,7 @@ export default async function Home({
               </div>
             </CardContent>
           </Card>
-        ) : null}
+        ) : null} */}
 
         <section className="space-y-3">
           <Card>
