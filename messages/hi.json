@@ -1,748 +1,748 @@
 {
   "Metadata": {
-    "title": "Kisan Seva",
-    "description": "Your smart farming assistant"
+    "title": "किसान सेवा",
+    "description": "आपका स्मार्ट कृषि सहायक"
   },
   "LanguageSwitcher": {
-    "label": "Language"
+    "label": "भाषा"
   },
   "AppShell": {
     "header": {
-      "notifications": "Notifications",
-      "settings": "Settings"
+      "notifications": "सूचनाएं",
+      "settings": "सेटिंग्स"
     },
     "bottomNav": {
-      "home": "Home",
-      "marketplace": "Marketplace",
-      "transactions": "Transactions",
-      "shops": "Shops",
-      "weather": "Weather",
-      "profile": "प्रोफाइल"
+      "home": "घर",
+      "marketplace": "बाजार",
+      "transactions": "लेनदेन",
+      "shops": "दुकानें",
+      "weather": "मौसम",
+      "profile": "प्रोफ़ाइल"
     }
   },
   "Home": {
     "dashboard": {
-      "welcome": "Welcome back",
-      "greeting": "Hello, {name}",
-      "greetingFallback": "Farmer",
-      "subtitle": "Track your farm and shop money from one place with a quick daily overview.",
+      "welcome": "वापसी पर स्वागत है",
+      "greeting": "नमस्ते, {नाम}",
+      "greetingFallback": "किसान",
+      "subtitle": "एक त्वरित दैनिक अवलोकन के साथ अपने खेत और दुकान के पैसे को एक ही स्थान से ट्रैक करें।",
       "advisory": {
-        "warningEyebrow": "Warning",
-        "importantEyebrow": "Important",
-        "importantTransactionTitle": "Start with today's entries",
-        "importantTransactionDescription": "Add your first income or expense entry to unlock a clearer view of your monthly progress.",
-        "importantShopTitle": "Add your first shop when ready",
-        "importantShopDescription": "You can continue tracking personal money now and add a shop later when you need business entries.",
-        "warningTitle": "Expenses are running higher than income",
-        "warningDescription": "Review recent costs and record any missing income so your dashboard stays accurate."
+        "warningEyebrow": "चेतावनी",
+        "importantEyebrow": "महत्वपूर्ण",
+        "importantTransactionTitle": "आज की प्रविष्टियों से शुरुआत करें",
+        "importantTransactionDescription": "अपनी मासिक प्रगति का स्पष्ट दृश्य अनलॉक करने के लिए अपनी पहली आय या व्यय प्रविष्टि जोड़ें।",
+        "importantShopTitle": "तैयार होने पर अपनी पहली दुकान जोड़ें",
+        "importantShopDescription": "आप अभी व्यक्तिगत धन पर नज़र रखना जारी रख सकते हैं और बाद में जब आपको व्यावसायिक प्रविष्टियों की आवश्यकता होगी तो एक दुकान जोड़ सकते हैं।",
+        "warningTitle": "आय की तुलना में खर्च अधिक चल रहा है",
+        "warningDescription": "हाल की लागतों की समीक्षा करें और किसी भी छूटी हुई आय को रिकॉर्ड करें ताकि आपका डैशबोर्ड सटीक रहे।"
       },
       "summary": {
-        "net": "Net profit/loss",
-        "period": "Based on all transactions",
-        "expense": "All-time expenses",
-        "income": "All-time income",
-        "statusProfit": "Profit",
-        "statusLoss": "Loss",
-        "statusNeutral": "No activity"
+        "net": "कुल लाभ (हानि",
+        "period": "सभी लेन-देन पर आधारित",
+        "expense": "हर वक्त का खर्च",
+        "income": "सर्वकालिक आय",
+        "statusProfit": "लाभ",
+        "statusLoss": "नुकसान",
+        "statusNeutral": "कोई गतिविधि नहीं"
       },
       "quickActions": {
-        "title": "Quick Actions",
-        "addTransaction": "Add Transaction",
-        "viewLedger": "View Ledger",
-        "manageShops": "My Shops",
-        "editProfile": "Edit Profile",
-        "helperWithShops": "{count} shops ready for entries",
-        "helperWithoutShops": "You can add your first shop anytime"
+        "title": "त्वरित कार्रवाई",
+        "addTransaction": "लेन-देन जोड़ें",
+        "viewLedger": "बहीखाता देखें",
+        "manageShops": "मेरी दुकानें",
+        "editProfile": "प्रोफ़ाइल संपादित करें",
+        "helperWithShops": "{गिनती} दुकानें प्रविष्टियों के लिए तैयार हैं",
+        "helperWithoutShops": "आप अपनी पहली दुकान कभी भी जोड़ सकते हैं"
       },
       "activity": {
-        "eyebrow": "Activity",
-        "title": "Recent Transactions",
-        "viewAll": "View Ledger",
-        "emptyTitle": "No transactions yet",
-        "emptyDescription": "Your latest income and expense entries will appear here once you start tracking them.",
-        "emptyCta": "Add transaction"
+        "eyebrow": "गतिविधि",
+        "title": "हाल के लेनदेन",
+        "viewAll": "बहीखाता देखें",
+        "emptyTitle": "अभी तक कोई लेन-देन नहीं",
+        "emptyDescription": "एक बार जब आप उन्हें ट्रैक करना शुरू कर देंगे तो आपकी नवीनतम आय और व्यय प्रविष्टियाँ यहां दिखाई देंगी।",
+        "emptyCta": "लेन-देन जोड़ें"
       }
     },
     "authenticated": {
-      "readyBadge": "Account ready",
-      "title": "Welcome, {name}",
-      "summary": "Your phone account is active. Start with your farmer profile and daily tools, then add shops whenever you need them.",
-      "phoneLabel": "Phone",
-      "addressLabel": "Address",
-      "signOut": "Sign out",
-      "signingOut": "Signing out...",
+      "readyBadge": "खाता तैयार",
+      "title": "स्वागत है, {नाम}",
+      "summary": "आपका फ़ोन खाता सक्रिय है. ",
+      "phoneLabel": "फ़ोन",
+      "addressLabel": "पता",
+      "signOut": "साइन आउट",
+      "signingOut": "साइन आउट हो रहा है...",
       "profileCard": {
-        "title": "Farmer profile",
-        "description": "Keep your name and local address ready for farmer-focused features.",
-        "cta": "Review profile"
+        "title": "किसान प्रोफाइल",
+        "description": "किसान-केंद्रित सुविधाओं के लिए अपना नाम और स्थानीय पता तैयार रखें।",
+        "cta": "प्रोफ़ाइल की समीक्षा करें"
       },
       "shopCard": {
-        "title": "My shops",
-        "hasShops": "You currently manage {count} shops in this account.",
-        "noShops": "No shops added yet. You can still use the app and add shops later.",
-        "emptyTitle": "Add your first shop",
-        "emptyDescription": "Each shop gets its own details, categories, and branding image.",
-        "addCta": "Add shop",
-        "manageCta": "Manage shops"
+        "title": "मेरी दुकानें",
+        "hasShops": "आप वर्तमान में इस खाते में {गिनती} दुकानें प्रबंधित करते हैं।",
+        "noShops": "अभी तक कोई दुकान नहीं जोड़ी गई. ",
+        "emptyTitle": "अपनी पहली दुकान जोड़ें",
+        "emptyDescription": "प्रत्येक दुकान को अपना विवरण, श्रेणियां और ब्रांडिंग छवि मिलती है।",
+        "addCta": "दुकान जोड़ें",
+        "manageCta": "दुकानें प्रबंधित करें"
       },
       "farmerCard": {
-        "title": "Farmer tools",
-        "description": "This account is designed to start with the farmer journey first. We can grow this next with transactions, weather, and crop support.",
-        "cta": "Continue farmer setup"
+        "title": "किसान औजार",
+        "description": "यह खाता सबसे पहले किसान यात्रा से शुरू करने के लिए डिज़ाइन किया गया है। ",
+        "cta": "किसान सेटअप जारी रखें"
       },
       "transactionCard": {
-        "title": "Daily transactions",
-        "description": "Save personal or shop income and expenses with category, date, and contact details.",
-        "cta": "Add transaction"
+        "title": "दैनिक लेन-देन",
+        "description": "श्रेणी, दिनांक और संपर्क विवरण के साथ व्यक्तिगत या दुकान की आय और व्यय सहेजें।",
+        "cta": "लेन-देन जोड़ें"
       }
     }
   },
   "AuthStart": {
-    "badge": "Phone-only access",
-    "titleBefore": "One",
-    "titleAccent": "account",
-    "titleAfter": "for every farmer",
-    "description": "Start with your phone number, finish your farmer profile, and add shops later only if you need them.",
-    "featureBadge": "Simple setup",
-    "featureTitle": "Farmer-first setup with optional shops",
-    "featureDescription": "A single account can manage your farmer details first, then one or more local shops when the time is right.",
-    "getStarted": "Get Started",
-    "login": "Login",
-    "helpText": "Phone OTP keeps access simple and secure"
+    "badge": "केवल फ़ोन तक पहुंच",
+    "titleBefore": "एक",
+    "titleAccent": "खाता",
+    "titleAfter": "हर किसान के लिए",
+    "description": "अपने फ़ोन नंबर से प्रारंभ करें, अपनी किसान प्रोफ़ाइल समाप्त करें, और बाद में दुकानें तभी जोड़ें जब आपको उनकी आवश्यकता हो।",
+    "featureBadge": "सरल सेटअप",
+    "featureTitle": "वैकल्पिक दुकानों के साथ किसान-प्रथम सेटअप",
+    "featureDescription": "एक एकल खाता पहले आपके किसान विवरण को प्रबंधित कर सकता है, फिर सही समय आने पर एक या अधिक स्थानीय दुकानें।",
+    "getStarted": "शुरू हो जाओ",
+    "login": "लॉग इन करें",
+    "helpText": "फ़ोन ओटीपी पहुंच को सरल और सुरक्षित रखता है"
   },
   "AuthPhone": {
     "common": {
-      "phoneLabel": "Phone number",
-      "phonePlaceholder": "Phone number",
-      "sendOtp": "Send OTP",
-      "sendingOtp": "Sending OTP...",
-      "otpSent": "OTP sent successfully.",
-      "sendOtpFailed": "Unable to send OTP right now.",
-      "unavailable": "Phone verification is not available right now.",
-      "terms": "By continuing, you agree to our Terms of Service.",
-      "farmImageAlt": "Green farm field"
+      "phoneLabel": "फ़ोन नंबर",
+      "phonePlaceholder": "फ़ोन नंबर",
+      "sendOtp": "ओटीपी भेजें",
+      "sendingOtp": "ओटीपी भेजा जा रहा है...",
+      "otpSent": "ओटीपी सफलतापूर्वक भेजा गया.",
+      "sendOtpFailed": "अभी OTP भेजने में असमर्थ.",
+      "unavailable": "फ़ोन सत्यापन अभी उपलब्ध नहीं है.",
+      "terms": "जारी रखकर, आप हमारी सेवा की शर्तों से सहमत हैं।",
+      "farmImageAlt": "हरा-भरा खेत"
     },
     "validation": {
-      "required": "This field is required.",
-      "invalidPhone": "Enter a valid 10-digit phone number.",
-      "otpRequired": "Enter the OTP we sent to your phone.",
-      "invalidOtp": "Enter the 6-digit OTP."
+      "required": "यह फ़ील्ड आवश्यक है.",
+      "invalidPhone": "एक वैध 10-अंकीय फ़ोन नंबर दर्ज करें।",
+      "otpRequired": "हमारे द्वारा आपके फोन पर भेजा गया ओटीपी दर्ज करें।",
+      "invalidOtp": "6 अंकों का ओटीपी दर्ज करें।"
     },
     "otp": {
-      "title": "Verify OTP",
-      "description": "We sent a 6-digit code to {phone}.",
-      "fieldLabel": "One-time password",
-      "helper": "Enter the code to continue to your profile setup.",
-      "verify": "Verify and continue",
-      "verifying": "Verifying...",
-      "editNumber": "Edit number",
-      "resend": "Resend OTP",
-      "resending": "Resending...",
-      "resendIn": "Resend available in {seconds}s",
-      "noCode": "Didn't get the code?",
-      "sessionExpired": "Your OTP session expired. Please request a new code.",
-      "completeFailed": "We could not complete sign in. Please try again.",
-      "resendFailed": "We could not resend the OTP. Please try again."
+      "title": "ओटीपी सत्यापित करें",
+      "description": "हमने {फ़ोन} पर 6 अंकों का कोड भेजा।",
+      "fieldLabel": "एक बारी पासवर्ड",
+      "helper": "अपना प्रोफ़ाइल सेटअप जारी रखने के लिए कोड दर्ज करें।",
+      "verify": "सत्यापित करें और जारी रखें",
+      "verifying": "सत्यापन किया जा रहा है...",
+      "editNumber": "संख्या संपादित करें",
+      "resend": "ओटीपी दोबारा भेजें",
+      "resending": "पुनः भेजा जा रहा है...",
+      "resendIn": "पुनः भेजें {सेकंड} सेकंड में उपलब्ध",
+      "noCode": "कोड नहीं मिला?",
+      "sessionExpired": "आपका ओटीपी सत्र समाप्त हो गया. ",
+      "completeFailed": "हम साइन इन पूरा नहीं कर सके। कृपया पुनः प्रयास करें।",
+      "resendFailed": "हम ओटीपी दोबारा नहीं भेज सके। "
     },
     "get-started": {
-      "badge": "New account setup",
-      "title": "Start with your phone",
-      "intro": "We will verify your number first, then guide you through a short profile setup.",
-      "helper": "Use the same phone number whenever you come back.",
-      "cardTitle": "Step-by-step onboarding",
-      "cardText": "Phone verification first, then your farmer profile. Shops stay available as an optional next step.",
-      "alternatePrompt": "Already have an account?",
-      "alternateAction": "Login"
+      "badge": "नया खाता सेटअप",
+      "title": "अपने फ़ोन से शुरुआत करें",
+      "intro": "हम पहले आपका नंबर सत्यापित करेंगे, फिर एक संक्षिप्त प्रोफ़ाइल सेटअप के माध्यम से आपका मार्गदर्शन करेंगे।",
+      "helper": "जब भी वापस आएं तो उसी फ़ोन नंबर का उपयोग करें.",
+      "cardTitle": "चरण-दर-चरण ऑनबोर्डिंग",
+      "cardText": "पहले फ़ोन सत्यापन, फिर आपकी किसान प्रोफ़ाइल। ",
+      "alternatePrompt": "क्या आपके पास पहले से एक खाता मौजूद है?",
+      "alternateAction": "लॉग इन करें"
     },
     "login": {
-      "badge": "Welcome back",
-      "title": "Login with phone",
-      "intro": "Enter the phone number linked to your Kishan Seva account.",
-      "helper": "If this is your first time, you can still continue with the same OTP flow.",
-      "cardTitle": "No separate role login",
-      "cardText": "The same account keeps your farmer journey first and can also manage multiple shops.",
-      "alternatePrompt": "Need a new account?",
-      "alternateAction": "Get started"
+      "badge": "वापसी पर स्वागत है",
+      "title": "फ़ोन से लॉगिन करें",
+      "intro": "अपने किशन सेवा खाते से जुड़ा फ़ोन नंबर दर्ज करें।",
+      "helper": "यदि यह आपका पहली बार है, तो आप अभी भी उसी ओटीपी प्रवाह के साथ जारी रख सकते हैं।",
+      "cardTitle": "कोई अलग भूमिका लॉगिन नहीं",
+      "cardText": "एक ही खाता आपकी किसान यात्रा को सबसे पहले रखता है और कई दुकानों का प्रबंधन भी कर सकता है।",
+      "alternatePrompt": "नया खाता चाहिए?",
+      "alternateAction": "शुरू हो जाओ"
     }
   },
   "AuthProfile": {
     "common": {
-      "loading": "Loading...",
-      "loadFailed": "Unable to load your details right now.",
-      "saveFailed": "Unable to save your details right now.",
-      "saving": "Saving...",
-      "removeImage": "Remove image",
-      "backHome": "Back to home"
+      "loading": "लोड हो रहा है...",
+      "loadFailed": "अभी आपका विवरण लोड करने में असमर्थ.",
+      "saveFailed": "अभी आपका विवरण सहेजने में असमर्थ.",
+      "saving": "सहेजा जा रहा है...",
+      "removeImage": "छवि हटाएँ",
+      "backHome": "घर वापिस जा रहा हूँ"
     },
     "validation": {
-      "required": "This field is required.",
-      "minName": "Enter at least 2 characters.",
-      "minShopName": "Enter at least 2 characters.",
-      "minAddress": "Enter a complete address.",
-      "selectProductType": "Choose at least one category."
+      "required": "यह फ़ील्ड आवश्यक है.",
+      "minName": "कम से कम 2 अक्षर दर्ज करें.",
+      "minShopName": "कम से कम 2 अक्षर दर्ज करें.",
+      "minAddress": "पूरा पता दर्ज करें.",
+      "selectProductType": "कम से कम एक श्रेणी चुनें."
     },
     "account": {
-      "badge": "Profile details",
-      "badgeOnboarding": "Farmer setup",
-      "titleBefore": "Set up your",
-      "titleAccent": "farmer",
-      "titleAfter": "profile",
-      "intro": "These details help us personalize your account around you first, with village and local information ready for farmer features.",
-      "phoneLabel": "Verified phone",
+      "badge": "प्रोफ़ाइल विवरण",
+      "badgeOnboarding": "किसान सेटअप",
+      "titleBefore": "अपना सेट अप करें",
+      "titleAccent": "किसान",
+      "titleAfter": "प्रोफ़ाइल",
+      "intro": "ये विवरण हमें किसान सुविधाओं के लिए तैयार गांव और स्थानीय जानकारी के साथ सबसे पहले आपके आसपास आपके खाते को वैयक्तिकृत करने में मदद करते हैं।",
+      "phoneLabel": "सत्यापित फ़ोन",
       "fields": {
-        "fullName": "Full name",
-        "address": "Address"
+        "fullName": "पूरा नाम",
+        "address": "पता"
       },
       "placeholders": {
-        "fullName": "e.g. Kishan Patel",
-        "address": "Village, area, town, district"
+        "fullName": "जैसे ",
+        "address": "गाँव, क्षेत्र, नगर, जिला"
       },
-      "submit": "Save profile",
-      "submitOnboarding": "Continue to shop setup",
-      "onboardingHelper": "Next, you can create your first shop or skip this step."
+      "submit": "प्रोफ़ाइल बचा",
+      "submitOnboarding": "दुकान का सेटअप जारी रखें",
+      "onboardingHelper": "इसके बाद, आप अपनी पहली दुकान बना सकते हैं या इस चरण को छोड़ सकते हैं।"
     },
     "addressField": {
-      "helperText": "Add your village, home, or farm address",
-      "useCurrentLocation": "Use current location",
-      "locating": "Getting location...",
-      "searching": "Searching addresses...",
-      "noResults": "No matching addresses found.",
-      "apiUnavailable": "Address search is not available right now.",
-      "locationUnsupported": "This device does not support current location.",
-      "locationDenied": "Location permission was denied. Please allow it and try again.",
-      "locationUnavailable": "We could not fetch your current location right now.",
-      "locationAddressFailed": "We found your location, but could not convert it into an address.",
-      "placeDetailsFailed": "We could not load the selected address."
+      "helperText": "अपना गाँव, घर या खेत का पता जोड़ें",
+      "useCurrentLocation": "वर्तमान स्थान का उपयोग करें",
+      "locating": "स्थान प्राप्त हो रहा है...",
+      "searching": "पते खोजे जा रहे हैं...",
+      "noResults": "कोई मेल खाता पता नहीं मिला.",
+      "apiUnavailable": "पता खोज अभी उपलब्ध नहीं है.",
+      "locationUnsupported": "यह डिवाइस वर्तमान स्थान का समर्थन नहीं करता.",
+      "locationDenied": "स्थान की अनुमति अस्वीकार कर दी गई. ",
+      "locationUnavailable": "हम अभी आपका वर्तमान स्थान नहीं ला सके।",
+      "locationAddressFailed": "हमें आपका स्थान मिला, लेकिन हम उसे पते में परिवर्तित नहीं कर सके।",
+      "placeDetailsFailed": "हम चयनित पता लोड नहीं कर सके."
     },
     "shop": {
-      "badge": "Shop details",
-      "badgeOnboarding": "Optional shop setup",
-      "titleBefore": "Add your first",
-      "titleAccent": "shop",
+      "badge": "दुकान का विवरण",
+      "badgeOnboarding": "वैकल्पिक दुकान सेटअप",
+      "titleBefore": "अपना पहला जोड़ें",
+      "titleAccent": "दुकान",
       "titleAfter": "",
-      "intro": "Use this if you run a local business and want to manage it inside the same account.",
-      "introOnboarding": "This step is optional. Add your first shop now, or skip and do it later from home.",
-      "editTitle": "Edit your",
-      "editAccent": "shop",
-      "editIntro": "Update your shop information, categories, or branding image.",
+      "intro": "यदि आप कोई स्थानीय व्यवसाय चलाते हैं और उसे उसी खाते के अंदर प्रबंधित करना चाहते हैं तो इसका उपयोग करें।",
+      "introOnboarding": "यह चरण वैकल्पिक है. ",
+      "editTitle": "अपना संपादन करें",
+      "editAccent": "दुकान",
+      "editIntro": "अपनी दुकान की जानकारी, श्रेणियां, या ब्रांडिंग छवि अपडेट करें।",
       "fields": {
-        "shopName": "Shop name",
-        "shopAddress": "Shop address",
-        "products": "What does this shop sell?"
+        "shopName": "दुकान का नाम",
+        "shopAddress": "दुकान का पता",
+        "products": "यह दुकान क्या बेचती है?"
       },
       "placeholders": {
-        "shopName": "e.g. Patel Agro Center",
-        "shopAddress": "Street, village, town, district"
+        "shopName": "जैसे ",
+        "shopAddress": "गली, गाँव, क़स्बा, ज़िला"
       },
       "addressField": {
-        "helperText": "Add your shop location for accurate address details",
-        "useCurrentLocation": "Use current location",
-        "locating": "Getting location...",
-        "searching": "Searching addresses...",
-        "noResults": "No matching addresses found.",
-        "apiUnavailable": "Address search is not available right now.",
-        "locationUnsupported": "This device does not support current location.",
-        "locationDenied": "Location permission was denied. Please allow it and try again.",
-        "locationUnavailable": "We could not fetch your current location right now.",
-        "locationAddressFailed": "We found your location, but could not convert it into an address.",
-        "placeDetailsFailed": "We could not load the selected address."
+        "helperText": "सटीक पते के विवरण के लिए अपनी दुकान का स्थान जोड़ें",
+        "useCurrentLocation": "वर्तमान स्थान का उपयोग करें",
+        "locating": "स्थान प्राप्त हो रहा है...",
+        "searching": "पते खोजे जा रहे हैं...",
+        "noResults": "कोई मेल खाता पता नहीं मिला.",
+        "apiUnavailable": "पता खोज अभी उपलब्ध नहीं है.",
+        "locationUnsupported": "यह डिवाइस वर्तमान स्थान का समर्थन नहीं करता.",
+        "locationDenied": "स्थान की अनुमति अस्वीकार कर दी गई. ",
+        "locationUnavailable": "हम अभी आपका वर्तमान स्थान नहीं ला सके।",
+        "locationAddressFailed": "हमें आपका स्थान मिला, लेकिन हम उसे पते में परिवर्तित नहीं कर सके।",
+        "placeDetailsFailed": "हम चयनित पता लोड नहीं कर सके."
       },
       "categories": {
-        "seeds": "Seeds",
-        "fertilizer": "Fertilizer",
-        "tools": "Tools",
-        "irrigation": "Irrigation"
+        "seeds": "बीज",
+        "fertilizer": "उर्वरक",
+        "tools": "औजार",
+        "irrigation": "सिंचाई"
       },
       "upload": {
-        "title": "Shop image",
-        "helper": "Recommended size: 500x500px",
-        "failed": "Unable to upload the shop image right now."
+        "title": "दुकान छवि",
+        "helper": "अनुशंसित आकार: 500x500px",
+        "failed": "अभी दुकान की छवि अपलोड करने में असमर्थ."
       },
-      "submit": "Save shop",
-      "submitEdit": "Update shop",
-      "manageProducts": "Manage products",
-      "skipForNow": "Skip for now",
-      "backToShops": "Back to my shops"
+      "submit": "दुकान बचाओ",
+      "submitEdit": "दुकान अद्यतन करें",
+      "manageProducts": "उत्पादों का प्रबंधन करें",
+      "skipForNow": "अभी के लिए छोड़ दे",
+      "backToShops": "मेरी दुकानों पर वापस"
     }
   },
   "ShopManager": {
-    "headerTitle": "Harvest",
-    "eyebrow": "Management",
-    "title": "My Shops",
-    "intro": "One account, multiple shops. Manage all your businesses here.",
-    "shopCount": "{count, plural, =0 {No active shops yet} one {# active shop} other {# active shops}}",
-    "addShop": "Add New Shop",
+    "headerTitle": "फसल",
+    "eyebrow": "प्रबंध",
+    "title": "मेरी दुकानें",
+    "intro": "एक खाता, अनेक दुकानें। ",
+    "shopCount": "{गिनती, बहुवचन, =0 {अभी तक कोई सक्रिय दुकान नहीं} एक {# सक्रिय दुकान} अन्य {# सक्रिय दुकानें}}",
+    "addShop": "नई दुकान जोड़ें",
     "status": {
-      "active": "Active"
+      "active": "सक्रिय"
     },
     "actions": {
-      "edit": "Edit",
-      "transactions": "Transactions",
-      "products": "Products"
+      "edit": "संपादन करना",
+      "transactions": "लेनदेन",
+      "products": "उत्पादों"
     },
     "growth": {
-      "title": "New Business?",
-      "description": "Start managing your next shop in just a few taps whenever you are ready.",
-      "cta": "Register Shop"
+      "title": "नया कारोबार?",
+      "description": "जब भी आप तैयार हों तो बस कुछ ही टैप में अपनी अगली दुकान का प्रबंधन शुरू करें।",
+      "cta": "दुकान पंजीकृत करें"
     },
     "tip": {
-      "eyebrow": "Pro Tip",
-      "title": "Optimizing Your Listings",
-      "description": "Clear photos and accurate location details help customers discover your shop faster.",
-      "learnMore": "Learn More"
+      "eyebrow": "प्रो टिप",
+      "title": "आपकी लिस्टिंग का अनुकूलन",
+      "description": "स्पष्ट फ़ोटो और सटीक स्थान विवरण ग्राहकों को आपकी दुकान तेज़ी से खोजने में मदद करते हैं।",
+      "learnMore": "और अधिक जानें"
     },
     "empty": {
-      "title": "No shops yet",
-      "description": "You can start with one shop and keep adding more whenever your business grows.",
-      "cta": "Create first shop"
+      "title": "अभी तक कोई दुकान नहीं है",
+      "description": "आप एक दुकान से शुरुआत कर सकते हैं और जब भी आपका व्यवसाय बढ़ता है तो आप और अधिक दुकान जोड़ना जारी रख सकते हैं।",
+      "cta": "पहली दुकान बनाएं"
     }
   },
   "Products": {
     "units": {
-      "kg": "kg",
-      "g": "g",
-      "liter": "liter",
-      "ml": "ml",
-      "packet": "packet",
-      "piece": "piece",
-      "bag": "bag",
-      "box": "box",
-      "quintal": "quintal"
+      "kg": "किग्रा",
+      "g": "जी",
+      "liter": "लीटर",
+      "ml": "एमएल",
+      "packet": "पैकेट",
+      "piece": "टुकड़ा",
+      "bag": "थैला",
+      "box": "डिब्बा",
+      "quintal": "क्विंटल"
     },
     "stock": {
-      "inStock": "In stock",
-      "lowStock": "Low stock",
-      "outOfStock": "Out of stock"
+      "inStock": "स्टॉक में",
+      "lowStock": "कम स्टॉक",
+      "outOfStock": "स्टॉक ख़त्म"
     },
     "validation": {
-      "required": "This field is required.",
-      "minName": "Enter at least 2 characters.",
-      "minCategory": "Enter at least 2 characters.",
-      "invalidAmount": "Enter an amount greater than zero.",
-      "requiredUnit": "Choose a unit.",
-      "invalidStockQuantity": "Enter a valid stock quantity.",
-      "maxProductImages": "Upload up to {count} product images.",
-      "maxDescription": "Description is too long.",
-      "maxCustomFieldName": "Field name is too long.",
-      "maxCustomFieldValue": "Field value is too long."
+      "required": "यह फ़ील्ड आवश्यक है.",
+      "minName": "कम से कम 2 अक्षर दर्ज करें.",
+      "minCategory": "कम से कम 2 अक्षर दर्ज करें.",
+      "invalidAmount": "शून्य से अधिक राशि दर्ज करें.",
+      "requiredUnit": "एक इकाई चुनें.",
+      "invalidStockQuantity": "वैध स्टॉक मात्रा दर्ज करें.",
+      "maxProductImages": "अधिकतम {गिनती} उत्पाद छवियाँ अपलोड करें।",
+      "maxDescription": "विवरण बहुत लंबा है.",
+      "maxCustomFieldName": "फ़ील्ड का नाम बहुत लंबा है.",
+      "maxCustomFieldValue": "फ़ील्ड मान बहुत लंबा है."
     },
     "inventory": {
-      "title": "Inventory",
-      "heading": "Product inventory",
-      "description": "Manage all products listed under {shop}.",
-      "backToShops": "Back to shops",
-      "addProduct": "Add Product",
-      "searchPlaceholder": "Search products by name, category, or details",
+      "title": "भंडार",
+      "heading": "उत्पाद सूची",
+      "description": "{दुकान} के अंतर्गत सूचीबद्ध सभी उत्पादों को प्रबंधित करें।",
+      "backToShops": "दुकानों पर वापस",
+      "addProduct": "उत्पाद जोड़ें",
+      "searchPlaceholder": "नाम, श्रेणी या विवरण के आधार पर उत्पाद खोजें",
       "filters": {
-        "all": "All Categories"
+        "all": "सभी श्रेणियाँ"
       },
       "stats": {
-        "totalProducts": "Total Products",
-        "lowStock": "Low Stock Alerts"
+        "totalProducts": "कुल उत्पाद",
+        "lowStock": "कम स्टॉक अलर्ट"
       },
-      "stockLine": "{quantity} {unit} available",
+      "stockLine": "{मात्रा} {इकाई} उपलब्ध है",
       "actions": {
-        "view": "View",
-        "edit": "Edit"
+        "view": "देखना",
+        "edit": "संपादन करना"
       },
       "empty": {
-        "title": "No products yet",
-        "description": "Add the first product for this shop to start managing stock and pricing.",
-        "cta": "Add first product"
+        "title": "अभी तक कोई उत्पाद नहीं",
+        "description": "स्टॉक और मूल्य निर्धारण का प्रबंधन शुरू करने के लिए इस दुकान के लिए पहला उत्पाद जोड़ें।",
+        "cta": "पहला उत्पाद जोड़ें"
       },
       "noResults": {
-        "title": "No matching products",
-        "description": "Try another search or switch the category filter."
+        "title": "कोई मेल खाता उत्पाद नहीं",
+        "description": "दूसरी खोज का प्रयास करें या श्रेणी फ़िल्टर बदलें।"
       }
     },
     "form": {
-      "addTitle": "Add Product",
-      "editTitle": "Edit Product",
-      "addDescription": "Create a product for {shop} with pricing, stock, photos, and extra fields.",
-      "editDescription": "Update product details, stock, pricing, photos, and extra fields.",
-      "saveAction": "Save",
-      "save": "Save Product",
-      "update": "Update Product",
-      "saving": "Saving...",
-      "back": "Back",
-      "imageAlt": "Product image preview",
-      "removeImage": "Remove image",
+      "addTitle": "उत्पाद जोड़ें",
+      "editTitle": "उत्पाद संपादित करें",
+      "addDescription": "मूल्य निर्धारण, स्टॉक, फ़ोटो और अतिरिक्त फ़ील्ड के साथ {दुकान} के लिए एक उत्पाद बनाएं।",
+      "editDescription": "उत्पाद विवरण, स्टॉक, मूल्य निर्धारण, फ़ोटो और अतिरिक्त फ़ील्ड अपडेट करें।",
+      "saveAction": "बचाना",
+      "save": "उत्पाद सहेजें",
+      "update": "उत्पाद अद्यतन करें",
+      "saving": "सहेजा जा रहा है...",
+      "back": "पीछे",
+      "imageAlt": "उत्पाद छवि पूर्वावलोकन",
+      "removeImage": "छवि हटाएँ",
       "fields": {
-        "productImages": "Product photos",
-        "productImagesHelper": "Choose up to {count} photos.",
-        "productImagesCount": "{count}/{max}",
-        "name": "Product name",
-        "category": "Category",
-        "price": "Price",
-        "unit": "Unit",
-        "stockQuantity": "Stock quantity",
-        "description": "Description / notes"
+        "productImages": "उत्पाद तस्वीरें",
+        "productImagesHelper": "फ़ोटो {गिनती} तक चुनें.",
+        "productImagesCount": "{गिनती}/{अधिकतम}",
+        "name": "प्रोडक्ट का नाम",
+        "category": "वर्ग",
+        "price": "कीमत",
+        "unit": "इकाई",
+        "stockQuantity": "स्टॉक मात्रा",
+        "description": "विवरण/नोट्स"
       },
       "placeholders": {
-        "name": "e.g. Hybrid Seeds",
-        "category": "Type a category if needed",
+        "name": "जैसे ",
+        "category": "यदि आवश्यक हो तो एक श्रेणी टाइप करें",
         "price": "0.00",
         "stockQuantity": "0",
-        "description": "Enter product details, usage notes, or batch information..."
+        "description": "उत्पाद विवरण, उपयोग नोट, या बैच जानकारी दर्ज करें..."
       },
       "customFields": {
-        "title": "Extra fields",
-        "description": "Add short name and value details one by one.",
-        "add": "Add field",
-        "empty": "No extra fields added yet.",
-        "fieldName": "Field name",
-        "fieldValue": "Field value",
-        "fieldNamePlaceholder": "e.g. Brand",
-        "fieldValuePlaceholder": "e.g. Pioneer",
-        "remove": "Remove field"
+        "title": "अतिरिक्त फ़ील्ड",
+        "description": "संक्षिप्त नाम और मूल्य विवरण एक-एक करके जोड़ें।",
+        "add": "क्षेत्र जोड़ें",
+        "empty": "अभी तक कोई अतिरिक्त फ़ील्ड नहीं जोड़ा गया.",
+        "fieldName": "फ़ील्ड का नाम",
+        "fieldValue": "फ़ील्ड मान",
+        "fieldNamePlaceholder": "जैसे ",
+        "fieldValuePlaceholder": "जैसे ",
+        "remove": "फ़ील्ड हटाएँ"
       },
       "toast": {
-        "created": "Product created successfully.",
-        "updated": "Product updated successfully.",
-        "saveFailed": "Unable to save the product right now.",
-        "maxImages": "You can add up to {count} product images.",
-        "imageUploadFailed": "Unable to upload the product images right now."
+        "created": "उत्पाद सफलतापूर्वक बनाया गया.",
+        "updated": "उत्पाद सफलतापूर्वक अपडेट किया गया.",
+        "saveFailed": "अभी उत्पाद सहेजने में असमर्थ.",
+        "maxImages": "आप अधिकतम {गिनती} उत्पाद छवियां जोड़ सकते हैं।",
+        "imageUploadFailed": "अभी उत्पाद की छवियाँ अपलोड करने में असमर्थ."
       }
     },
     "detail": {
-      "title": "Product Details",
-      "back": "Back to inventory",
-      "heroEyebrow": "Product overview",
-      "heroFallback": "Photo will appear here once you add one.",
-      "previewImage": "Preview image",
-      "fromShop": "From {shop}",
-      "pricePerUnit": "Price per {unit}",
-      "highlightsTitle": "Key highlights",
-      "specsTitle": "Technical specs",
-      "descriptionTitle": "Description",
-      "additionalFieldsTitle": "Additional fields",
-      "shopInfoTitle": "Shop information",
-      "updatedOn": "Updated on {date}",
-      "notAvailable": "Not available",
+      "title": "उत्पाद विवरण",
+      "back": "इन्वेंट्री पर वापस जाएँ",
+      "heroEyebrow": "उत्पाद अवलोकन",
+      "heroFallback": "एक बार जोड़ने पर फ़ोटो यहां दिखाई देगी.",
+      "previewImage": "छवि का पूर्वावलोकन करें",
+      "fromShop": "{दुकान} से",
+      "pricePerUnit": "मूल्य प्रति इकाई}",
+      "highlightsTitle": "मुख्य आकर्षण",
+      "specsTitle": "तकनीकी विशिष्टताएँ",
+      "descriptionTitle": "विवरण",
+      "additionalFieldsTitle": "अतिरिक्त फ़ील्ड",
+      "shopInfoTitle": "दुकान की जानकारी",
+      "updatedOn": "{दिनांक} को अपडेट किया गया",
+      "notAvailable": "उपलब्ध नहीं है",
       "labels": {
-        "category": "Category",
-        "shop": "Shop",
-        "address": "Address",
-        "updated": "Last updated",
-        "shopTypes": "Shop types"
+        "category": "वर्ग",
+        "shop": "दुकान",
+        "address": "पता",
+        "updated": "आखरी अपडेट",
+        "shopTypes": "दुकान के प्रकार"
       },
       "stats": {
-        "stock": "Available stock",
-        "unit": "Unit"
+        "stock": "उपलब्ध स्टॉक",
+        "unit": "इकाई"
       },
       "actions": {
-        "edit": "Edit Product",
-        "delete": "Delete Product",
-        "backToInventory": "Back to Inventory"
+        "edit": "उत्पाद संपादित करें",
+        "delete": "उत्पाद हटाएँ",
+        "backToInventory": "इन्वेंटरी पर वापस जाएँ"
       },
       "toast": {
-        "deleted": "Product deleted successfully.",
-        "deleteFailed": "Unable to delete the product right now."
+        "deleted": "उत्पाद सफलतापूर्वक हटा दिया गया.",
+        "deleteFailed": "अभी उत्पाद को हटाने में असमर्थ."
       }
     },
     "deleteDialog": {
-      "title": "Delete this product?",
-      "description": "This product will be removed from the shop inventory. You cannot undo this action.",
-      "cancel": "Cancel",
-      "confirm": "Delete Product",
-      "deleting": "Deleting..."
+      "title": "यह उत्पाद हटाएं?",
+      "description": "यह उत्पाद दुकान की सूची से हटा दिया जाएगा. ",
+      "cancel": "रद्द करना",
+      "confirm": "उत्पाद हटाएँ",
+      "deleting": "हटाया जा रहा है..."
     }
   },
   "Transactions": {
-    "eyebrow": "Transaction entry",
-    "title": "New Transaction",
-    "description": "Capture farm or shop money movement quickly with the details you may need later.",
-    "back": "Back to transactions",
+    "eyebrow": "लेन-देन प्रविष्टि",
+    "title": "नया लेन-देन",
+    "description": "खेत या दुकान में पैसे की आवाजाही को तुरंत उन विवरणों के साथ कैप्चर करें जिनकी आपको बाद में आवश्यकता हो सकती है।",
+    "back": "लेन-देन पर वापस जाएँ",
     "fields": {
-      "scope": "Scope",
-      "type": "Type",
-      "shop": "Shop",
-      "amount": "Amount",
-      "category": "Select category",
-      "date": "Date",
-      "referenceName": "Name",
-      "referencePhone": "Phone number",
-      "note": "Notes"
+      "scope": "दायरा",
+      "type": "प्रकार",
+      "shop": "दुकान",
+      "amount": "मात्रा",
+      "category": "श्रेणी चुनना",
+      "date": "तारीख",
+      "referenceName": "नाम",
+      "referencePhone": "फ़ोन नंबर",
+      "note": "टिप्पणियाँ"
     },
     "scope": {
-      "personal": "Personal",
-      "shop": "Shop"
+      "personal": "निजी",
+      "shop": "दुकान"
     },
     "type": {
-      "income": "Income",
-      "expense": "Expense"
+      "income": "आय",
+      "expense": "व्यय"
     },
     "categories": {
-      "seeds": "Seeds",
-      "fertilizer": "Fertilizer",
-      "food": "Food",
-      "medical": "Medical",
-      "sale": "Sale",
-      "diesel": "Diesel",
-      "repair": "Repair",
-      "other": "Other"
+      "seeds": "बीज",
+      "fertilizer": "उर्वरक",
+      "food": "खाना",
+      "medical": "चिकित्सा",
+      "sale": "बिक्री",
+      "diesel": "डीज़ल",
+      "repair": "मरम्मत",
+      "other": "अन्य"
     },
     "placeholders": {
-      "shop": "Choose a shop",
+      "shop": "एक दुकान चुनें",
       "amount": "0.00",
-      "referenceName": "Supplier or customer name",
+      "referenceName": "आपूर्तिकर्ता या ग्राहक का नाम",
       "referencePhone": "9100000000",
-      "note": "Describe the transaction..."
+      "note": "लेन-देन का वर्णन करें..."
     },
     "emptyShop": {
-      "title": "Add a shop first",
-      "description": "Shop transactions need one saved shop under your account.",
-      "cta": "Create shop"
+      "title": "पहले एक दुकान जोड़ें",
+      "description": "दुकान के लेन-देन के लिए आपके खाते के अंतर्गत एक सहेजी गई दुकान की आवश्यकता होती है।",
+      "cta": "दुकान बनाएं"
     },
-    "save": "Save Transaction",
-    "savePending": "Saving...",
+    "save": "लेन-देन सहेजें",
+    "savePending": "सहेजा जा रहा है...",
     "toast": {
-      "saved": "Transaction saved.",
-      "saveFailed": "Unable to save the transaction right now."
+      "saved": "लेन-देन सहेजा गया.",
+      "saveFailed": "अभी लेन-देन सहेजने में असमर्थ."
     },
     "history": {
-      "eyebrow": "Transactions overview",
-      "title": "Transactions",
-      "description": "Search and filter your personal and shop entries in one place.",
-      "notifications": "Notifications",
-      "new": "Add transaction",
-      "monthlyIncome": "Monthly income",
-      "monthlyExpense": "Monthly expense",
-      "monthLabel": "{month}",
-      "searchPlaceholder": "Search by name or category",
-      "results": "{count} transactions",
+      "eyebrow": "लेन-देन सिंहावलोकन",
+      "title": "लेनदेन",
+      "description": "अपनी व्यक्तिगत और दुकान प्रविष्टियों को एक ही स्थान पर खोजें और फ़िल्टर करें।",
+      "notifications": "सूचनाएं",
+      "new": "लेन-देन जोड़ें",
+      "monthlyIncome": "मासिक आय",
+      "monthlyExpense": "मासिक खर्च",
+      "monthLabel": "{महीना}",
+      "searchPlaceholder": "नाम या श्रेणी के आधार पर खोजें",
+      "results": "{गिनती} लेनदेन",
       "filters": {
-        "dateRange": "Date range",
-        "type": "Type",
-        "scope": "Scope",
-        "shop": "Shop",
-        "allTypes": "All types",
-        "allScopes": "All scopes",
-        "allShops": "All shops",
-        "clear": "Clear filters"
+        "dateRange": "तिथि सीमा",
+        "type": "प्रकार",
+        "scope": "दायरा",
+        "shop": "दुकान",
+        "allTypes": "सभी प्रकार के",
+        "allScopes": "सभी दायरे",
+        "allShops": "सभी दुकानें",
+        "clear": "फ़िल्टर साफ़ करें"
       },
       "range": {
-        "clear": "Remove range"
+        "clear": "सीमा हटाएँ"
       },
       "dayLabels": {
-        "today": "Today",
-        "yesterday": "Yesterday"
+        "today": "आज",
+        "yesterday": "कल"
       },
       "empty": {
-        "title": "No transactions yet",
-        "description": "Start with your first income or expense entry and it will appear here."
+        "title": "अभी तक कोई लेन-देन नहीं",
+        "description": "अपनी पहली आय या व्यय प्रविष्टि से प्रारंभ करें और यह यहां दिखाई देगी।"
       },
       "noResults": {
-        "title": "No matching transactions",
-        "description": "Try changing the search text or clearing some filters."
+        "title": "कोई मिलान लेनदेन नहीं",
+        "description": "खोज टेक्स्ट को बदलने या कुछ फ़िल्टर साफ़ करने का प्रयास करें।"
       },
       "details": {
-        "title": "लेनदेन विवरण",
-        "description": "यहां से चयनित रिकॉर्ड शेयर या डाउनलोड करें।",
-        "category": "श्रेणी",
-        "amount": "राशि",
-        "scope": "स्कोप",
+        "title": "लेन-देन विवरण",
+        "description": "यहां से चयनित रिकॉर्ड साझा करें या डाउनलोड करें।",
+        "category": "वर्ग",
+        "amount": "मात्रा",
+        "scope": "दायरा",
         "date": "तारीख",
         "shop": "दुकान",
         "reference": "संदर्भ",
-        "phone": "फोन",
-        "note": "नोट",
+        "phone": "फ़ोन",
+        "note": "टिप्पणी",
         "emptyNote": "कोई नोट नहीं जोड़ा गया",
-        "sendWhatsapp": "WhatsApp पर शेयर करें",
+        "sendWhatsapp": "व्हाट्सएप पर शेयर करें",
         "downloadReceipt": "रसीद डाउनलोड करें"
       }
     },
     "validation": {
-      "required": "This field is required.",
-      "requiredScope": "Choose personal or shop.",
-      "requiredType": "Choose income or expense.",
-      "invalidAmount": "Enter an amount greater than zero.",
-      "requiredCategory": "Choose a category.",
-      "requiredDate": "Choose a valid date.",
-      "invalidReferencePhone": "Enter a valid 10-digit phone number.",
-      "requiredShop": "Choose a shop for shop transactions.",
-      "requiredReferenceName": "Add a name when a phone number is provided.",
-      "maxReferenceName": "Name is too long.",
-      "maxNote": "Notes are too long."
+      "required": "यह फ़ील्ड आवश्यक है.",
+      "requiredScope": "व्यक्तिगत या दुकान चुनें.",
+      "requiredType": "आय या व्यय चुनें.",
+      "invalidAmount": "शून्य से अधिक राशि दर्ज करें.",
+      "requiredCategory": "एक श्रेणी चुनें.",
+      "requiredDate": "एक वैध तिथि चुनें.",
+      "invalidReferencePhone": "एक वैध 10-अंकीय फ़ोन नंबर दर्ज करें।",
+      "requiredShop": "दुकान लेनदेन के लिए एक दुकान चुनें.",
+      "requiredReferenceName": "फ़ोन नंबर दिए जाने पर एक नाम जोड़ें.",
+      "maxReferenceName": "नाम बहुत लंबा है.",
+      "maxNote": "नोट बहुत लंबे हैं."
     }
   },
   "Profile": {
-    "headerTitle": "सेटिंग्स और प्रोफाइल",
+    "headerTitle": "सेटिंग्स और प्रोफ़ाइल",
     "common": {
-      "backToProfile": "प्रोफाइल पर वापस जाएं"
+      "backToProfile": "प्रोफ़ाइल पर वापस जाएँ"
     },
     "main": {
       "fallbackName": "किसान",
-      "accountSettings": "अकाउंट सेटिंग्स",
-      "appPreferences": "एप प्रेफरेंसेस",
+      "accountSettings": "अकाउंट सेटिंग",
+      "appPreferences": "ऐप प्राथमिकताएँ",
       "support": "सहायता",
-      "editProfile": "प्रोफाइल एडिट करें",
+      "editProfile": "प्रोफ़ाइल संपादित करें",
       "myShops": "मेरी दुकानें",
-      "shopCount": "{count, plural, =0 {अभी कोई दुकान नहीं} one {# दुकान तैयार है} other {# दुकानें तैयार हैं}}",
-      "version": "Kisan Seva v{version}"
+      "shopCount": "{गिनती, बहुवचन, =0 {अभी तक कोई दुकान नहीं} एक {# दुकान तैयार} अन्य {# दुकानें तैयार}}",
+      "version": "किसान सेवा v{संस्करण}"
     },
     "editForm": {
-      "title": "प्रोफाइल एडिट करें",
-      "badge": "प्रोफाइल",
-      "intro": "अपने किसान विवरण अपडेट करें ताकि अलर्ट और अकाउंट जानकारी सही रहे।",
-      "submit": "बदलाव सेव करें",
-      "saved": "प्रोफाइल अपडेट हो गई।"
+      "title": "प्रोफ़ाइल संपादित करें",
+      "badge": "प्रोफ़ाइल विवरण",
+      "intro": "अपने किसान विवरण को अपडेट करें ताकि रसीदें, अलर्ट और खाते की जानकारी सटीक रहे।",
+      "submit": "परिवर्तनों को सुरक्षित करें",
+      "saved": "प्रोफ़ाइल सफलतापूर्वक अपडेट की गई."
     },
     "language": {
       "title": "भाषा",
-      "description": "Kishan Seva में दिखने वाली भाषा चुनें।",
-      "englishLabel": "English",
-      "englishDescription": "एप को अंग्रेज़ी में देखें।",
-      "hindiLabel": "हिंदी",
-      "hindiDescription": "एप को हिंदी में देखें।",
-      "selected": "चुनी गई",
-      "choose": "चुनें",
-      "updated": "भाषा अपडेट हो गई।",
-      "updateFailed": "अभी भाषा अपडेट नहीं हो सकी।"
+      "description": "वह भाषा चुनें जिसे आप किशन सेवा में उपयोग करना चाहते हैं।",
+      "englishLabel": "अंग्रेज़ी",
+      "englishDescription": "अंग्रेजी में ऐप का प्रयोग करें.",
+      "hindiLabel": "हिन्दी",
+      "hindiDescription": "ऐप का प्रयोग हिंदी में करें।",
+      "selected": "चयनित",
+      "choose": "चुनना",
+      "updated": "भाषा अद्यतन की गई.",
+      "updateFailed": "अभी भाषा अपडेट करने में असमर्थ."
     },
     "notification": {
-      "title": "नोटिफिकेशन्स",
-      "description": "लॉगिन या नया अकाउंट बनने के बाद हम इस डिवाइस पर नोटिफिकेशन अनुमति मांगते हैं ताकि मौसम और रिमाइंडर अलर्ट मिल सकें।",
-      "loadingShort": "जांच हो रही है",
-      "enabledShort": "चालू",
-      "blockedShort": "ब्लॉक्ड",
-      "unsupportedShort": "सपोर्ट नहीं है",
-      "askShort": "पूछें",
-      "enabledTitle": "नोटिफिकेशन्स चालू हैं",
-      "enabledDescription": "यह डिवाइस मौसम और जरूरी अलर्ट लेने के लिए तैयार है।",
-      "askTitle": "अभी अनुमति नहीं चुनी गई",
-      "askDescription": "आप चाहें तो अभी नोटिफिकेशन की अनुमति दे सकते हैं।",
-      "blockedTitle": "नोटिफिकेशन्स ब्लॉक हैं",
-      "blockedDescription": "इन्हें फिर से चालू करने के लिए अपने ब्राउज़र की साइट सेटिंग्स में अनुमति दें।",
-      "unsupportedTitle": "यह ब्राउज़र सपोर्ट नहीं करता",
-      "unsupportedDescription": "इस डिवाइस या ब्राउज़र में वेब नोटिफिकेशन उपलब्ध नहीं हैं।",
-      "enableButton": "नोटिफिकेशन्स चालू करें",
-      "enabling": "चालू किया जा रहा है...",
-      "enabledToast": "नोटिफिकेशन्स चालू हो गए।",
-      "blockedToast": "नोटिफिकेशन अनुमति ब्लॉक हो गई।",
-      "enableFailed": "अभी नोटिफिकेशन अनुमति नहीं मिल सकी।",
-      "whenWeAskTitle": "हम कब पूछते हैं",
-      "whenWeAskDescription": "नए अकाउंट या लॉगिन के तुरंत बाद हम पहली बार अनुमति मांगते हैं ताकि शुरू से ही अलर्ट चालू किए जा सकें।",
-      "browserHint": "अगर आपने पहले ब्लॉक किया है, तो ब्राउज़र साइट सेटिंग्स में जाकर फिर से अनुमति दें।"
+      "title": "सूचनाएं",
+      "description": "हम लॉगिन या खाता निर्माण के बाद ब्राउज़र अधिसूचना की अनुमति मांगते हैं ताकि मौसम संबंधी अपडेट और अनुस्मारक इस डिवाइस तक पहुंच सकें।",
+      "loadingShort": "चेकिंग",
+      "enabledShort": "पर",
+      "blockedShort": "अवरोधित",
+      "unsupportedShort": "समर्थित नहीं",
+      "askShort": "मुझसे पूछें",
+      "enabledTitle": "सूचनाएं चालू हैं",
+      "enabledDescription": "मौसम और अनुस्मारक सुविधाएं उपलब्ध होने पर यह डिवाइस ब्राउज़र अलर्ट प्राप्त करने के लिए तैयार है।",
+      "askTitle": "अनुमति अभी तक नहीं चुनी गई है",
+      "askDescription": "अब आप इस डिवाइस के लिए ब्राउज़र नोटिफिकेशन की अनुमति दे सकते हैं।",
+      "blockedTitle": "सूचनाएं अवरुद्ध हैं",
+      "blockedDescription": "इस ब्राउज़र में किशन सेवा के लिए सूचनाएं अवरुद्ध हैं। ",
+      "unsupportedTitle": "सूचनाएं यहां समर्थित नहीं हैं",
+      "unsupportedDescription": "यह ब्राउज़र या डिवाइस वर्तमान में वेब सूचनाओं का समर्थन नहीं करता है.",
+      "enableButton": "सूचनाएं सक्षम करें",
+      "enabling": "सक्षम किया जा रहा है...",
+      "enabledToast": "सूचनाएं सक्षम की गईं.",
+      "blockedToast": "अधिसूचना अनुमति अवरुद्ध कर दी गई थी.",
+      "enableFailed": "अभी अधिसूचना अनुमति अपडेट करने में असमर्थ.",
+      "whenWeAskTitle": "जब हम पूछते हैं",
+      "whenWeAskDescription": "लॉगिन या खाता निर्माण के बाद एक अधिसूचना संकेत दिखाई देता है ताकि अलर्ट सेटअप ऑनबोर्डिंग का हिस्सा बना रहे।",
+      "browserHint": "यदि आपने पहले सूचनाएं अवरुद्ध कर दी थीं, तो अपनी ब्राउज़र साइट सेटिंग खोलें और इस साइट के लिए सूचनाओं की अनुमति दें।"
     },
     "helpCenter": {
-      "title": "हेल्प सेंटर",
-      "description": "रोज़मर्रा के इस्तेमाल के लिए छोटे और साफ जवाब।",
+      "title": "सहायता केंद्र",
+      "description": "सबसे सामान्य दैनिक प्रश्नों के त्वरित उत्तर।",
       "items": {
-        "profileTitle": "प्रोफाइल क्यों पूरी करें?",
-        "profileDescription": "नाम और पता सेव होने से अकाउंट बेहतर तरीके से फीचर दिखा सकता है।",
-        "otpTitle": "OTP काम न करे तो क्या करें?",
-        "otpDescription": "60 सेकंड बाद दोबारा OTP मांगें और वही फोन नंबर इस्तेमाल करें जो अकाउंट से जुड़ा है।",
-        "shopsTitle": "दुकानें कैसे जोड़ें?",
-        "shopsDescription": "एक ही अकाउंट में कई दुकानें जोड़ सकते हैं। हर दुकान के लिए नाम, पता और कैटेगरी सेव करें।",
-        "transactionsTitle": "लेनदेन कहाँ दिखेंगे?",
-        "transactionsDescription": "सारे पर्सनल और दुकान वाले लेनदेन ट्रांजैक्शन्स स्क्रीन पर दिखते हैं।"
+        "profileTitle": "मुझे अपनी प्रोफ़ाइल क्यों पूरी करनी चाहिए?",
+        "profileDescription": "आपका सहेजा गया नाम और पता ऐप को किसान टूल को निजीकृत करने और खाता विवरण तैयार रखने में मदद करता है।",
+        "otpTitle": "यदि ओटीपी सत्यापन काम नहीं करता तो क्या होगा?",
+        "otpDescription": "60 सेकंड के पुनः भेजें टाइमर की प्रतीक्षा करें, एक नए ओटीपी का अनुरोध करें, और सुनिश्चित करें कि आप अपने खाते से जुड़े उसी फ़ोन नंबर का उपयोग करें।",
+        "shopsTitle": "मैं दुकानें कैसे प्रबंधित करूं?",
+        "shopsDescription": "प्रत्येक व्यवसाय को एक ही खाते के अंतर्गत बनाने, संपादित करने और व्यवस्थित करने के लिए मेरी दुकानें खोलें।",
+        "transactionsTitle": "मैं लेनदेन कहां देख सकता हूं?",
+        "transactionsDescription": "सभी व्यक्तिगत और दुकान प्रविष्टियाँ लेनदेन स्क्रीन पर दिखाई देती हैं जहाँ आप उनकी समीक्षा और फ़िल्टर कर सकते हैं।"
       }
     },
     "privacy": {
-      "title": "प्राइवेसी पॉलिसी",
-      "description": "Kishan Seva आपकी अकाउंट जानकारी का उपयोग कैसे करता है।",
+      "title": "गोपनीयता नीति",
+      "description": "किशन सेवा ऐप के अंदर आपके खाते की जानकारी का उपयोग कैसे करती है।",
       "sections": {
-        "accountTitle": "अकाउंट जानकारी",
-        "accountDescription": "हम आपके फोन नंबर, नाम और पते का उपयोग आपके अकाउंट की पहचान और सही जानकारी दिखाने के लिए करते हैं।",
-        "usageTitle": "एप उपयोग",
-        "usageDescription": "दुकान, प्रोडक्ट और ट्रांजैक्शन डेटा सिर्फ आपके अनुभव और फीचर चलाने के लिए इस्तेमाल होता है।",
-        "notificationsTitle": "नोटिफिकेशन अनुमति",
-        "notificationsDescription": "ब्राउज़र नोटिफिकेशन अनुमति डिवाइस-आधारित होती है और तभी इस्तेमाल होती है जब आप अनुमति देते हैं।",
+        "accountTitle": "खाता संबंधी जानकारी",
+        "accountDescription": "आपके फ़ोन नंबर, नाम और पते का उपयोग आपके खाते की पहचान करने और आपके अनुभव को निजीकृत करने के लिए किया जाता है।",
+        "usageTitle": "ऐप उपयोग डेटा",
+        "usageDescription": "दुकान, उत्पाद और लेन-देन विवरण का उपयोग केवल आपके खाते के अंदर सुविधाओं को सशक्त बनाने के लिए किया जाता है।",
+        "notificationsTitle": "अधिसूचना अनुमति",
+        "notificationsDescription": "ब्राउज़र अधिसूचना अनुमति डिवाइस-आधारित है और इसका उपयोग केवल आपके द्वारा अनुमति देने के बाद ही किया जाता है।",
         "controlTitle": "आपका नियंत्रण",
-        "controlDescription": "आप प्रोफाइल अपडेट कर सकते हैं, भाषा बदल सकते हैं और ब्राउज़र सेटिंग्स से नोटिफिकेशन अनुमति बदल सकते हैं।"
+        "controlDescription": "आप किसी भी समय अपनी ब्राउज़र सेटिंग से प्रोफ़ाइल विवरण अपडेट कर सकते हैं, भाषा बदल सकते हैं और अधिसूचना अनुमति प्रबंधित कर सकते हैं।"
       }
     },
     "logout": {
-      "label": "लॉगआउट",
-      "pending": "लॉगआउट हो रहा है...",
-      "failed": "अभी लॉगआउट नहीं हो सका।"
+      "label": "लॉग आउट",
+      "pending": "लॉग आउट हो रहा है...",
+      "failed": "अभी लॉग आउट करने में असमर्थ."
     }
   },
   "Marketplace": {
-    "title": "Marketplace",
-    "description": "Browse products and shops with simple search and location filters.",
+    "title": "बाजार",
+    "description": "सरल खोज और स्थान फ़िल्टर के साथ उत्पादों और दुकानों को ब्राउज़ करें।",
     "header": {
-      "notifications": "Notifications",
-      "settings": "Settings"
+      "notifications": "सूचनाएं",
+      "settings": "सेटिंग्स"
     },
     "filters": {
-      "searchLabel": "Search products or shops",
-      "searchPlaceholder": "Search products or shops...",
-      "locationPlaceholder": "Enter location",
-      "locationHelper": "Filter by location",
-      "apply": "Apply Filters",
-      "useCurrentLocation": "Use Current Location",
-      "locating": "Getting location...",
-      "searchingLocations": "Searching locations...",
-      "noLocationsFound": "No matching locations found.",
-      "locationUnavailable": "Location search is not available right now.",
-      "locationUnsupported": "This device does not support current location.",
-      "locationDenied": "Location permission was denied. Please allow it and try again.",
-      "locationFetchFailed": "We could not fetch your current location right now.",
-      "locationAddressFailed": "We found your location, but could not convert it into an address.",
-      "placeDetailsFailed": "We could not load the selected address."
+      "searchLabel": "उत्पाद या दुकानें खोजें",
+      "searchPlaceholder": "उत्पाद या दुकानें खोजें...",
+      "locationPlaceholder": "स्थान दर्ज करें",
+      "locationHelper": "स्थान के अनुसार फ़िल्टर करें",
+      "apply": "फ़िल्टर लागू करें",
+      "useCurrentLocation": "वर्तमान स्थान का उपयोग करें",
+      "locating": "स्थान प्राप्त हो रहा है...",
+      "searchingLocations": "स्थान खोजे जा रहे हैं...",
+      "noLocationsFound": "कोई मेल खाता स्थान नहीं मिला.",
+      "locationUnavailable": "स्थान खोज अभी उपलब्ध नहीं है.",
+      "locationUnsupported": "यह डिवाइस वर्तमान स्थान का समर्थन नहीं करता.",
+      "locationDenied": "स्थान की अनुमति अस्वीकार कर दी गई. ",
+      "locationFetchFailed": "हम अभी आपका वर्तमान स्थान नहीं ला सके।",
+      "locationAddressFailed": "हमें आपका स्थान मिला, लेकिन हम उसे पते में परिवर्तित नहीं कर सके।",
+      "placeDetailsFailed": "हम चयनित पता लोड नहीं कर सके."
     },
     "tabs": {
-      "products": "Products",
-      "shops": "Shops"
+      "products": "उत्पादों",
+      "shops": "दुकानें"
     },
     "states": {
-      "loading": "Loading marketplace items...",
-      "loadMore": "Load More",
-      "loadingMore": "Loading more...",
-      "loadFailed": "Unable to load marketplace items right now.",
-      "emptyProductsTitle": "No products found",
-      "emptyProductsDescription": "Try another search or location to find products.",
-      "emptyShopsTitle": "No shops found",
-      "emptyShopsDescription": "Try another search or location to find shops."
+      "loading": "बाज़ार की वस्तुएँ लोड हो रही हैं...",
+      "loadMore": "और लोड करें",
+      "loadingMore": "और अधिक लोड हो रहा है...",
+      "loadFailed": "अभी मार्केटप्लेस आइटम लोड करने में असमर्थ.",
+      "emptyProductsTitle": "कोई उत्पाद नहीं मिला",
+      "emptyProductsDescription": "उत्पाद ढूंढने के लिए कोई अन्य खोज या स्थान आज़माएं.",
+      "emptyShopsTitle": "कोई दुकान नहीं मिली",
+      "emptyShopsDescription": "दुकानें ढूंढने के लिए कोई अन्य खोज या स्थान आज़माएँ।"
     },
     "detail": {
-      "backToMarketplace": "Back to Marketplace",
-      "backToShop": "Back to Shop",
-      "shopDetailsTitle": "Shop Details",
-      "marketplaceBadge": "Marketplace Shop",
-      "locationLabel": "Location",
-      "specializationLabel": "Specialization",
-      "searchProductsPlaceholder": "Search products in this shop...",
-      "catalogTitle": "Shop Catalog",
-      "catalogDescription": "{count} products available right now.",
-      "viewAll": "View All",
-      "clearSearch": "Clear",
-      "productCount": "{count} products",
-      "emptyProductsTitle": "No products added yet",
-      "emptyProductsDescription": "This shop has not listed products in the marketplace yet.",
-      "noProductsTitle": "No matching products",
-      "noProductsDescription": "Try a different product name or category.",
+      "backToMarketplace": "बाज़ार पर वापस जाएँ",
+      "backToShop": "दुकान पर वापस जाएँ",
+      "shopDetailsTitle": "दुकान का विवरण",
+      "marketplaceBadge": "बाज़ार की दुकान",
+      "locationLabel": "जगह",
+      "specializationLabel": "विशेषज्ञता",
+      "searchProductsPlaceholder": "इस दुकान में उत्पाद खोजें...",
+      "catalogTitle": "दुकान सूची",
+      "catalogDescription": "{गिनती} उत्पाद अभी उपलब्ध हैं।",
+      "viewAll": "सभी को देखें",
+      "clearSearch": "स्पष्ट",
+      "productCount": "{गिनती} उत्पाद",
+      "emptyProductsTitle": "अभी तक कोई उत्पाद नहीं जोड़ा गया",
+      "emptyProductsDescription": "इस दुकान ने अभी तक बाज़ार में उत्पादों को सूचीबद्ध नहीं किया है।",
+      "noProductsTitle": "कोई मेल खाता उत्पाद नहीं",
+      "noProductsDescription": "किसी भिन्न उत्पाद नाम या श्रेणी का प्रयास करें.",
       "actions": {
-        "cart": "Cart",
-        "viewProducts": "View Products",
-        "directions": "Directions",
-        "openProduct": "Open product"
+        "cart": "कार्ट",
+        "viewProducts": "उत्पाद देखें",
+        "directions": "दिशा-निर्देश",
+        "openProduct": "उत्पाद खोलें"
       },
-      "shopPlaceholder": "This shop detail page is ready for the next UI pass.",
-      "productPlaceholder": "यह उत्पाद विवरण पृष्ठ अगले UI पास के लिए तैयार है।",
+      "shopPlaceholder": "यह दुकान विवरण पृष्ठ अगले यूआई पास के लिए तैयार है।",
+      "productPlaceholder": "यह उत्पाद विवरण पृष्ठ अगले यूआई पास के लिए तैयार है।",
       "description": "विवरण",
       "additionalDetails": "अतिरिक्त विवरण",
-      "latestFromShop": "{shopName} से नवीनतम",
+      "latestProducts": "नवीनतम उत्पाद",
       "viewMore": "और देखें"
     }
   },
   "RouteFeedback": {
     "error": {
-      "title": "à¤•à¥à¤› à¤—à¤²à¤¤ à¤¹à¥‹ à¤—à¤¯à¤¾",
-      "description": "à¤¯à¤¹ à¤¸à¥à¤•à¥à¤°à¥€à¤¨ à¤…à¤­à¥€ à¤²à¥‹à¤¡ à¤¨à¤¹à¥€à¤‚ à¤¹à¥‹ à¤¸à¤•à¥€à¥¤ à¤•à¥ƒà¤ªà¤¯à¤¾ à¤«à¤¿à¤° à¤¸à¥‡ à¤ªà¥à¤°à¤¯à¤¾à¤¸ à¤•à¤°à¥‡à¤‚à¥¤",
-      "retry": "à¤«à¤¿à¤° à¤¸à¥‡ à¤ªà¥à¤°à¤¯à¤¾à¤¸ à¤•à¤°à¥‡à¤‚",
-      "backHome": "à¤¹à¥‹à¤® à¤ªà¤° à¤µà¤¾à¤ªà¤¸ à¤œà¤¾à¤à¤‚",
-      "backProfile": "à¤ªà¥à¤°à¥‹à¤«à¤¾à¤‡à¤² à¤ªà¤° à¤µà¤¾à¤ªà¤¸ à¤œà¤¾à¤à¤‚",
-      "backMarketplace": "à¤®à¤¾à¤°à¥à¤•à¥‡à¤Ÿà¤ªà¥à¤²à¥‡à¤¸ à¤ªà¤° à¤µà¤¾à¤ªà¤¸ à¤œà¤¾à¤à¤‚",
-      "backShops": "à¤®à¥‡à¤°à¥€ à¤¦à¥à¤•à¤¾à¤¨à¥‹à¤‚ à¤ªà¤° à¤µà¤¾à¤ªà¤¸ à¤œà¤¾à¤à¤‚",
-      "backTransactions": "à¤²à¥‡à¤¨à¤¦à¥‡à¤¨ à¤ªà¤° à¤µà¤¾à¤ªà¤¸ à¤œà¤¾à¤à¤‚"
+      "title": "कुछ गलत हो गया",
+      "description": "हम अभी इस स्क्रीन को लोड नहीं कर सके. ",
+      "retry": "पुनः प्रयास करें",
+      "backHome": "घर वापिस जा रहा हूँ",
+      "backProfile": "प्रोफ़ाइल पर वापस जाएँ",
+      "backMarketplace": "बाज़ार में वापस",
+      "backShops": "मेरी दुकानों पर वापस",
+      "backTransactions": "लेन-देन पर वापस जाएँ"
     }
   },
   "AppNotifications": {
     "foreground": {
-      "fallbackTitle": "नया नोटिफिकेशन"
+      "fallbackTitle": "नई अधिसूचना"
     }
   }
 }
