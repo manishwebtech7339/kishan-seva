@@ -5,24 +5,19 @@ import {
   ArrowRight01Icon,
   CornIcon,
   Location01Icon,
-  Notification03Icon,
   Plant01Icon,
-  Settings02Icon,
   Store04Icon,
   ToolsIcon,
   WaterPumpIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer"; 
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ShopCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 export type MyShopItem = {
   id: string;
@@ -69,36 +64,7 @@ export default async function MyShops({ shops }: MyShopsProps) {
   ]);
  
   return (
-    <MobileContainer
-       header={
-             <MobileTopHeader
-               title={t("title")}
-               leading={
-                 <Image src={"/logo.webp"} alt="kisankalyan" width={30} height={30} priority/>
-               }
-               actions={
-                 <>
-                   <Button
-                     type="button"
-                     variant="ghost"
-                     size="icon-sm"
-                     disabled
-                     aria-label={"notifications"}
-                   >
-                     <HugeiconsIcon icon={Notification03Icon} size={18} />
-                   </Button>
-                   <Button asChild variant="ghost" size="icon-sm">
-                     <Link href="/profile" aria-label={"settings"}>
-                       <HugeiconsIcon icon={Settings02Icon} size={18} />
-                     </Link>
-                   </Button>
-                 </>
-               }
-             />
-           }
-           bottomBar={<MobileBottomNavbar />}
-           contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
-          >  
+    <MobileContainer contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5">  
       <div className="flex flex-1 flex-col gap-5">
         <section className="space-y-3 px-1">
           <small className="font-semibold uppercase tracking-widest text-primary">

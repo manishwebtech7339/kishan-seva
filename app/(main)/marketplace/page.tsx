@@ -1,15 +1,8 @@
-import Image from "next/image";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Notification03Icon, Settings02Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 
 import Marketplace from "@/app/(main)/marketplace/Marketplace";
 import MarketplaceFilters from "@/app/(main)/marketplace/MarketplaceFilters";
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
-import { Button } from "@/components/ui/button";
 import { dbConnect } from "@/db";
 import {
   getMarketplaceProducts,
@@ -20,6 +13,14 @@ import {
 } from "@/lib/marketplace";
 
 export default async function MarketplacePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return <MarketplacePageContent searchParams={searchParams} />;
+}
+
+async function MarketplacePageContent({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -44,31 +45,6 @@ export default async function MarketplacePage({
 
   return (
     <MobileContainer
-      header={
-        <MobileTopHeader
-          title={t("title")}
-          leading={<Image src="/logo.webp" alt="Kisan Seva" width={30} height={30} priority />}
-          actions={
-            <>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                disabled
-                aria-label={t("header.notifications")}
-              >
-                <HugeiconsIcon icon={Notification03Icon} size={18} />
-              </Button>
-              <Button asChild variant="ghost" size="icon-sm">
-                <Link href="/profile" aria-label={t("header.settings")}>
-                  <HugeiconsIcon icon={Settings02Icon} size={18} />
-                </Link>
-              </Button>
-            </>
-          }
-        />
-      }
-      bottomBar={<MobileBottomNavbar />}
       contentClassName="bg-background pb-5"
     >
       <div className="flex flex-1 flex-col gap-5">

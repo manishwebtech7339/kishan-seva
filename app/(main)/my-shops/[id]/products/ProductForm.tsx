@@ -10,8 +10,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Add01Icon,
   ArrowLeft01FreeIcons,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
   Cancel01Icon,
   CheckCircle,
   Store04Icon,
@@ -19,9 +17,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
 
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -109,7 +105,6 @@ export default function ProductForm({ shop, product }: ProductFormProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const previewUrlsRef = useRef<string[]>([]);
   const isEditing = Boolean(product);
-  const pageTitle = isEditing ? t("form.editTitle") : t("form.addTitle");
   const [savedImageUrls, setSavedImageUrls] = useState(() =>
     getProductImageUrls(product),
   );
@@ -306,40 +301,7 @@ export default function ProductForm({ shop, product }: ProductFormProps) {
   }
 
   return (
-    <MobileContainer
-      header={
-        <MobileTopHeader
-          title={pageTitle}
-          leading={
-            <Button asChild variant="ghost" size="icon-sm">
-              <Link
-                href={
-                  product
-                    ? `/my-shops/${shop.id}/products/${product.id}`
-                    : `/my-shops/${shop.id}/products`
-                }
-                aria-label={t("form.back")}
-              >
-                <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
-              </Link>
-            </Button>
-          }
-          actions={
-            <Button
-              type="submit"
-              form="product-form"
-              variant="ghost"
-              size="sm"
-              disabled={isSubmitting}
-            >
-              {t("form.saveAction")}
-            </Button>
-          }
-        />
-      }
-      bottomBar={<MobileBottomNavbar />}
-      contentClassName="bg-gradient-to-b from-secondary/10 via-background to-background pb-5"
-    >
+    <MobileContainer contentClassName="bg-gradient-to-b from-secondary/10 via-background to-background pb-5">
       <div className="flex h-full flex-col gap-4">
         <section className="space-y-3 px-1">
           <Badge variant="secondary">{shop.name}</Badge>

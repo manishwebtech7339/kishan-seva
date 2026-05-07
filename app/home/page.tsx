@@ -17,23 +17,34 @@ export default async function HomePage() {
     redirect("/profile?onboarding=true");
   }
 
+  return <HomePageContent user={session.user} />;
+}
+
+async function HomePageContent({
+  user,
+}: {
+  user: {
+    id: string;
+    name?: string | null;
+  };
+}) {
   await dbConnect();
 
   const [shops, recentTransactions, allTransactions] = await Promise.all([
     ShopModel.find({
-      ownerId: session.user.id,
+      ownerId: user.id,
     })
       .sort({ updatedAt: -1, createdAt: -1 })
       .select({ name: 1 })
       .lean(),
     TransactionModel.find({
-      userId: session.user.id,
+      userId: user.id,
     })
       .sort({ date: -1, createdAt: -1 })
       .limit(4)
       .lean(),
     TransactionModel.find({
-      userId: session.user.id,
+      userId: user.id,
     })
       .select({ type: 1, amount: 1 })
       .lean(),
@@ -77,7 +88,7 @@ export default async function HomePage() {
 
   return (
     <Home
-      userName={session.user.name}
+      userName={user.name}
       shopCount={shops.length}
       totalIncome={totalSummary.income}
       totalExpense={totalSummary.expense}

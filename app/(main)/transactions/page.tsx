@@ -12,17 +12,21 @@ export default async function TransactionsPage() {
     redirect("/");
   }
 
+  return <TransactionsPageContent userId={session.user.id} />;
+}
+
+async function TransactionsPageContent({ userId }: { userId: string }) {
   await dbConnect();
 
   const [shops, transactions] = await Promise.all([
     ShopModel.find({
-      ownerId: session.user.id,
+      ownerId: userId,
     })
       .sort({ name: 1, createdAt: -1 })
       .select({ name: 1 })
       .lean(),
     TransactionModel.find({
-      userId: session.user.id,
+      userId,
     })
       .sort({ date: -1, createdAt: -1 })
       .lean(),

@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 
 import { checkSession } from "@/db/helper";
 
@@ -13,15 +12,8 @@ export default async function ProfileNotificationsPage() {
     redirect("/");
   }
 
-  const t = await getTranslations("Profile");
-
   return (
-    <ProfilePageShell
-      title={t("notification.title")}
-      backHref="/profile"
-      backLabel={t("common.backToProfile")}
-      contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
-    >
+    <ProfilePageShell contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5">
       <NotificationSettings />
     </ProfilePageShell>
   );

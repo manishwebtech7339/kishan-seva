@@ -23,25 +23,42 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
     redirect("/");
   }
 
+  return <ProfilePageContent searchParams={searchParams} user={session.user} />;
+}
+
+async function ProfilePageContent({
+  searchParams,
+  user,
+}: {
+  searchParams: Promise<{
+    onboarding?: string;
+  }>;
+  user: {
+    id: string;
+    phone: string;
+    name?: string | null;
+    address?: string | null;
+  };
+}) {
   const [{ onboarding }, locale] = await Promise.all([searchParams, getLocale()]);
   const isOnboarding = onboarding === "true";
-  const isProfileComplete = isUserProfileComplete(session.user);
+  const isProfileComplete = isUserProfileComplete(user);
 
   if (isOnboarding || !isProfileComplete) {
-    return <ProfileDetailsForm phone={session.user.phone} mode="onboarding" />;
+    return <ProfileDetailsForm phone={user.phone} mode="onboarding" />;
   }
 
   await dbConnect();
 
   const shopCount = await ShopModel.countDocuments({
-    ownerId: session.user.id,
+    ownerId: user.id,
   });
 
   return (
     <ProfileSettingsView
       user={{
-        name: session.user.name,
-        phone: session.user.phone,
+        name: user.name,
+        phone: user.phone,
       }}
       shopCount={shopCount}
       locale={locale as AppLocale}

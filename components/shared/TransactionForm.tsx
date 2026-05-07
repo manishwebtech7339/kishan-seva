@@ -7,22 +7,17 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { 
-  ArrowLeft01Icon,
   CheckCircle,
   CornIcon,
   Location01Icon,
   Plant01Icon,
   Store04Icon,
-  TransactionHistoryIcon,
   ToolsIcon,
   UserIcon,
 } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
-import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -156,27 +151,7 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
   }
 
   return (
-    <MobileContainer
-      header={
-        <MobileTopHeader
-          title={t("title")} 
-          leading={
-            <Button asChild variant="ghost" size="icon-sm">
-              <Link href="/transactions" aria-label={t("back")}>
-                <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
-              </Link>
-            </Button>
-          }
-          actions={
-            <MobileHeaderAvatar
-              label={t("title")}
-              icon={<HugeiconsIcon icon={TransactionHistoryIcon} size={16} />}
-            />
-          }
-        />
-      }
-      bottomBar={<MobileBottomNavbar />}
-    >
+    <MobileContainer>
       <div className="flex flex-1 flex-col gap-4">
         <div className="space-y-3">
           <Badge>{t("eyebrow")}</Badge>

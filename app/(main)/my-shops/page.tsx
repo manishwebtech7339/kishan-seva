@@ -21,10 +21,14 @@ export default async function MyShopsPage() {
     redirect("/");
   }
 
+  return <MyShopsPageContent userId={session.user.id} />;
+}
+
+async function MyShopsPageContent({ userId }: { userId: string }) {
   await dbConnect();
 
   const shopRecords = await ShopModel.find({
-    ownerId: session.user.id,
+    ownerId: userId,
   })
     .sort({ updatedAt: -1, createdAt: -1 })
     .lean<ShopListRecord[]>();

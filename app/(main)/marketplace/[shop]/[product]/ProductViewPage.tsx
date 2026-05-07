@@ -1,12 +1,10 @@
 "use client";
 import Link from "next/link"; 
-import { Add01Icon, ArrowLeft01Icon, Eye, Notification03Icon, Plant01Icon, Settings02Icon } from "@hugeicons/core-free-icons";
+import { Eye } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card"; 
@@ -29,37 +27,6 @@ const unitT =   useTranslations("Products.units");
  const [primaryImage, setPrimaryImage] = useState(product.images[0]);
    return (
     <MobileContainer
-      header={
-        <MobileTopHeader
-         title={product.name ?? "Product Details"}
-          leading={
-            <Button asChild variant="ghost" size="icon-sm">
-              <Link href="/marketplace" aria-label={t("detail.backToMarketplace")}>
-                <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
-              </Link>
-            </Button>
-          }
-          actions={
-            <>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                disabled
-                aria-label={t("header.notifications")}
-              >
-                <HugeiconsIcon icon={Notification03Icon} size={18} />
-              </Button>
-              <Button asChild variant="ghost" size="icon-sm">
-                <Link href="/profile" aria-label={t("header.settings")}>
-                  <HugeiconsIcon icon={Settings02Icon} size={18} />
-                </Link>
-              </Button>
-            </>
-          }
-        />
-      }
-      bottomBar={<MobileBottomNavbar />}
       contentClassName="bg-background pb-5"
     >
       <div className="space-y-6"> 

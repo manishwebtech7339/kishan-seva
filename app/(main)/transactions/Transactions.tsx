@@ -12,17 +12,14 @@ import {
   CornIcon,
   FilterHorizontalIcon,
   Location01Icon,
-  Notification03Icon,
   Plant01Icon, 
   Search01Icon,
-  Settings02Icon,
   Store04Icon,
   ToolsIcon,
   TransactionHistoryIcon,
   UserIcon,
 } from "@hugeicons/core-free-icons";
 
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -55,7 +52,6 @@ import {
   type TransactionType,
 } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import TransactionDetailsModal from "@/components/shared/TransactionDetailsModal";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 
@@ -205,8 +201,7 @@ export default function TransactionsHistoryView({
   shops,
 }: TransactionsHistoryViewProps) {
   const t = useTranslations("Transactions"); 
-    const shellT = useTranslations("AppShell.header");
-      const [search, setSearch] = useState("");
+  const [search, setSearch] = useState("");
   const [scopeFilter, setScopeFilter] = useState<"all" | TransactionScope>("all");
   const [typeFilter, setTypeFilter] = useState<"all" | TransactionType>("all");
   const [shopFilter, setShopFilter] = useState<"all" | string>("all");
@@ -341,33 +336,7 @@ export default function TransactionsHistoryView({
   }
 
   return (
-    <MobileContainer  
-        header={
-             <MobileTopHeader
-               title={t("history.title")}
-            
-               actions={
-                 <>
-                   <Button
-                     type="button"
-                     variant="ghost"
-                     size="icon-sm"
-                     disabled
-                     aria-label={shellT("notifications")}
-                   >
-                     <HugeiconsIcon icon={Notification03Icon} size={18} />
-                   </Button>
-                   <Button asChild variant="ghost" size="icon-sm">
-                     <Link href="/profile" aria-label={shellT("settings")}>
-                       <HugeiconsIcon icon={Settings02Icon} size={18} />
-                     </Link>
-                   </Button>
-                 </>
-               }
-             />
-           }
-                bottomBar={<MobileBottomNavbar />}
-    >
+    <MobileContainer>
       <div className="flex flex-1 flex-col gap-4">
          
 

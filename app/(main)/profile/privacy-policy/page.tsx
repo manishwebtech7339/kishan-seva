@@ -34,12 +34,7 @@ export default async function ProfilePrivacyPolicyPage() {
   ];
 
   return (
-    <ProfilePageShell
-      title={t("privacy.title")}
-      backHref="/profile"
-      backLabel={t("common.backToProfile")}
-      contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
-    >
+    <ProfilePageShell contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5">
       <div className="space-y-4">
         <p className="px-1 text-sm text-muted-foreground">
           {t("privacy.description")}

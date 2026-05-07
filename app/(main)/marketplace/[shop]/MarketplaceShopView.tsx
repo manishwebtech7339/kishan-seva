@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { 
-  ArrowLeft01Icon,
   Location,
   Location01Icon,
   Plant01Icon,
@@ -13,14 +12,10 @@ import {
   ShoppingCart01Icon,
   Store04Icon,
   Eye,
-  Notification03Icon,
-  Settings02Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -93,39 +88,6 @@ export default function MarketplaceShopView({
 
   return (
     <MobileContainer
-      header={
-        <MobileTopHeader
-          title={t("detail.shopDetailsTitle")}
-          leading={
-            <Button asChild variant="ghost" size="icon-sm">
-              <Link href="/marketplace" aria-label={t("detail.backToMarketplace")}>
-                <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
-              </Link>
-            </Button>
-          }
-        actions={
-            <>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                disabled
-                aria-label={t("header.notifications")}
-              >
-                <HugeiconsIcon icon={Notification03Icon} size={18} />
-              </Button>
-              <Button asChild variant="ghost" size="icon-sm">
-                <Link href="/profile" aria-label={t("header.settings")}>
-                  <HugeiconsIcon icon={Settings02Icon} size={18} />
-                </Link>
-              </Button>
-            </>
-          }
-          className="border-b border-border/60"
-          titleClassName="text-foreground"
-        />
-      }
-      bottomBar={<MobileBottomNavbar />}
       contentClassName="bg-gradient-to-b from-secondary/10 via-background to-background pb-6 pt-3"
     >
       <div className="flex flex-1 flex-col gap-4">

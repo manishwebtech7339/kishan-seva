@@ -14,7 +14,6 @@ import {
 import { toast } from "sonner";
 
 import AddressField from "@/components/shared/AddressField";
-import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldError, FieldLabel } from "@/components/ui/field";
 import {
@@ -175,24 +174,6 @@ export default function ProfileDetailsForm({
 
   return (
     <ProfilePageShell
-      title={pageTitle}
-      backHref={isOnboarding ? undefined : "/profile"}
-      backLabel={profileT("common.backToProfile")}
-      leading={
-        <MobileHeaderAvatar
-          label={pageTitle}
-          icon={<HugeiconsIcon icon={UserIcon} size={18} />}
-        />
-      }
-      actions={
-        isOnboarding ? (
-          <MobileHeaderAvatar
-            label={pageTitle}
-            icon={<HugeiconsIcon icon={UserIcon} size={18} />}
-          />
-        ) : undefined
-      }
-      showBottomBar={!isOnboarding}
       contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
     >
       <div className="flex h-full flex-col gap-6">

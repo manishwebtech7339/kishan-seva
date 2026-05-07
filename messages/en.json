@@ -728,6 +728,18 @@
       "viewMore": "View More"
     }
   },
+  "RouteFeedback": {
+    "error": {
+      "title": "Something went wrong",
+      "description": "We could not load this screen right now. Please try again.",
+      "retry": "Try again",
+      "backHome": "Back to home",
+      "backProfile": "Back to profile",
+      "backMarketplace": "Back to marketplace",
+      "backShops": "Back to my shops",
+      "backTransactions": "Back to transactions"
+    }
+  },
   "AppNotifications": {
     "foreground": {
       "fallbackTitle": "New notification"

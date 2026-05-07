@@ -4,9 +4,7 @@ import { getTranslations } from "next-intl/server";
 import {
   Add01Icon, 
   CornIcon,
-  Notification03Icon,
   Plant01Icon,
-  Settings02Icon,
   Store04Icon,
   ToolsIcon,
   TransactionHistoryIcon,
@@ -14,10 +12,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
-import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -170,10 +165,8 @@ export default async function Home({
   totalExpense,
   activityItems,
 }: HomeProps) {
-  const [tMeta, t, shellT, transactionsT] = await Promise.all([
-    getTranslations("Metadata"),
+  const [t, transactionsT] = await Promise.all([
     getTranslations("Home"),
-    getTranslations("AppShell.header"),
     getTranslations("Transactions"),
   ]);
 
@@ -224,36 +217,6 @@ export default async function Home({
 
   return (
     <MobileContainer
-      header={
-        <MobileTopHeader
-          title={tMeta("title")}
-          leading={
-            <MobileHeaderAvatar
-              label={tMeta("title")}
-              icon={<HugeiconsIcon icon={Plant01Icon} size={18} />}
-            />
-          }
-          actions={
-            <>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                disabled
-                aria-label={shellT("notifications")}
-              >
-                <HugeiconsIcon icon={Notification03Icon} size={18} />
-              </Button>
-              <Button asChild variant="ghost" size="icon-sm">
-                <Link href="/profile" aria-label={shellT("settings")}>
-                  <HugeiconsIcon icon={Settings02Icon} size={18} />
-                </Link>
-              </Button>
-            </>
-          }
-        />
-      }
-      bottomBar={<MobileBottomNavbar />}
       contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
     >
       <div className="flex flex-1 flex-col gap-6">

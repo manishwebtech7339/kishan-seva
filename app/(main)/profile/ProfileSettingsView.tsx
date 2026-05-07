@@ -12,7 +12,6 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import MobileHeaderAvatar from "@/components/shared/MobileHeaderAvatar";
 import { Card, CardContent } from "@/components/ui/card";
 import type { AppLocale } from "@/lib/i18n/config"; 
 
@@ -113,14 +112,6 @@ export default async function ProfileSettingsView({
 
   return (
     <ProfilePageShell
-      title={t("headerTitle")}
-      leading={
-        <MobileHeaderAvatar
-          label={displayName}
-          icon={<HugeiconsIcon icon={UserIcon} size={18} />}
-        />
-      }
-      showBottomBar
       contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
     >
       <div className="space-y-6">

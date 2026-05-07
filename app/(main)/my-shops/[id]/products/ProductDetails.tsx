@@ -6,18 +6,14 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { format } from "date-fns";
 import {
-  ArrowLeft01Icon,
   ArrowRight01Icon,
   Calendar03Icon,
-  Location01Icon,
   Plant01Icon,
   Store04Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -134,32 +130,7 @@ export default function ProductDetails({
   ];
 
   return (
-    <MobileContainer
-      header={
-        <MobileTopHeader
-          title={t("detail.title")}
-          leading={
-            <Button asChild variant="ghost" size="icon-sm">
-              <Link
-                href={`/my-shops/${shop.id}/products`}
-                aria-label={t("detail.back")}
-              >
-                <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
-              </Link>
-            </Button>
-          }
-          actions={
-            <Button asChild size="xs">
-              <Link href={`/my-shops/${shop.id}/products/${product.id}/edit`}>
-                {t("detail.actions.edit")}
-              </Link>
-            </Button>
-          }
-        />
-      }
-      bottomBar={<MobileBottomNavbar />}
-      
-    >
+    <MobileContainer>
       <div className="flex flex-1 flex-col gap-6">
         <section className="space-y-3">
           <div className="relative overflow-hidden rounded-4xl bg-card shadow-lg ring-1 ring-foreground/5">

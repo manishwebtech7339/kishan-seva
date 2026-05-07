@@ -5,8 +5,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
-  Add01Icon,
-  ArrowLeft01Icon,
   Edit01FreeIcons,
   FilterAddFreeIcons,
   Search01Icon,
@@ -14,9 +12,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import MobileContainer from "@/components/shared/MobileContainer";
-import MobileTopHeader from "@/components/shared/MobileTopHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -112,30 +108,7 @@ export default function ProductsInventory({
   }
 
   return (
-    <MobileContainer
-      header={
-        <MobileTopHeader
-          title={t("inventory.title")}
-          leading={
-            <Button asChild variant="ghost" size="icon-sm">
-              <Link href="/my-shops" aria-label={t("inventory.backToShops")}>
-                <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
-              </Link>
-            </Button>
-          }
-          actions={
-            <Button asChild size="xs">
-              <Link href={`/my-shops/${shop.id}/products/new`}>
-                <HugeiconsIcon icon={Add01Icon} size={16} />
-                {t("inventory.addProduct")}
-              </Link>
-            </Button>
-          }
-        />
-      }
-      bottomBar={<MobileBottomNavbar />}
-      // contentClassName="bg-gradient-to-b from-secondary/10 via-background to-background pb-5"
-    >
+    <MobileContainer>
       <div className="flex flex-1 flex-col gap-4">
         <section className="space-y-3 px-1">
           <Badge variant="secondary">{shop.name}</Badge>
