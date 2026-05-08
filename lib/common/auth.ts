@@ -1,9 +1,9 @@
 import { createHash } from "crypto";
 import { NextResponse } from "next/server";
 
-import { dbConnect } from "@/db";
-import { UserAddressModel } from "@/db/schemas";
-import { getFormattedAddress } from "@/lib/address";
+// import { dbConnect } from "@/db";
+// import { UserAddressModel } from "@/db/schemas";
+// import { getFormattedAddress } from "@/lib/address";
 
 const DEMO_AUTH_EMAIL_DOMAIN = "phone.kishanseva.local";
 
