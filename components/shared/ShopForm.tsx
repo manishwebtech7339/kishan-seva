@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/input-group";
 import { createShopSchema, type ShopFormValues } from "@/lib/formSchemas";
 import {
+  type AddressLocationValue,
   defaultShopCategory,
   shopCategoryValues,
   type ShopApiResponse,
@@ -73,6 +74,15 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
       shopAddressLatitude: null,
       shopAddressLongitude: null,
       shopAddressPlaceId: null,
+      shopAddressState: null,
+      shopAddressStateCode: null,
+      shopAddressDistrict: null,
+      shopAddressCity: null,
+      shopAddressPostalCode: null,
+      shopAddressCountry: null,
+      shopAddressCountryCode: null,
+      shopAddressLocality: null,
+      shopAddressSublocality: null,
       categories: [defaultShopCategory],
       brandingImage: undefined,
     },
@@ -82,6 +92,15 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
   const shopAddressLatitude = watch("shopAddressLatitude");
   const shopAddressLongitude = watch("shopAddressLongitude");
   const shopAddressPlaceId = watch("shopAddressPlaceId");
+  const shopAddressState = watch("shopAddressState");
+  const shopAddressStateCode = watch("shopAddressStateCode");
+  const shopAddressDistrict = watch("shopAddressDistrict");
+  const shopAddressCity = watch("shopAddressCity");
+  const shopAddressPostalCode = watch("shopAddressPostalCode");
+  const shopAddressCountry = watch("shopAddressCountry");
+  const shopAddressCountryCode = watch("shopAddressCountryCode");
+  const shopAddressLocality = watch("shopAddressLocality");
+  const shopAddressSublocality = watch("shopAddressSublocality");
 
   useEffect(() => {
     return () => {
@@ -132,6 +151,17 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
           shopAddressLatitude: data.data.shop.shopAddressLatitude ?? null,
           shopAddressLongitude: data.data.shop.shopAddressLongitude ?? null,
           shopAddressPlaceId: data.data.shop.shopAddressPlaceId ?? null,
+          shopAddressState: data.data.shop.shopAddressState ?? null,
+          shopAddressStateCode: data.data.shop.shopAddressStateCode ?? null,
+          shopAddressDistrict: data.data.shop.shopAddressDistrict ?? null,
+          shopAddressCity: data.data.shop.shopAddressCity ?? null,
+          shopAddressPostalCode: data.data.shop.shopAddressPostalCode ?? null,
+          shopAddressCountry: data.data.shop.shopAddressCountry ?? null,
+          shopAddressCountryCode:
+            data.data.shop.shopAddressCountryCode ?? null,
+          shopAddressLocality: data.data.shop.shopAddressLocality ?? null,
+          shopAddressSublocality:
+            data.data.shop.shopAddressSublocality ?? null,
           categories:
             data.data.shop.categories?.length > 0
               ? data.data.shop.categories
@@ -177,6 +207,45 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
     });
   }
 
+  function applyShopAddressValue(nextValue: AddressLocationValue) {
+    setValue("shopAddressLatitude", nextValue.latitude, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressLongitude", nextValue.longitude, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressPlaceId", nextValue.placeId, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressState", nextValue.state, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressStateCode", nextValue.stateCode, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressDistrict", nextValue.district, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressCity", nextValue.city, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressPostalCode", nextValue.postalCode, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressCountry", nextValue.country, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressCountryCode", nextValue.countryCode, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressLocality", nextValue.locality, {
+      shouldDirty: true,
+    });
+    setValue("shopAddressSublocality", nextValue.sublocality, {
+      shouldDirty: true,
+    });
+  }
+
   async function onSubmit(values: ShopFormValues) {
     try {
       const brandingImageUrl = values.brandingImage
@@ -196,6 +265,15 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
             shopAddressLatitude: values.shopAddressLatitude ?? null,
             shopAddressLongitude: values.shopAddressLongitude ?? null,
             shopAddressPlaceId: values.shopAddressPlaceId ?? null,
+            shopAddressState: values.shopAddressState ?? null,
+            shopAddressStateCode: values.shopAddressStateCode ?? null,
+            shopAddressDistrict: values.shopAddressDistrict ?? null,
+            shopAddressCity: values.shopAddressCity ?? null,
+            shopAddressPostalCode: values.shopAddressPostalCode ?? null,
+            shopAddressCountry: values.shopAddressCountry ?? null,
+            shopAddressCountryCode: values.shopAddressCountryCode ?? null,
+            shopAddressLocality: values.shopAddressLocality ?? null,
+            shopAddressSublocality: values.shopAddressSublocality ?? null,
             categories: values.categories,
             brandingImageUrl,
           }),
@@ -313,18 +391,19 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
                         latitude: shopAddressLatitude ?? null,
                         longitude: shopAddressLongitude ?? null,
                         placeId: shopAddressPlaceId ?? null,
+                        state: shopAddressState ?? null,
+                        stateCode: shopAddressStateCode ?? null,
+                        district: shopAddressDistrict ?? null,
+                        city: shopAddressCity ?? null,
+                        postalCode: shopAddressPostalCode ?? null,
+                        country: shopAddressCountry ?? null,
+                        countryCode: shopAddressCountryCode ?? null,
+                        locality: shopAddressLocality ?? null,
+                        sublocality: shopAddressSublocality ?? null,
                       }}
                       onChange={(nextValue) => {
                         field.onChange(nextValue.address);
-                        setValue("shopAddressLatitude", nextValue.latitude, {
-                          shouldDirty: true,
-                        });
-                        setValue("shopAddressLongitude", nextValue.longitude, {
-                          shouldDirty: true,
-                        });
-                        setValue("shopAddressPlaceId", nextValue.placeId, {
-                          shouldDirty: true,
-                        });
+                        applyShopAddressValue(nextValue);
                       }}
                       onBlur={field.onBlur}
                       placeholder={t("shop.placeholders.shopAddress")}

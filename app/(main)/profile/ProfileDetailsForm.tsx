@@ -25,7 +25,7 @@ import {
   createAccountProfileSchema,
   type AccountProfileFormValues,
 } from "@/lib/formSchemas";
-import type { AccountProfileApiResponse } from "@/lib/types";
+import type { AddressLocationValue, AccountProfileApiResponse } from "@/lib/types";
 
 import ProfilePageShell from "./ProfilePageShell";
 
@@ -65,6 +65,15 @@ export default function ProfileDetailsForm({
       addressLatitude: null,
       addressLongitude: null,
       addressPlaceId: null,
+      addressState: null,
+      addressStateCode: null,
+      addressDistrict: null,
+      addressCity: null,
+      addressPostalCode: null,
+      addressCountry: null,
+      addressCountryCode: null,
+      addressLocality: null,
+      addressSublocality: null,
     },
     mode: "onBlur",
   });
@@ -106,6 +115,15 @@ export default function ProfileDetailsForm({
           addressLatitude: data.data.profile.addressLatitude ?? null,
           addressLongitude: data.data.profile.addressLongitude ?? null,
           addressPlaceId: data.data.profile.addressPlaceId ?? null,
+          addressState: data.data.profile.addressState ?? null,
+          addressStateCode: data.data.profile.addressStateCode ?? null,
+          addressDistrict: data.data.profile.addressDistrict ?? null,
+          addressCity: data.data.profile.addressCity ?? null,
+          addressPostalCode: data.data.profile.addressPostalCode ?? null,
+          addressCountry: data.data.profile.addressCountry ?? null,
+          addressCountryCode: data.data.profile.addressCountryCode ?? null,
+          addressLocality: data.data.profile.addressLocality ?? null,
+          addressSublocality: data.data.profile.addressSublocality ?? null,
         });
       } catch (error) {
         toast.error(
@@ -130,6 +148,54 @@ export default function ProfileDetailsForm({
   const addressLatitude = watch("addressLatitude");
   const addressLongitude = watch("addressLongitude");
   const addressPlaceId = watch("addressPlaceId");
+  const addressState = watch("addressState");
+  const addressStateCode = watch("addressStateCode");
+  const addressDistrict = watch("addressDistrict");
+  const addressCity = watch("addressCity");
+  const addressPostalCode = watch("addressPostalCode");
+  const addressCountry = watch("addressCountry");
+  const addressCountryCode = watch("addressCountryCode");
+  const addressLocality = watch("addressLocality");
+  const addressSublocality = watch("addressSublocality");
+
+  function applyAddressValue(nextValue: AddressLocationValue) {
+    setValue("addressLatitude", nextValue.latitude, {
+      shouldDirty: true,
+    });
+    setValue("addressLongitude", nextValue.longitude, {
+      shouldDirty: true,
+    });
+    setValue("addressPlaceId", nextValue.placeId, {
+      shouldDirty: true,
+    });
+    setValue("addressState", nextValue.state, {
+      shouldDirty: true,
+    });
+    setValue("addressStateCode", nextValue.stateCode, {
+      shouldDirty: true,
+    });
+    setValue("addressDistrict", nextValue.district, {
+      shouldDirty: true,
+    });
+    setValue("addressCity", nextValue.city, {
+      shouldDirty: true,
+    });
+    setValue("addressPostalCode", nextValue.postalCode, {
+      shouldDirty: true,
+    });
+    setValue("addressCountry", nextValue.country, {
+      shouldDirty: true,
+    });
+    setValue("addressCountryCode", nextValue.countryCode, {
+      shouldDirty: true,
+    });
+    setValue("addressLocality", nextValue.locality, {
+      shouldDirty: true,
+    });
+    setValue("addressSublocality", nextValue.sublocality, {
+      shouldDirty: true,
+    });
+  }
 
   async function onSubmit(values: AccountProfileFormValues) {
     try {
@@ -245,18 +311,19 @@ export default function ProfileDetailsForm({
                         latitude: addressLatitude ?? null,
                         longitude: addressLongitude ?? null,
                         placeId: addressPlaceId ?? null,
+                        state: addressState ?? null,
+                        stateCode: addressStateCode ?? null,
+                        district: addressDistrict ?? null,
+                        city: addressCity ?? null,
+                        postalCode: addressPostalCode ?? null,
+                        country: addressCountry ?? null,
+                        countryCode: addressCountryCode ?? null,
+                        locality: addressLocality ?? null,
+                        sublocality: addressSublocality ?? null,
                       }}
                       onChange={(nextValue) => {
                         field.onChange(nextValue.address);
-                        setValue("addressLatitude", nextValue.latitude, {
-                          shouldDirty: true,
-                        });
-                        setValue("addressLongitude", nextValue.longitude, {
-                          shouldDirty: true,
-                        });
-                        setValue("addressPlaceId", nextValue.placeId, {
-                          shouldDirty: true,
-                        });
+                        applyAddressValue(nextValue);
                       }}
                       onBlur={field.onBlur}
                       placeholder={authProfileT("account.placeholders.address")}

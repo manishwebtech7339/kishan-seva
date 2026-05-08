@@ -4,12 +4,14 @@ import MyShops from "@/app/(main)/my-shops/MyShops";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ShopModel } from "@/db/schemas";
-import type { ShopCategory } from "@/lib/types";
+import { getFormattedAddress } from "@/lib/address";
+import type { AddressDetails, ShopCategory } from "@/lib/types";
 
 type ShopListRecord = {
   _id: { toString(): string };
   name: string;
-  address: string;
+  addressDetails?: AddressDetails | null;
+  address?: string | null;
   categories?: ShopCategory[];
   image?: string | null;
 };
@@ -36,7 +38,7 @@ async function MyShopsPageContent({ userId }: { userId: string }) {
   const shops = shopRecords.map((shop) => ({
     id: shop._id.toString(),
     name: shop.name,
-    address: shop.address,
+    address: getFormattedAddress(shop.addressDetails, shop.address),
     categories: shop.categories ?? [],
     image: shop.image ?? null,
   }));

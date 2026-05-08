@@ -18,7 +18,7 @@ export default async function AuthPhonePage({
   const  session = await checkSession();
  
   if (session?.user) {
-    redirect(getPostAuthRedirectPath(session.user));
+    redirect(await getPostAuthRedirectPath(session.user));
   }
 
   const { intent } = await searchParams;

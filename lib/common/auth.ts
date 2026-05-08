@@ -1,9 +1,14 @@
 import { createHash } from "crypto";
 import { NextResponse } from "next/server";
 
+import { dbConnect } from "@/db";
+import { UserAddressModel } from "@/db/schemas";
+import { getFormattedAddress } from "@/lib/address";
+
 const DEMO_AUTH_EMAIL_DOMAIN = "phone.kishanseva.local";
 
 type BasicProfileUser = {
+  id?: string | null;
   name?: string | null;
   phone?: string | null;
   address?: string | null;
@@ -43,14 +48,25 @@ export function getAuthIdentityFromPhone(phoneNumber: string) {
   };
 }
 
-export function isUserProfileComplete(user?: BasicProfileUser | null) {
+export async function isUserProfileComplete(user?: BasicProfileUser | null) {
   if (!user) {
     return false;
   }
   
   const name = user.name?.trim();
   const phone = user.phone?.trim();
-  const address = user.address?.trim();
+  let address = user.address?.trim() ?? "";
+
+  if (user.id) {
+    await dbConnect();
+    const userAddress = await UserAddressModel.findOne({
+      userId: user.id,
+    })
+      .select({ addressDetails: 1 })
+      .lean();
+
+    address = getFormattedAddress(userAddress?.addressDetails, address);
+  }
 
   if (!name || !address) {
     return false;
@@ -59,8 +75,10 @@ export function isUserProfileComplete(user?: BasicProfileUser | null) {
   return !phone || name !== phone;
 }
 
-export function getPostAuthRedirectPath(user?: BasicProfileUser | null) {
-  return isUserProfileComplete(user) ? "/home" : "/profile?onboarding=true";
+export async function getPostAuthRedirectPath(user?: BasicProfileUser | null) {
+  return (await isUserProfileComplete(user))
+    ? "/home"
+    : "/profile?onboarding=true";
 }
 
 export function applyAuthResponseHeaders(

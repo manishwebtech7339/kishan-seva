@@ -60,10 +60,55 @@ export type AccountProfileResponseData = {
     addressLatitude?: number | null;
     addressLongitude?: number | null;
     addressPlaceId?: string | null;
+    addressState?: string | null;
+    addressStateCode?: string | null;
+    addressDistrict?: string | null;
+    addressCity?: string | null;
+    addressPostalCode?: string | null;
+    addressCountry?: string | null;
+    addressCountryCode?: string | null;
+    addressLocality?: string | null;
+    addressSublocality?: string | null;
   };
 };
 
 export type AccountProfileApiResponse = ApiResponse<AccountProfileResponseData>;
+
+export type GeoPoint = {
+  type: "Point";
+  coordinates: [number, number];
+};
+
+export type AddressDetails = {
+  formattedAddress: string;
+  placeId?: string | null;
+  state?: string | null;
+  stateCode?: string | null;
+  district?: string | null;
+  city?: string | null;
+  postalCode?: string | null;
+  country?: string | null;
+  countryCode?: string | null;
+  locality?: string | null;
+  sublocality?: string | null;
+  location?: GeoPoint | null;
+};
+
+export type AddressLocationValue = {
+  address: string;
+  latitude: number | null;
+  longitude: number | null;
+  placeId: string | null;
+  state: string | null;
+  stateCode: string | null;
+  district: string | null;
+  city: string | null;
+  postalCode: string | null;
+  country: string | null;
+  countryCode: string | null;
+  locality: string | null;
+  sublocality: string | null;
+};
 
 export type ShopDto = {
   id: string;
@@ -72,6 +117,15 @@ export type ShopDto = {
   shopAddressLatitude?: number | null;
   shopAddressLongitude?: number | null;
   shopAddressPlaceId?: string | null;
+  shopAddressState?: string | null;
+  shopAddressStateCode?: string | null;
+  shopAddressDistrict?: string | null;
+  shopAddressCity?: string | null;
+  shopAddressPostalCode?: string | null;
+  shopAddressCountry?: string | null;
+  shopAddressCountryCode?: string | null;
+  shopAddressLocality?: string | null;
+  shopAddressSublocality?: string | null;
   categories: ShopCategory[];
   brandingImageUrl: string;
 };

@@ -39,23 +39,61 @@ type TranslationFn = (
   options?: Record<string, string | number>,
 ) => string;
 
+function createOptionalAddressMetadataShape() {
+  const optionalAddressTextSchema = z.string().trim().nullable().optional();
+
+  return {
+    state: optionalAddressTextSchema,
+    stateCode: optionalAddressTextSchema,
+    district: optionalAddressTextSchema,
+    city: optionalAddressTextSchema,
+    postalCode: optionalAddressTextSchema,
+    country: optionalAddressTextSchema,
+    countryCode: optionalAddressTextSchema,
+    locality: optionalAddressTextSchema,
+    sublocality: optionalAddressTextSchema,
+  };
+}
+
 export function createAccountProfileSchema(t: TranslationFn) {
+  const addressMetadata = createOptionalAddressMetadataShape();
+
   return z.object({
     fullName: commonFieldSchema(t).min(2, { message: t("minName") }),
     address: commonFieldSchema(t).min(5, { message: t("minAddress") }),
     addressLatitude: z.number().min(-90).max(90).nullable().optional(),
     addressLongitude: z.number().min(-180).max(180).nullable().optional(),
     addressPlaceId: z.string().trim().nullable().optional(),
+    addressState: addressMetadata.state,
+    addressStateCode: addressMetadata.stateCode,
+    addressDistrict: addressMetadata.district,
+    addressCity: addressMetadata.city,
+    addressPostalCode: addressMetadata.postalCode,
+    addressCountry: addressMetadata.country,
+    addressCountryCode: addressMetadata.countryCode,
+    addressLocality: addressMetadata.locality,
+    addressSublocality: addressMetadata.sublocality,
   });
 }
 
 export function createShopSchema(t: TranslationFn) {
+  const addressMetadata = createOptionalAddressMetadataShape();
+
   return z.object({
     shopName: commonFieldSchema(t).min(2, { message: t("minShopName") }),
     shopAddress: commonFieldSchema(t).min(5, { message: t("minAddress") }),
     shopAddressLatitude: z.number().min(-90).max(90).nullable().optional(),
     shopAddressLongitude: z.number().min(-180).max(180).nullable().optional(),
     shopAddressPlaceId: z.string().trim().nullable().optional(),
+    shopAddressState: addressMetadata.state,
+    shopAddressStateCode: addressMetadata.stateCode,
+    shopAddressDistrict: addressMetadata.district,
+    shopAddressCity: addressMetadata.city,
+    shopAddressPostalCode: addressMetadata.postalCode,
+    shopAddressCountry: addressMetadata.country,
+    shopAddressCountryCode: addressMetadata.countryCode,
+    shopAddressLocality: addressMetadata.locality,
+    shopAddressSublocality: addressMetadata.sublocality,
     categories: z
       .array(
         z.enum(shopCategoryValues, {

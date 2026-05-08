@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
         returnHeaders: true,
       });
 
-    const nextPath = getPostAuthRedirectPath(authResponse.response.user);
+    const nextPath = await getPostAuthRedirectPath(authResponse.response.user);
 
     const response = successResponse({
       nextPath,

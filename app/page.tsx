@@ -19,7 +19,7 @@ export default async function Home() {
   const session = await checkSession();
 
   if (session?.user) {
-    redirect(getPostAuthRedirectPath(session.user));
+    redirect(await getPostAuthRedirectPath(session.user));
   }
 
   const t = await getTranslations("AuthStart");

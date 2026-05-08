@@ -13,6 +13,11 @@ import {
 } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
+import {
+  createEmptyAddressValue,
+  extractAddressLocationValueFromGooglePlace,
+} from "@/lib/address";
+import type { AddressLocationValue } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -44,13 +49,6 @@ type AddressFieldProps = {
   disabled?: boolean;
   invalid?: boolean;
   messages: AddressFieldMessages;
-};
-
-type AddressLocationValue = {
-  address: string;
-  latitude: number | null;
-  longitude: number | null;
-  placeId: string | null;
 };
 
 export default function AddressField({
@@ -105,6 +103,11 @@ export default function AddressField({
                   results: Array<{
                     formatted_address?: string;
                     place_id?: string;
+                    address_components?: Array<{
+                      long_name?: string;
+                      short_name?: string;
+                      types?: string[];
+                    }>;
                   }> | null,
                   status: string,
                 ) => void,
@@ -173,12 +176,7 @@ export default function AddressField({
 
   function handleInputChange(nextAddress: string) {
     setInputValue(nextAddress);
-    onChange({
-      address: nextAddress,
-      latitude: null,
-      longitude: null,
-      placeId: null,
-    });
+    onChange(createEmptyAddressValue(nextAddress));
     setIsFocused(true);
 
     if (nextAddress.trim().length < 3) {
@@ -205,7 +203,12 @@ export default function AddressField({
       livePlacesService.getDetails(
         {
           placeId,
-          fields: ["formatted_address", "geometry", "place_id"],
+          fields: [
+            "formatted_address",
+            "geometry",
+            "place_id",
+            "address_components",
+          ],
         },
         (place: PlaceDetailsResult | null) => {
           if (!place?.formatted_address) {
@@ -213,12 +216,27 @@ export default function AddressField({
             return;
           }
 
-          const nextValue = {
-            address: place.formatted_address,
-            latitude: place.geometry?.location?.lat() ?? null,
-            longitude: place.geometry?.location?.lng() ?? null,
-            placeId: place.place_id ?? placeId,
-          };
+          const placeAddressComponents = (
+            place as PlaceDetailsResult & {
+              address_components?: Array<{
+                long_name?: string;
+                short_name?: string;
+                types?: string[];
+              }>;
+            }
+          ).address_components;
+
+          const nextValue = extractAddressLocationValueFromGooglePlace({
+            formatted_address: place.formatted_address,
+            place_id: place.place_id ?? placeId,
+            address_components:
+              placeAddressComponents?.map((component) => ({
+                long_name: component.long_name,
+                short_name: component.short_name,
+                types: component.types,
+              })) ?? [],
+            geometry: place.geometry,
+          });
 
           setInputValue(nextValue.address);
           onChange(nextValue);
@@ -261,6 +279,11 @@ export default function AddressField({
           const bestResult = await new Promise<{
             formatted_address?: string;
             place_id?: string;
+            address_components?: Array<{
+              long_name?: string;
+              short_name?: string;
+              types?: string[];
+            }>;
           }>((resolve, reject) => {
             geocoder.geocode(
               {
@@ -282,12 +305,17 @@ export default function AddressField({
             );
           });
 
-          const nextValue = {
-            address: bestResult.formatted_address ?? "",
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-            placeId: bestResult.place_id ?? null,
-          };
+          const nextValue = extractAddressLocationValueFromGooglePlace(
+            {
+              formatted_address: bestResult.formatted_address ?? "",
+              place_id: bestResult.place_id ?? undefined,
+              address_components: bestResult.address_components ?? [],
+            },
+            {
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+            },
+          );
 
           setInputValue(nextValue.address);
           onChange(nextValue);

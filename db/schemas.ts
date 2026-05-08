@@ -6,12 +6,106 @@ import {
   type Model,
 } from "mongoose";
 import {
+  type AddressDetails,
+  type GeoPoint,
   productUnitValues,
   shopCategoryValues,
   transactionCategoryValues,
   transactionScopeValues,
   transactionTypeValues,
 } from "@/lib/types";
+
+const geoPointSchema = new Schema<GeoPoint>(
+  {
+    type: {
+      type: String,
+      enum: ["Point"],
+      default: "Point",
+      required: true,
+    },
+    coordinates: {
+      type: [Number],
+      required: true,
+      validate: {
+        validator: (value: number[]) =>
+          Array.isArray(value) &&
+          value.length === 2 &&
+          value.every((coordinate) => Number.isFinite(coordinate)),
+        message: "GeoJSON point coordinates must be [longitude, latitude]",
+      },
+    },
+  },
+  {
+    _id: false,
+  },
+);
+
+const addressDetailsSchema = new Schema<AddressDetails>(
+  {
+    formattedAddress: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    placeId: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    state: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    stateCode: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    district: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    city: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    postalCode: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    country: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    countryCode: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    locality: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    sublocality: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    location: {
+      type: geoPointSchema,
+      default: null,
+    },
+  },
+  {
+    _id: false,
+  },
+);
 
 const shopSchema = new Schema(
   {
@@ -25,23 +119,9 @@ const shopSchema = new Schema(
       required: true,
       trim: true,
     },
-    address: {
-      type: String,
+    addressDetails: {
+      type: addressDetailsSchema,
       required: true,
-      trim: true,
-    },
-    addressLatitude: {
-      type: Number,
-      default: null,
-    },
-    addressLongitude: {
-      type: Number,
-      default: null,
-    },
-    addressPlaceId: {
-      type: String,
-      trim: true,
-      default: null,
     },
     categories: {
       type: [
@@ -62,11 +142,40 @@ const shopSchema = new Schema(
   },
 );
 
+shopSchema.index({ "addressDetails.location": "2dsphere" });
+
 export type ShopDocument = InferSchemaType<typeof shopSchema>; 
 
 export const ShopModel =
   (models.Shop as Model<ShopDocument> | undefined) ??
   model<ShopDocument>("Shop", shopSchema);
+
+const userAddressSchema = new Schema(
+  {
+    userId: {
+      type: String,
+      required: true,
+      trim: true,
+      unique: true,
+    },
+    addressDetails: {
+      type: addressDetailsSchema,
+      required: true,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+userAddressSchema.index({ userId: 1 }, { unique: true });
+userAddressSchema.index({ "addressDetails.location": "2dsphere" });
+
+export type UserAddressDocument = InferSchemaType<typeof userAddressSchema>;
+
+export const UserAddressModel =
+  (models.UserAddress as Model<UserAddressDocument> | undefined) ??
+  model<UserAddressDocument>("UserAddress", userAddressSchema);
 
 const productCustomFieldSchema = new Schema(
   {

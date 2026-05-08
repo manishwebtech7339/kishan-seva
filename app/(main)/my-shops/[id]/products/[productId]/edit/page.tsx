@@ -4,12 +4,14 @@ import ProductForm from "@/app/(main)/my-shops/[id]/products/ProductForm";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ProductModel, ShopModel } from "@/db/schemas";
-import type { ProductDto, ShopCategory } from "@/lib/types";
+import { getFormattedAddress } from "@/lib/address";
+import type { AddressDetails, ProductDto, ShopCategory } from "@/lib/types";
 
 type ShopRecord = {
   _id: { toString(): string };
   name: string;
-  address: string;
+  addressDetails?: AddressDetails | null;
+  address?: string | null;
   categories?: ShopCategory[];
 };
 
@@ -80,7 +82,7 @@ export default async function EditProductPage({
       shop={{
         id: shop._id.toString(),
         name: shop.name,
-        address: shop.address,
+        address: getFormattedAddress(shop.addressDetails, shop.address),
         categories: shop.categories ?? [],
       }}
       product={{

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { ProductModel, ShopModel } from "@/db/schemas";
+import { getFormattedAddress } from "@/lib/address";
 import type {
   MarketplacePageResult,
   MarketplaceProductDetails,
@@ -8,6 +9,16 @@ import type {
   MarketplaceQueryParams,
   MarketplaceShopListItem,
 } from "@/lib/marketplace";
+import type { AddressDetails, ShopCategory } from "@/lib/types";
+
+type MarketplaceShopRecord = {
+  _id: unknown;
+  name: string;
+  addressDetails?: AddressDetails | null;
+  address?: string | null;
+  categories?: ShopCategory[] | null;
+  image?: string | null;
+};
 
 function escapeRegex(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -45,7 +56,15 @@ export async function getMarketplaceShops({
 
   if (searchRegex) {
     andFilters.push({
-      $or: [{ name: searchRegex }, { address: searchRegex }, { categories: searchRegex }],
+      $or: [
+        { name: searchRegex },
+        { "addressDetails.formattedAddress": searchRegex },
+        { "addressDetails.state": searchRegex },
+        { "addressDetails.district": searchRegex },
+        { "addressDetails.city": searchRegex },
+        { address: searchRegex },
+        { categories: searchRegex },
+      ],
     });
   }
  
@@ -60,13 +79,13 @@ export async function getMarketplaceShops({
     .sort({ updatedAt: -1, createdAt: -1 })
     .skip(offset)
     .limit(limit + 1)
-    .lean();
+    .lean<MarketplaceShopRecord[]>();
 
   const hasMore = shopRecords.length > limit;
   const items = shopRecords.slice(0, limit).map((shop) => ({
     id: String(shop._id),
     name: shop.name,
-    address: shop.address,
+    address: getFormattedAddress(shop.addressDetails, shop.address),
     categories: shop.categories ?? [],
     image: shop.image ?? null,
   }));
@@ -87,10 +106,18 @@ export async function getMarketplaceProducts({
   const [searchShopIds] = await Promise.all([ 
     searchRegex
       ? ShopModel.find({
-          $or: [{ name: searchRegex }, { address: searchRegex }, { categories: searchRegex }],
+          $or: [
+            { name: searchRegex },
+            { "addressDetails.formattedAddress": searchRegex },
+            { "addressDetails.state": searchRegex },
+            { "addressDetails.district": searchRegex },
+            { "addressDetails.city": searchRegex },
+            { address: searchRegex },
+            { categories: searchRegex },
+          ],
         })
           .select({ _id: 1 })
-          .lean()
+          .lean<Array<{ _id: unknown }>>()
           .then((shops) => shops.map((shop) => String(shop._id)))
       : Promise.resolve<string[]>([]),
   ]);
@@ -132,15 +159,15 @@ export async function getMarketplaceProducts({
       $in: shopIds,
     },
   })
-    .select({ name: 1, address: 1 })
-    .lean();
+    .select({ name: 1, addressDetails: 1, address: 1 })
+    .lean<MarketplaceShopRecord[]>();
 
   const shopMap = new Map(
     shopRecords.map((shop) => [
       String(shop._id),
       {
         name: shop.name,
-        address: shop.address,
+        address: getFormattedAddress(shop.addressDetails, shop.address),
       },
     ]),
   );
@@ -168,7 +195,7 @@ export async function getMarketplaceProducts({
 }
 
 export async function getMarketplaceShopById(shopId: string) {
-  const shop = await ShopModel.findById(shopId).lean();
+  const shop = await ShopModel.findById(shopId).lean<MarketplaceShopRecord | null>();
 
   if (!shop) {
     return null;
@@ -177,7 +204,7 @@ export async function getMarketplaceShopById(shopId: string) {
   return {
     id: String(shop._id),
     name: shop.name,
-    address: shop.address,
+    address: getFormattedAddress(shop.addressDetails, shop.address),
     categories: shop.categories ?? [],
     image: shop.image ?? null,
   } satisfies MarketplaceShopListItem;
@@ -188,13 +215,15 @@ export async function getMarketplaceProductsByShopId(shopId: string) {
     .sort({ updatedAt: -1, createdAt: -1 })
     .lean();
 
-  const shop = await ShopModel.findById(shopId).select({ name: 1, address: 1 }).lean();
+  const shop = await ShopModel.findById(shopId)
+    .select({ name: 1, addressDetails: 1, address: 1 })
+    .lean<MarketplaceShopRecord | null>();
 
   return productRecords.map((product) => ({
     id: String(product._id),
     shopId: product.shopId,
     shopName: shop?.name ?? "",
-    shopAddress: shop?.address ?? "",
+    shopAddress: getFormattedAddress(shop?.addressDetails, shop?.address),
     name: product.name,
     image: normalizeProductImage(product),
     category: product.category,
@@ -216,13 +245,15 @@ export async function getLatestProductsByShopId(shopId: string, excludeProductId
     .limit(limit)
     .lean();
 
-  const shop = await ShopModel.findById(shopId).select({ name: 1, address: 1 }).lean();
+  const shop = await ShopModel.findById(shopId)
+    .select({ name: 1, addressDetails: 1, address: 1 })
+    .lean<MarketplaceShopRecord | null>();
 
   return productRecords.map((product) => ({
     id: String(product._id),
     shopId: product.shopId,
     shopName: shop?.name ?? "",
-    shopAddress: shop?.address ?? "",
+    shopAddress: getFormattedAddress(shop?.addressDetails, shop?.address),
     name: product.name,
     image: normalizeProductImage(product),
     category: product.category,
@@ -243,13 +274,15 @@ export async function getMarketplaceProductById(shopId: string, productId: strin
     return null;
   }
 
-  const shop = await ShopModel.findById(shopId).select({ name: 1, address: 1 }).lean();
+  const shop = await ShopModel.findById(shopId)
+    .select({ name: 1, addressDetails: 1, address: 1 })
+    .lean<MarketplaceShopRecord | null>();
 
   return {
     id: String(product._id),
     shopId: product.shopId,
     shopName: shop?.name ?? "",
-    shopAddress: shop?.address ?? "",
+    shopAddress: getFormattedAddress(shop?.addressDetails, shop?.address),
     name: product.name,
     image: normalizeProductImage(product),
     category: product.category,
@@ -270,13 +303,15 @@ export async function getMarketplaceProductDetailsById(shopId: string, productId
     return null;
   }
 
-  const shop = await ShopModel.findById(shopId).select({ name: 1, address: 1 }).lean();
+  const shop = await ShopModel.findById(shopId)
+    .select({ name: 1, addressDetails: 1, address: 1 })
+    .lean<MarketplaceShopRecord | null>();
 
   return {
     id: String(product._id),
     shopId: product.shopId,
     shopName: shop?.name ?? "",
-    shopAddress: shop?.address ?? "",
+    shopAddress: getFormattedAddress(shop?.addressDetails, shop?.address),
     name: product.name,
     images: product.images ?? [],
     image: product.image ?? null,

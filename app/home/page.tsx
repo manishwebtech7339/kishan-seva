@@ -13,7 +13,7 @@ export default async function HomePage() {
     redirect("/");
   }
 
-  if (!isUserProfileComplete(session.user)) {
+  if (!(await isUserProfileComplete(session.user))) {
     redirect("/profile?onboarding=true");
   }
 

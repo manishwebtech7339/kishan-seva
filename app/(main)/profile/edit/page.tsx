@@ -11,7 +11,7 @@ export default async function ProfileEditPage() {
     redirect("/");
   }
 
-  if (!isUserProfileComplete(session.user)) {
+  if (!(await isUserProfileComplete(session.user))) {
     redirect("/profile?onboarding=true");
   }
 

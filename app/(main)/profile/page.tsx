@@ -42,7 +42,7 @@ async function ProfilePageContent({
 }) {
   const [{ onboarding }, locale] = await Promise.all([searchParams, getLocale()]);
   const isOnboarding = onboarding === "true";
-  const isProfileComplete = isUserProfileComplete(user);
+  const isProfileComplete = await isUserProfileComplete(user);
 
   if (isOnboarding || !isProfileComplete) {
     return <ProfileDetailsForm phone={user.phone} mode="onboarding" />;
