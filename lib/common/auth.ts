@@ -55,24 +55,25 @@ export async function isUserProfileComplete(user?: BasicProfileUser | null) {
   
   const name = user.name?.trim();
   const phone = user.phone?.trim();
-  let address = user.address?.trim() ?? "";
+  // let address = user.address?.trim() ?? "";
 
   if (user.id) {
-    await dbConnect();
-    const userAddress = await UserAddressModel.findOne({
-      userId: user.id,
-    })
-      .select({ addressDetails: 1 })
-      .lean();
+    // await dbConnect();
+    // const userAddress = await UserAddressModel.findOne({
+    //   userId: user.id,
+    // })
+    //   .select({ addressDetails: 1 })
+    //   .lean();
 
-    address = getFormattedAddress(userAddress?.addressDetails, address);
+    // address = getFormattedAddress(userAddress?.addressDetails, address);
   }
 
-  if (!name || !address) {
+  // if (!name || !address) {
+  if (!name || !phone) {
     return false;
   }
 
-  return !phone || name !== phone;
+  return true;
 }
 
 export async function getPostAuthRedirectPath(user?: BasicProfileUser | null) {
