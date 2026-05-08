@@ -1,368 +1,372 @@
 # AGENTS.md - Kisan Seva
 
 ## Project Overview
-Kisan Seva is a mobile-first Progressive Web App (PWA) for farmers and local business owners to manage transactions, access weather alerts, and run one or more shops from a single unified account.
+Kisan Seva is a mobile-first Progressive Web App (PWA) for farmers and local business owners to manage personal transactions, run multiple shops, publish products to a marketplace, maintain profile details, and receive app notifications from a single unified account.
 
-## Critical Rules
+## Current Stack
 
-### Tech Stack Is Fixed
+### Core Tech
 ```text
-UI: Tailwind CSS + ShadCN UI ONLY
-State: Redux Toolkit ONLY
-Auth: Better Auth ONLY (https://better-auth.com)
-i18n: next-intl ONLY (https://next-intl.dev/)
+Framework: Next.js App Router
+UI: Tailwind CSS + ShadCN UI
 Forms: React Hook Form + Zod
-DB: MongoDB + Mongoose ONLY
-API: Next.js Route Handlers ONLY
-Date/Time: date-fns ONLY
+Auth: Better Auth + Firebase phone authentication
+DB: MongoDB + Mongoose
+i18n: next-intl
+Date/Time: date-fns
+Uploads: ImageKit
+Maps/Address: Google Places + browser geolocation
+Notifications: Firebase Cloud Messaging (web push)
 ```
 
-### Never Use
+### Current Notes
 ```text
-Axios, React Query, SWR
-Raw MongoDB collection access
-Any other i18n/auth/state libraries
-Any other date/time library when date-fns can do the job
+The app currently uses Firebase for phone OTP delivery/verification and then completes login/signup through Better Auth.
+The app currently stores locale messages in per-locale JSON files, not split namespace files.
+Profile and shop addresses use normalized address metadata with GeoJSON coordinates.
 ```
 
-## Authentication Rules
+## Guardrails
 
-### Phone-Only Identity
+### Prefer
 ```text
-One phone = ONE user account
-One account = Farmer + Multiple Shops
-NO separate farmer/seller accounts
-NO role selection during signup/login
+ShadCN components first, Tailwind second
+Server components for initial reads
+Route handlers for data mutations
+Colocated route-folder components for page-specific UI
+Shared helpers for repeated uploads, address parsing, and API responses
+Theme tokens and existing utility patterns before custom styling
 ```
 
-### OTP Flow
+### Avoid
 ```text
-1. Enter phone only
-2. Generate 6-digit OTP (5-10 min expiry)
-3. Store hashed OTP in MongoDB
-4. Verify -> create session + isPhoneVerified=true
-5. Resend cooldown: 60 seconds
+Adding new libraries without asking
+Hardcoding UI text
+Putting page-only components in components/shared
+Bypassing shared validation helpers
+Raw MongoDB collection access when a Mongoose model exists
+Client-heavy first-load data fetching when the server can do it
+Breaking the existing route or message structure without asking
 ```
 
-### Start Screen
+## Authentication
+
+### Identity Model
 ```text
-Get Started | Login
--> same OTP flow
-Onboarding -> Home
+One phone number = one account
+One account can manage farmer activity and multiple shops
+No separate role-based auth flows
 ```
 
-## Data Models
+### Current Auth Flow
+```text
+1. User enters Indian mobile number
+2. Firebase phone auth sends OTP with invisible reCAPTCHA
+3. Client verifies OTP and gets Firebase ID token
+4. /api/auth/phone/complete verifies the Firebase token
+5. Better Auth signs in existing user or signs up a new one
+6. User is redirected based on onboarding/profile/shop state
+```
 
-### User
+### Auth Rules
+```text
+Do not build a parallel custom OTP store unless explicitly requested
+Keep phone auth centered around Firebase phone verification + Better Auth completion
+Preserve the single-account-per-phone rule
+Keep post-auth routing logic aligned with lib/common/auth.ts
+```
+
+## Current Data Model
+
+### Better Auth User
 ```ts
 {
-  phone: string, // unique
-  name: string,
-  email?: string,
-  address?: string,
-  isPhoneVerified: boolean
+  id: string;
+  email: string;
+  name: string;
+  phone: string;
+  address?: string | null;
+  addressLatitude?: number | null;
+  addressLongitude?: number | null;
+  addressPlaceId?: string | null;
+}
+```
+
+### UserAddress
+```ts
+{
+  userId: string;
+  addressDetails: {
+    formattedAddress: string;
+    placeId?: string | null;
+    state?: string | null;
+    stateCode?: string | null;
+    district?: string | null;
+    city?: string | null;
+    postalCode?: string | null;
+    country?: string | null;
+    countryCode?: string | null;
+    locality?: string | null;
+    sublocality?: string | null;
+    location?: {
+      type: "Point";
+      coordinates: [longitude, latitude];
+    } | null;
+  };
 }
 ```
 
 ### Shop
 ```ts
 {
-  ownerId: string,
-  name: string,
-  address: string,
-  categories: string[],
-  image?: string
+  ownerId: string;
+  name: string;
+  addressDetails: AddressDetails;
+  categories: ("seeds" | "fertilizer" | "tools" | "irrigation")[];
+  image?: string | null;
 }
 ```
 
 ### Product
 ```ts
 {
-  shopId: string,
-  ownerId: string,
-  name: string,
-  images?: string[], // max 5
-  category: string,
-  price: number,
-  unit: string,
-  stockQuantity: number,
-  description?: string,
-  customFields?: {
-    name: string,
-    value: string
-  }[]
+  shopId: string;
+  ownerId: string;
+  name: string;
+  images: string[];
+  image?: string | null; // legacy fallback, keep compatibility
+  category: string;
+  price: number;
+  unit: "kg" | "g" | "liter" | "ml" | "packet" | "piece" | "bag" | "box" | "quintal";
+  stockQuantity: number;
+  description?: string | null;
+  customFields: { name: string; value: string }[];
 }
 ```
 
 ### Transaction
 ```ts
 {
-  userId: string,
-  shopId?: string,
-  scope: "personal" | "shop",
-  type: "income" | "expense",
-  category: string,
-  amount: number,
-  date: Date,
-  note?: string,
+  userId: string;
+  shopId?: string | null;
+  scope: "personal" | "shop";
+  type: "income" | "expense";
+  category: "seeds" | "fertilizer" | "food" | "medical" | "sale" | "diesel" | "repair" | "other";
+  amount: number;
+  date: Date;
+  note?: string | null;
   reference?: {
-    name: string,
-    phone?: string
-  }
+    name: string;
+    phone?: string | null;
+  };
 }
 ```
 
-Notes: `reference` is optional customer/supplier/partner info.
+### NotificationDevice
+```ts
+{
+  userId: string;
+  token: string;
+  platform: "web";
+  userAgent?: string | null;
+  isActive: boolean;
+  lastSeenAt: Date;
+}
+```
 
 ## Internationalization
 
-### File Structure
+### Current Structure
 ```text
-/messages/en/
-  common.json        # Buttons, labels
-  auth.json          # Login, OTP, errors
-  farmer.json        # Dashboard, farmer UI
-  shop.json          # Shop management
-  transactions.json  # Income/expense UI
-  weather.json       # Weather alerts
+/messages/en.json
+/messages/hi.json
 ```
 
 ### Usage Rules
 ```ts
 // Server
-const t = await getTranslations("auth");
+const t = await getTranslations("Namespace");
 
 // Client
-const t = useTranslations("auth");
+const t = useTranslations("Namespace");
 ```
 
-### Never
+### i18n Rules
 ```text
-Hardcode text
-Use global translations
-Create giant translation files
+Do not hardcode UI text
+Add keys to both en.json and hi.json
+Keep keys grouped by namespace inside each locale file
+Use the existing namespace patterns already present in the repo
+Locale preference is stored in the "locale" cookie
+Supported locales are currently: en, hi
 ```
 
 ## Folder Structure
+
+### Current App Areas
 ```text
-lib/
-  schemas/     # Zod schemas
-  utils/       # Helpers
-  common/      # Constants, formatters
-
-db/            # Mongoose models + connection
-
-components/
-  shared/      # Reusables used across multiple features/pages
-  ui/          # ShadCN components
-
 app/
   (main)/
-    (shops)/
-    (farmers)/
-  api/         # Route handlers for ALL mutations
+    auth/
+    marketplace/
+    my-shops/
+    profile/
+    transactions/
+  api/
+    auth/
+    upload/
+    users/
+  home/
 ```
 
-### Page-Level Component Rule
+### Shared Code
 ```text
-Do NOT put page-specific forms/components in components/shared.
-Keep them inside the page folder with the route.
+components/shared/   # reusable cross-feature mobile layout and shared forms
+components/ui/       # ShadCN UI primitives
+db/                  # connection, session helper, mongoose schemas
+lib/                 # app helpers, auth, uploads, address, marketplace, notifications
+lib/common/          # API/auth/firebase helpers
+lib/i18n/            # locale config + request config
+messages/            # locale JSON files
+```
+
+### Component Placement Rule
+```text
+Keep page-specific UI inside the route folder.
+Use components/shared only when the component is reused across multiple features or routes.
+```
 
 Examples:
-transactions/
+```text
+app/(main)/transactions/
   page.tsx
   Transactions.tsx
 
-new/
+app/(main)/my-shops/[id]/products/
   page.tsx
-  TransactionForm.tsx
+  ProductForm.tsx
+  ProductDetails.tsx
 ```
 
-Use `components/shared` only when the component is reused across multiple pages/features.
+## Current Feature Areas
+
+### Live/Core Areas
+```text
+Phone auth
+Home/start screen
+Profile settings and profile editing
+Language preference switching
+Notification permission and notification device registration
+Personal and shop transactions
+Multi-shop management
+Product inventory with up to 5 images
+Marketplace shop and product discovery pages
+Global/loading/error states for major routes
+```
+
+### External Service Integrations
+```text
+Firebase Auth for phone OTP
+Firebase Messaging for web push notifications
+Google Places autocomplete and reverse geocoding
+ImageKit for image uploads
+```
+
+## API and Server Rules
+
+### Mutation Pattern
+```text
+Prefer app/api route handlers for data writes
+Keep request validation in Zod
+Keep persistence in Mongoose models
+Return responses through shared API response helpers when possible
+```
+
+### Allowed Exception
+```text
+Simple server-only preference actions, such as locale cookie updates, may stay in colocated server actions when they do not belong in a data API.
+```
+
+## Forms and Validation
+
+### Current Sources of Truth
+```text
+Common field helpers: lib/formSchemaFunctions.ts
+Feature schemas: lib/formSchemas.ts
+Mongoose schemas: db/schemas.ts
+```
+
+### Rules
+```text
+Build new forms from existing shared schema helpers first
+Keep client validation and server validation aligned
+Do not trust uploaded URLs, address metadata, or client-calculated values without server validation
+Preserve maxProductImages = 5 unless requirements change
+Keep custom product fields as name/value pairs
+```
+
+## Address Rules
+
+### Current Pattern
+```text
+Use the shared AddressField component for rich address entry
+Capture formatted address plus metadata such as placeId, district, state, locality, and coordinates
+Use lib/address.ts helpers to build and transform address data
+Store normalized address details in UserAddressModel and ShopModel
+```
+
+### Do Not
+```text
+Reduce addresses back to plain strings when detailed address metadata is already available
+Duplicate Google Place parsing logic in multiple features
+```
+
+## Upload Rules
+
+### Current Pattern
+```text
+Use /api/upload for authenticated uploads
+Use lib/uploadImageFiles.ts for client-side upload flow
+Compress images before upload
+Store uploaded product images under shop-scoped folders
+```
 
 ## UI/UX Rules
 
-### Mobile-First Design
+### Product Principles
 ```text
+Mobile-first
 Large touch targets
-Card-based layout
-Minimal text + icons
-Clear alerts/highlights
+Card-based layouts
+Low-friction flows
+Clear status, loading, and error states
 ```
-
-### ShadCN Priority
-```text
-1. ALWAYS use a ShadCN component first
-2. Extend it with Tailwind when needed
-3. Create a custom component ONLY when extremely necessary
-```
-
-Available ShadCN examples: `Button`, `InputOTP`, `Card`, `Dialog`, `Toast`, `Table`.
 
 ### Styling Rules
 ```text
-Always use the project's theme variables for colors, spacing, borders, and visual tokens.
-Do not hardcode one-off colors or values when a theme variable already exists.
-Prefer existing utility patterns already used in the app.
+Use theme variables and existing Tailwind patterns first
+Prefer semantic headings and text styles already defined in globals.css
+Preserve the current mobile container and bottom-nav experience
 ```
 
-### Typography Rules
+## Current Development Priorities
 ```text
-Global CSS already defines the default styling for tags like h1, h2, h3, p, etc.
-Prefer semantic HTML tags and use those default styles first.
-Only override typography when there is a clear design need.
-```
-
-## Architecture Principles
-
-### 1. API Routes + Server Pages
-```text
-ALL mutations -> app/api/
-Initial data reads -> server pages/server components
-Keep logic server-side when possible
-Avoid client-heavy fetching for first load
-```
-
-### 2. Redux Usage
-```text
-Global: user, UI state, filters
-Forms: React Hook Form
-```
-
-### 3. Validation Layers
-```text
-Forms: Zod + React Hook Form
-Reuse common schema helpers before making custom field schemas
-DB: Mongoose schemas
-Never trust frontend input
-```
-
-### 4. Date/Time Handling
-```text
-Use date-fns for all date/time parsing, formatting, calculations, and comparisons.
-Do not introduce custom date helpers or other date libraries unless explicitly approved.
-```
-
-## Onboarding Flow
-```text
-1. Phone -> OTP -> Verify
-2. Basic Profile (name, email?, address)
-3. Optional: Add First Shop
-4. -> Home Dashboard
-```
-
-Key rule: user can skip shop setup and add it later.
-
-## Feature Phases
-
-### Phase 1: Core Auth + Transactions
-```text
-Phone OTP auth
-Unified onboarding
-Personal transactions (with reference)
-```
-
-### Phase 2: Shops
-```text
-Multi-shop management
-Shop transactions
-Products under each shop
-Each product should support:
-- name
-- multiple images (max 5)
-- category
-- price
-- unit
-- stock quantity
-- description
-- dynamic custom fields (name + value)
-```
-
-### Phase 3: Farmer Features
-```text
-Weather alerts
-Farmer dashboard
-```
-
-### Phase 4: Advanced
-```text
-WhatsApp integration
-AI features
-```
-
-## PWA Requirements
-```text
-Install prompt
-Native app feel
-Optimized for low-end devices
-Fast loading
-```
-
-## Coding Rules
-
-### Must Do
-```text
-Add translations for ALL UI text
-Use ShadCN components first
-Use project theme variables for styling
-Use date-fns for date/time work
-Use API routes for mutations
-Use Zod + Mongoose validation
-Keep layouts mobile-first responsive
-Reuse components only when truly shared
-Keep page-specific UI in the page folder
-Keep products scoped under a shop, not as a top-level standalone owner feature
-Support up to 5 product images per product
-Support dynamic product custom fields as name/value pairs
-Keep repeated file-upload logic shared and reusable when used across multiple features
-```
-
-### Never Do
-```text
-Add new libraries without asking
-Hardcode text
-Hardcode visual styles when theme variables already exist
-Build custom UI before checking ShadCN
-Put page-only forms in components/shared
-Write client-side heavy logic unnecessarily
-Break folder structure
-Use raw MongoDB access
-Create role-based accounts
-```
-
-## Core Philosophy
-```text
-Simple > Smart
-Usable > Perfect
-Fast > Fancy
-```
-
-Built for farmers:
-```text
-Less clicks
-Clear icons
-Big buttons
-Works offline
+Simplicity over cleverness
+Farmer usability over feature density
+Fast mobile interactions over visual complexity
+Reuse existing helpers before adding new abstractions
+Keep marketplace, shop, product, transaction, and profile flows consistent across English and Hindi
 ```
 
 ## Agent Rules
 ```text
-1. Follow the tech stack strictly
-2. Ask before:
-   - adding new libraries
-   - adding new folders
-   - breaking structure
-3. Prioritize:
-   - simplicity
-   - mobile performance
-   - farmer usability
-4. Preferred flow:
-   - POST/PUT/DELETE via app/api route handlers
-   - GET data in server pages/components when possible
-   - forms should build from common schema helpers first
-   - ShadCN first, custom only if absolutely needed
-   - theme variables first for styling
-   - semantic tags first for typography
-   - keep page-specific files in the route folder
-5. When unsure -> ask
+1. Match the current implementation before introducing new architecture
+2. Ask before adding libraries, major folders, or a parallel pattern that duplicates existing helpers
+3. Prefer route-folder colocation for page-specific components
+4. Prefer shared helpers for address, upload, auth, and API response logic
+5. Update both en.json and hi.json for any new UI text
+6. Preserve Firebase + Better Auth phone login flow unless explicitly asked to redesign it
+7. Preserve normalized address metadata and GeoJSON support for profile/shop addresses
+8. Keep marketplace and product work shop-scoped, not owner-global
+9. When unsure, inspect the existing pattern in the nearest route before creating a new one
 ```
