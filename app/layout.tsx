@@ -7,6 +7,7 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
 import NextTopLoader from 'nextjs-toploader';
+import { FirebaseProvider } from "./FirebaseProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -65,6 +66,7 @@ export default async function RootLayout({
       />
         <NextIntlClientProvider>
           <NotificationBootstrap webPushKey={firebaseCloudMessagingWebPushKey} />
+           <FirebaseProvider />
           {children}
         </NextIntlClientProvider>
         <Toaster />
