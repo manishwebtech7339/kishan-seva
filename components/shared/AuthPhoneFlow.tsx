@@ -46,6 +46,50 @@ import {
 type AuthIntent = "get-started" | "login";
 
 const OTP_RESEND_SECONDS = 60;
+const OTP_COOLDOWN_STORAGE_PREFIX = "kishan-seva:otp-cooldown:";
+
+function getOtpCooldownStorageKey(phone: string) {
+  return `${OTP_COOLDOWN_STORAGE_PREFIX}${phone}`;
+}
+
+function readOtpCooldownSeconds(phone: string) {
+  if (typeof window === "undefined" || !phone.trim()) {
+    return 0;
+  }
+
+  const storedValue = window.localStorage.getItem(getOtpCooldownStorageKey(phone));
+
+  if (!storedValue) {
+    return 0;
+  }
+
+  const expiresAt = Number(storedValue);
+
+  if (!Number.isFinite(expiresAt)) {
+    window.localStorage.removeItem(getOtpCooldownStorageKey(phone));
+    return 0;
+  }
+
+  const remainingMs = expiresAt - Date.now();
+
+  if (remainingMs <= 0) {
+    window.localStorage.removeItem(getOtpCooldownStorageKey(phone));
+    return 0;
+  }
+
+  return Math.ceil(remainingMs / 1000);
+}
+
+function persistOtpCooldown(phone: string) {
+  if (typeof window === "undefined" || !phone.trim()) {
+    return;
+  }
+
+  window.localStorage.setItem(
+    getOtpCooldownStorageKey(phone),
+    String(Date.now() + OTP_RESEND_SECONDS * 1000),
+  );
+}
 
 export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
   const t = useTranslations("AuthPhone");
@@ -57,12 +101,14 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
   const [confirmationResult, setConfirmationResult] =
     useState<ConfirmationResult | null>(null);
   const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
+  const otpRequestInFlightRef = useRef(false);
   const recaptchaContainerId = `${intent}-otp-recaptcha`;
 
   const schema = useMemo(() => createPhoneAuthSchema(v), [v]);
   const {
     control,
     handleSubmit,
+    watch,
     formState: { isSubmitting },
   } = useForm<PhoneAuthFormValues>({
     resolver: zodResolver(schema),
@@ -71,6 +117,7 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
     },
     mode: "onBlur",
   });
+  const watchedPhone = watch("phone");
 
   useEffect(() => {
     if (!isOtpOpen || resendCountdown <= 0) return;
@@ -81,6 +128,26 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
 
     return () => window.clearTimeout(timer);
   }, [isOtpOpen, resendCountdown]);
+
+  useEffect(() => {
+    if (!isOtpOpen || !activePhone) {
+      return;
+    }
+
+    setResendCountdown(readOtpCooldownSeconds(activePhone));
+  }, [activePhone, isOtpOpen]);
+
+  useEffect(() => {
+    if (!watchedPhone.trim()) {
+      return;
+    }
+
+    const remainingSeconds = readOtpCooldownSeconds(watchedPhone);
+
+    if (remainingSeconds > 0 && activePhone === watchedPhone) {
+      setResendCountdown(remainingSeconds);
+    }
+  }, [activePhone, watchedPhone]);
 
   useEffect(() => {
     return () => {
@@ -115,20 +182,41 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
   }
 
   async function requestOtp(phone: string) {
-    const { auth, verifier } = await getRecaptchaVerifier();
-    const normalizedPhone = `+91${phone}`;
+    const cooldownSeconds = readOtpCooldownSeconds(phone);
+
+    if (cooldownSeconds > 0) {
+      if (activePhone === phone) {
+        setResendCountdown(cooldownSeconds);
+      }
+
+      throw new Error(t("otp.cooldownActive", { seconds: cooldownSeconds }));
+    }
+
+    if (otpRequestInFlightRef.current) {
+      throw new Error(t("common.requestInProgress"));
+    }
+
+    otpRequestInFlightRef.current = true;
+    let verifier: RecaptchaVerifier | null = null;
 
     try {
+      const recaptcha = await getRecaptchaVerifier();
+      const { auth } = recaptcha;
+      verifier = recaptcha.verifier;
+      const normalizedPhone = `+91${phone}`;
       const result = await signInWithPhoneNumber(auth, normalizedPhone, verifier);
+      persistOtpCooldown(phone);
       setActivePhone(phone);
       setConfirmationResult(result);
       setIsOtpOpen(true);
       setResendCountdown(OTP_RESEND_SECONDS);
       toast.success(t("common.otpSent"));
     } catch (error) {
-      verifier.clear();
+      verifier?.clear();
       recaptchaVerifierRef.current = null;
       throw error;
+    } finally {
+      otpRequestInFlightRef.current = false;
     }
   }
 

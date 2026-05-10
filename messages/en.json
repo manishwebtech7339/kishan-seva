@@ -116,6 +116,7 @@
       "phonePlaceholder": "Phone number",
       "sendOtp": "Send OTP",
       "sendingOtp": "Sending OTP...",
+      "requestInProgress": "OTP request already in progress.",
       "otpSent": "OTP sent successfully.",
       "sendOtpFailed": "Unable to send OTP right now.",
       "unavailable": "Phone verification is not available right now.",
@@ -140,6 +141,7 @@
       "resending": "Resending...",
       "resendIn": "Resend available in {seconds}s",
       "noCode": "Didn't get the code?",
+      "cooldownActive": "Please wait {seconds}s before requesting another OTP.",
       "sessionExpired": "Your OTP session expired. Please request a new code.",
       "completeFailed": "We could not complete sign in. Please try again.",
       "resendFailed": "We could not resend the OTP. Please try again."
