@@ -98,17 +98,92 @@
     }
   },
   "AuthStart": {
-    "badge": "Phone-only access",
-    "titleBefore": "One",
-    "titleAccent": "account",
-    "titleAfter": "for every farmer",
-    "description": "Start with your phone number, finish your farmer profile, and add shops later only if you need them.",
-    "featureBadge": "Simple setup",
-    "featureTitle": "Farmer-first setup with optional shops",
-    "featureDescription": "A single account can manage your farmer details first, then one or more local shops when the time is right.",
-    "getStarted": "Get Started",
-    "login": "Login",
-    "helpText": "Phone OTP keeps access simple and secure"
+    "nav": {
+      "tagline": "Farmer-first business support",
+      "provide": "What we provide",
+      "free": "Free use",
+      "contact": "Contact us",
+      "start": "Start now"
+    },
+    "hero": {
+      "badge": "Built for farmers and local shops",
+      "titleStart": "A smarter",
+      "titleAccent": "digital partner",
+      "titleEnd": "for every field and counter",
+      "description": "Kisan Seva helps farmers and shop owners manage money, shops, products, and local customer reach from one simple account.",
+      "primaryCta": "Get Started",
+      "secondaryCta": "Login",
+      "highlights": {
+        "farmer": "Farmer-first workflow",
+        "shops": "Multi-shop ready",
+        "responsive": "Mobile-first and responsive"
+      },
+      "panelBadge": "Our vision",
+      "panelTitle": "Simple digital tools that work in real daily life",
+      "panelDescription": "We want every farmer and local shop owner to manage records, grow visibility, and stay organized without heavy setup or extra cost.",
+      "panelPoints": {
+        "money": "Track personal and shop money in one place",
+        "market": "Manage shops and products with less effort",
+        "profile": "Keep your account secure, local, and easy to use"
+      }
+    },
+    "provide": {
+      "eyebrow": "What we provide",
+      "title": "Everything needed for daily farm and shop work",
+      "description": "From money tracking to marketplace visibility, Kisan Seva keeps important work organized and easy to update.",
+      "items": {
+        "transactions": {
+          "title": "Track daily transactions",
+          "description": "Record income and expenses for personal farming work or for each shop in just a few taps."
+        },
+        "shops": {
+          "title": "Run multiple shops",
+          "description": "Manage one or more shops under the same account with products, categories, and inventory."
+        },
+        "marketplace": {
+          "title": "Reach local customers",
+          "description": "Show your products in the marketplace so nearby customers can discover your shop more easily."
+        }
+      }
+    },
+    "help": {
+      "eyebrow": "How we help",
+      "title": "Designed to save time and reduce confusion",
+      "description": "The system stays simple, touch-friendly, and practical so users can focus on farming and business work instead of paperwork.",
+      "items": {
+        "mobile": {
+          "title": "Fast on mobile",
+          "description": "Large actions and clean flows make it easy to update details quickly while working on the move."
+        },
+        "organized": {
+          "title": "Clear and organized",
+          "description": "Transactions, shops, products, and profile details stay together in one connected system."
+        },
+        "local": {
+          "title": "Useful for local needs",
+          "description": "Language support, address details, and mobile-first layouts make the app practical for everyday use."
+        }
+      }
+    },
+    "free": {
+      "badge": "100% free",
+      "title": "No charges for customers or shop owners",
+      "description": "Farmers and shops can use Kisan Seva completely free. There is no charge to create an account, manage shops, or use the core tools.",
+      "points": {
+        "farmers": "Free for every farmer account",
+        "shops": "Free for every shop under your account",
+        "management": "No platform charge for daily management and listings"
+      }
+    },
+    "contact": {
+      "eyebrow": "Contact us",
+      "title": "Send your inquiry on WhatsApp",
+      "description": "If you want to know more, need support, or want help getting started, message us directly on WhatsApp.",
+      "button": "Contact on WhatsApp",
+      "note": "Direct replies from the Kisan Seva team",
+      "unavailable": "WhatsApp support contact is being configured.",
+      "prefilledMessage": "Hello Kisan Seva, I would like to know more about your services."
+    }
   },
   "AuthPhone": {
     "common": {
