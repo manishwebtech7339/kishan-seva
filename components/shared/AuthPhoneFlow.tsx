@@ -1,5 +1,6 @@
 "use client";
 
+import { FirebaseError } from "firebase/app";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -102,7 +103,7 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
     useState<ConfirmationResult | null>(null);
   const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
   const otpRequestInFlightRef = useRef(false);
-  const recaptchaContainerId = `${intent}-otp-recaptcha`;
+  const recaptchaTriggerId = `${intent}-otp-submit`;
 
   const schema = useMemo(() => createPhoneAuthSchema(v), [v]);
   const {
@@ -156,6 +157,23 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
     };
   }, []);
 
+  function getOtpRequestErrorMessage(error: unknown) {
+    if (error instanceof FirebaseError) {
+      if (
+        error.code === "auth/invalid-app-credential" ||
+        error.code === "auth/app-not-authorized" ||
+        error.code === "auth/unauthorized-domain" ||
+        error.code === "auth/captcha-check-failed"
+      ) {
+        return window.location.hostname === "localhost"
+          ? t("common.localhostNotAuthorized")
+          : t("common.invalidAppCredential");
+      }
+    }
+
+    return error instanceof Error ? error.message : t("common.sendOtpFailed");
+  }
+
   async function getRecaptchaVerifier() {
     if (!firebaseAuth) {
       throw new Error(t("common.unavailable"));
@@ -167,7 +185,7 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
       const { RecaptchaVerifier } = await import("firebase/auth");
       recaptchaVerifierRef.current = new RecaptchaVerifier(
         auth,
-        recaptchaContainerId,
+        recaptchaTriggerId,
         {
           size: "invisible",
         },
@@ -224,9 +242,7 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
     try {
       await requestOtp(values.phone);
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : t("common.sendOtpFailed"),
-      );
+      toast.error(getOtpRequestErrorMessage(error));
     }
   }
 
@@ -286,9 +302,7 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
     try {
       await requestOtp(activePhone);
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : t("otp.resendFailed"),
-      );
+      toast.error(getOtpRequestErrorMessage(error));
     }
   }
 
@@ -373,6 +387,7 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
           </div>
 
           <Button
+            id={recaptchaTriggerId}
             type="submit"
             disabled={isSubmitting}
             className="h-14 w-full rounded-md font-black"
@@ -429,8 +444,6 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
           onVerified={verifyOtp}
           onOpenChange={handleOtpOpenChange}
         />
-
-        <div id={recaptchaContainerId} className="hidden" />
       </>
     </MobileContainer>
   );

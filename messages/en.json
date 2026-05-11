@@ -186,18 +186,20 @@
     }
   },
   "AuthPhone": {
-    "common": {
-      "phoneLabel": "Phone number",
-      "phonePlaceholder": "Phone number",
-      "sendOtp": "Send OTP",
-      "sendingOtp": "Sending OTP...",
-      "requestInProgress": "OTP request already in progress.",
-      "otpSent": "OTP sent successfully.",
-      "sendOtpFailed": "Unable to send OTP right now.",
-      "unavailable": "Phone verification is not available right now.",
-      "terms": "By continuing, you agree to our Terms of Service.",
-      "farmImageAlt": "Green farm field"
-    },
+      "common": {
+        "phoneLabel": "Phone number",
+        "phonePlaceholder": "Phone number",
+        "sendOtp": "Send OTP",
+        "sendingOtp": "Sending OTP...",
+        "requestInProgress": "OTP request already in progress.",
+        "otpSent": "OTP sent successfully.",
+        "sendOtpFailed": "Unable to send OTP right now.",
+        "invalidAppCredential": "Phone verification could not start. Check Firebase Phone sign-in, the app domain in Authorized domains, and reCAPTCHA settings.",
+        "localhostNotAuthorized": "Phone verification could not start on localhost. Add localhost to Firebase Authentication Authorized domains for this project and try again.",
+        "unavailable": "Phone verification is not available right now.",
+        "terms": "By continuing, you agree to our Terms of Service.",
+        "farmImageAlt": "Green farm field"
+      },
     "validation": {
       "required": "This field is required.",
       "invalidPhone": "Enter a valid 10-digit phone number.",

@@ -186,18 +186,20 @@
     }
   },
   "AuthPhone": {
-    "common": {
-      "phoneLabel": "फ़ोन नंबर",
-      "phonePlaceholder": "फ़ोन नंबर",
-      "sendOtp": "ओटीपी भेजें",
-      "sendingOtp": "ओटीपी भेजा जा रहा है...",
-      "requestInProgress": "ओटीपी अनुरोध पहले से जारी है।",
-      "otpSent": "ओटीपी सफलतापूर्वक भेजा गया.",
-      "sendOtpFailed": "अभी OTP भेजने में असमर्थ.",
-      "unavailable": "फ़ोन सत्यापन अभी उपलब्ध नहीं है.",
-      "terms": "जारी रखकर, आप हमारी सेवा की शर्तों से सहमत हैं।",
-      "farmImageAlt": "हरा-भरा खेत"
-    },
+      "common": {
+        "phoneLabel": "फ़ोन नंबर",
+        "phonePlaceholder": "फ़ोन नंबर",
+        "sendOtp": "ओटीपी भेजें",
+        "sendingOtp": "ओटीपी भेजा जा रहा है...",
+        "requestInProgress": "ओटीपी अनुरोध पहले से जारी है।",
+        "otpSent": "ओटीपी सफलतापूर्वक भेजा गया.",
+        "sendOtpFailed": "अभी OTP भेजने में असमर्थ.",
+        "invalidAppCredential": "फ़ोन सत्यापन शुरू नहीं हो सका। Firebase Phone sign-in, Authorized domains और reCAPTCHA सेटिंग्स जाँचें।",
+        "localhostNotAuthorized": "localhost पर फ़ोन सत्यापन शुरू नहीं हो सका। इस प्रोजेक्ट के लिए Firebase Authentication Authorized domains में localhost जोड़ें और फिर से कोशिश करें।",
+        "unavailable": "फ़ोन सत्यापन अभी उपलब्ध नहीं है.",
+        "terms": "जारी रखकर, आप हमारी सेवा की शर्तों से सहमत हैं।",
+        "farmImageAlt": "हरा-भरा खेत"
+      },
     "validation": {
       "required": "यह फ़ील्ड आवश्यक है.",
       "invalidPhone": "एक वैध 10-अंकीय फ़ोन नंबर दर्ज करें।",
