@@ -78,40 +78,26 @@ function FilterRowSkeleton() {
 export function LandingPageLoadingState() {
   return (
     <MobileContainer>
-      <div className="space-y-8">
-        <div className="flex flex-col items-center space-y-4 text-center">
-          <Skeleton className="h-6 w-28 rounded-full" />
-          <div className="space-y-3">
-            <Skeleton className="mx-auto h-10 w-56 rounded-full" />
-            <Skeleton className="mx-auto h-10 w-48 rounded-full" />
+      <div className="flex flex-1 items-center justify-center px-4 py-10">
+        <div className="flex flex-col items-center gap-5 text-center">
+          <div className="grid size-24 place-content-center rounded-[2rem] bg-background/90 shadow-lg ring-1 ring-border/70">
+            <Image
+              src="/logo.webp"
+              alt="Kisan Seva"
+              width={56}
+              height={56}
+              priority
+            />
           </div>
-          <Skeleton className="h-4 w-full rounded-full" />
-          <Skeleton className="h-4 w-3/4 rounded-full" />
-        </div>
 
-        <Card className="overflow-hidden border-border/70">
-          <CardContent className="space-y-4">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex-1 space-y-3">
-                <Skeleton className="h-4 w-24 rounded-full" />
-                <Skeleton className="h-7 w-2/3 rounded-full" />
-                <Skeleton className="h-4 w-full rounded-full" />
-                <Skeleton className="h-4 w-4/5 rounded-full" />
-              </div>
-
-              <div className="grid gap-3">
-                <Skeleton className="size-12 rounded-2xl" />
-                <Skeleton className="size-12 rounded-2xl" />
-                <Skeleton className="size-12 rounded-2xl" />
-              </div>
+          <div className="space-y-2">
+            <p className="text-xl font-semibold tracking-tight text-primary">
+              Kisan Seva
+            </p>
+            <div className="flex items-center justify-center text-muted-foreground">
+              <Spinner className="size-5" strokeWidth={2.2} />
             </div>
-          </CardContent>
-        </Card>
-
-        <div className="space-y-3">
-          <Skeleton className="h-14 w-full rounded-2xl" />
-          <Skeleton className="h-14 w-full rounded-2xl" />
-          <Skeleton className="mx-auto h-3 w-40 rounded-full" />
+          </div>
         </div>
       </div>
     </MobileContainer>
@@ -148,26 +134,27 @@ export function HomeLoadingState() {
     <MobileContainer
       contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
     >
-      <div className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="flex flex-col items-center gap-5 text-center">
-          <div className="grid size-24 place-content-center rounded-[2rem] bg-background/90 shadow-lg ring-1 ring-border/70">
-            <Image
-              src="/logo.webp"
-              alt="Kisan Seva"
-              width={56}
-              height={56}
-              priority
-            />
+      <div className="space-y-6">
+        <PageIntroSkeleton />
+        <Card>
+          <CardContent className="space-y-3">
+            <Skeleton className="h-3 w-28 rounded-full" />
+            <Skeleton className="h-10 w-36 rounded-full" />
+            <Skeleton className="h-4 w-32 rounded-full" />
+          </CardContent>
+        </Card>
+        <SummaryGridSkeleton />
+        <div className="space-y-3 px-1">
+          <Skeleton className="h-6 w-36 rounded-full" />
+          <div className="flex gap-3 overflow-hidden">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <Skeleton key={index} className="h-10 w-28 shrink-0 rounded-full" />
+            ))}
           </div>
-
-          <div className="space-y-2">
-            <p className="text-xl font-semibold tracking-tight text-primary">
-              Kisan Seva
-            </p>
-            <div className="flex items-center justify-center text-muted-foreground">
-              <Spinner className="size-5" strokeWidth={2.2} />
-            </div>
-          </div>
+        </div>
+        <div className="space-y-3 px-1">
+          <Skeleton className="h-6 w-40 rounded-full" />
+          <ListCardSkeleton count={4} />
         </div>
       </div>
     </MobileContainer>
