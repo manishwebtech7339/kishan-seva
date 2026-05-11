@@ -86,6 +86,11 @@ export async function getAuth(): Promise<AuthInstance> {
         emailAndPassword: {
           enabled: true,
         },
+        trustedOrigins:[
+          "https://kisankalyan.in",
+          "https://www.kisankalyan.in",
+          "http://localhost:3000",
+        ],
         user: {
           additionalFields: {
             phone: {

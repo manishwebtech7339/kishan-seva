@@ -8,6 +8,7 @@ import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
 import NextTopLoader from 'nextjs-toploader';
 import { FirebaseProvider } from "./FirebaseProvider";
+import { Analytics } from "@vercel/analytics/next"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -70,6 +71,7 @@ export default async function RootLayout({
           {children}
         </NextIntlClientProvider>
         <Toaster />
+        <Analytics />
       </body>
     </html>
   );
