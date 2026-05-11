@@ -1,6 +1,9 @@
+import Image from "next/image";
+
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 
 function PageIntroSkeleton() {
   return (
@@ -145,27 +148,26 @@ export function HomeLoadingState() {
     <MobileContainer
       contentClassName="bg-gradient-to-b from-secondary/10 via-background to-primary/0 pb-5"
     >
-      <div className="space-y-6">
-        <PageIntroSkeleton />
-        <Card>
-          <CardContent className="space-y-3">
-            <Skeleton className="h-3 w-28 rounded-full" />
-            <Skeleton className="h-10 w-36 rounded-full" />
-            <Skeleton className="h-4 w-32 rounded-full" />
-          </CardContent>
-        </Card>
-        <SummaryGridSkeleton />
-        <div className="space-y-3 px-1">
-          <Skeleton className="h-6 w-36 rounded-full" />
-          <div className="flex gap-3 overflow-hidden">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <Skeleton key={index} className="h-10 w-28 shrink-0 rounded-full" />
-            ))}
+      <div className="flex flex-1 items-center justify-center px-4 py-10">
+        <div className="flex flex-col items-center gap-5 text-center">
+          <div className="grid size-24 place-content-center rounded-[2rem] bg-background/90 shadow-lg ring-1 ring-border/70">
+            <Image
+              src="/logo.webp"
+              alt="Kisan Seva"
+              width={56}
+              height={56}
+              priority
+            />
           </div>
-        </div>
-        <div className="space-y-3 px-1">
-          <Skeleton className="h-6 w-40 rounded-full" />
-          <ListCardSkeleton count={4} />
+
+          <div className="space-y-2">
+            <p className="text-xl font-semibold tracking-tight text-primary">
+              Kisan Seva
+            </p>
+            <div className="flex items-center justify-center text-muted-foreground">
+              <Spinner className="size-5" strokeWidth={2.2} />
+            </div>
+          </div>
         </div>
       </div>
     </MobileContainer>
