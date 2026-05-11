@@ -17,11 +17,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/formatCurrency";
-import {
-  shopCategoryValues,
-  type ProductDto,
-  type ShopCategory,
-} from "@/lib/types";
+import { isShopCategory } from "@/lib/shopCategories";
+import { type ProductDto, type ShopCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 import { getProductStockState } from "./productUtils";
@@ -96,8 +93,8 @@ export default function ProductsInventory({
   ).length;
 
   function getCategoryLabel(category: string) {
-    if (shopCategoryValues.includes(category as ShopCategory)) {
-      return categoryT(category as ShopCategory);
+    if (isShopCategory(category)) {
+      return categoryT(category);
     }
 
     return category;

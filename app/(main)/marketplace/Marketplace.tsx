@@ -14,6 +14,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { formatCurrency } from "@/lib/formatCurrency";
+import { getShopCategoryLabelMap } from "@/lib/shopCategories";
 import {
   createMarketplaceQueryString,
   marketplacePageSize,
@@ -23,6 +24,7 @@ import {
   type MarketplaceShopListItem,
   type MarketplaceTab,
 } from "@/lib/marketplace";
+import type { ShopCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 type MarketplaceProps = {
@@ -86,7 +88,7 @@ function ShopCard({
   categoryLabels,
 }: {
   item: MarketplaceShopListItem;
-  categoryLabels: Record<string, string>;
+  categoryLabels: Record<ShopCategory, string>;
 }) {
   return (
     <Link href={`/marketplace/${item.id}`} className="block">
@@ -114,7 +116,11 @@ function ShopCard({
 
             <div className="flex flex-wrap gap-2">
               {item.categories.slice(0, 3).map((category) => (
-                <Badge key={category} variant="outline">
+                <Badge
+                  key={category}
+                  variant="outline"
+                  className="h-5 rounded-full px-2 text-[10px] font-semibold"
+                >
                   {categoryLabels[category] ?? category}
                 </Badge>
               ))}
@@ -137,12 +143,7 @@ export default async function Marketplace({
     getTranslations("Products.units"),
     getTranslations("AuthProfile.shop.categories"),
   ]);
-  const categoryLabels = {
-    seeds: shopCategoryT("seeds"),
-    fertilizer: shopCategoryT("fertilizer"),
-    tools: shopCategoryT("tools"),
-    irrigation: shopCategoryT("irrigation"),
-  };
+  const categoryLabels = getShopCategoryLabelMap(shopCategoryT);
 
   const currentState = activeTab === "products" ? products : shops;
   const tabHref = (tab: MarketplaceTab) => {

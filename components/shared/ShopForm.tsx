@@ -11,11 +11,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
   Cancel01Icon,
-  CornIcon,
-  Plant01Icon,
   Store04Icon,
-  ToolsIcon,
-  WaterPumpIcon,
 } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
@@ -36,10 +32,10 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { createShopSchema, type ShopFormValues } from "@/lib/formSchemas";
+import { getShopCategoryOptions } from "@/lib/shopCategories";
 import {
   type AddressLocationValue,
   defaultShopCategory,
-  shopCategoryValues,
   type ShopApiResponse,
   type ShopCategory,
 } from "@/lib/types";
@@ -302,28 +298,9 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
     }
   }
 
-  const categoryOptions = [
-    {
-      value: shopCategoryValues[0],
-      label: t("shop.categories.seeds"),
-      icon: Plant01Icon,
-    },
-    {
-      value: shopCategoryValues[1],
-      label: t("shop.categories.fertilizer"),
-      icon: CornIcon,
-    },
-    {
-      value: shopCategoryValues[2],
-      label: t("shop.categories.tools"),
-      icon: ToolsIcon,
-    },
-    {
-      value: shopCategoryValues[3],
-      label: t("shop.categories.irrigation"),
-      icon: WaterPumpIcon,
-    },
-  ];
+  const categoryOptions = getShopCategoryOptions((category) =>
+    t(`shop.categories.${category}`),
+  );
 
   const previewUrl = objectPreviewUrl || savedImageUrl;
 

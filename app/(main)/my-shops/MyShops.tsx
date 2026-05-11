@@ -3,12 +3,8 @@ import { getTranslations } from "next-intl/server";
 import {
   Add01Icon,
   ArrowRight01Icon,
-  CornIcon,
   Location01Icon,
-  Plant01Icon,
   Store04Icon,
-  ToolsIcon,
-  WaterPumpIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
@@ -16,6 +12,7 @@ import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { getShopCategoryMeta } from "@/lib/shopCategories";
 import type { ShopCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -30,32 +27,6 @@ export type MyShopItem = {
 type MyShopsProps = {
   shops: MyShopItem[];
 };
-
-const categoryMeta: Record<
-  ShopCategory,
-  {
-    icon: typeof Plant01Icon;
-    badgeClassName: string;
-  }
-> = {
-  seeds: {
-    icon: Plant01Icon,
-    badgeClassName: "bg-secondary text-secondary-foreground",
-  },
-  fertilizer: {
-    icon: CornIcon,
-    badgeClassName: "bg-primary/10 text-primary",
-  },
-  tools: {
-    icon: ToolsIcon,
-    badgeClassName: "bg-accent text-accent-foreground",
-  },
-  irrigation: {
-    icon: WaterPumpIcon,
-    badgeClassName: "bg-muted text-foreground",
-  },
-};
- 
 
 export default async function MyShops({ shops }: MyShopsProps) {
   const [t, categoryT] = await Promise.all([
@@ -137,7 +108,11 @@ export default async function MyShops({ shops }: MyShopsProps) {
                         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
                           <div className="grid size-11 place-content-center rounded-2xl bg-background/85 text-primary shadow-sm backdrop-blur-sm">
                             <HugeiconsIcon
-                              icon={primaryCategory ? categoryMeta[primaryCategory].icon : Store04Icon}
+                              icon={
+                                primaryCategory
+                                  ? getShopCategoryMeta(primaryCategory).icon
+                                  : Store04Icon
+                              }
                               size={20}
                             />
                           </div>
@@ -154,8 +129,8 @@ export default async function MyShops({ shops }: MyShopsProps) {
                                 <Badge
                                   key={category}
                                   className={cn(
-                                     
-                                    categoryMeta[category].badgeClassName,
+                                    "h-5 rounded-full px-2 text-[10px] font-semibold backdrop-blur-sm",
+                                    getShopCategoryMeta(category).badgeClassName,
                                   )}
                                 >
                                   {categoryT(category)}

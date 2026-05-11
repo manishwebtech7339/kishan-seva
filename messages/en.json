@@ -329,8 +329,13 @@
       "categories": {
         "seeds": "Seeds",
         "fertilizer": "Fertilizer",
+        "pesticides": "Pesticides",
         "tools": "Tools",
-        "irrigation": "Irrigation"
+        "irrigation": "Irrigation",
+        "machinery": "Machinery",
+        "animal-feed": "Animal feed",
+        "general-store": "General store",
+        "other": "Other"
       },
       "upload": {
         "title": "Shop image",

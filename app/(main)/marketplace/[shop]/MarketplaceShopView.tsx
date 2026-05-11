@@ -9,7 +9,6 @@ import {
   Location01Icon,
   Plant01Icon,
   Search01Icon,
-  ShoppingCart01Icon,
   Store04Icon,
   Eye,
 } from "@hugeicons/core-free-icons";
@@ -25,11 +24,12 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { formatCurrency } from "@/lib/formatCurrency";
+import { isShopCategory } from "@/lib/shopCategories";
 import type {
   MarketplaceProductListItem,
   MarketplaceShopListItem,
 } from "@/lib/marketplace";
-import { shopCategoryValues, type ProductUnit, type ShopCategory } from "@/lib/types";
+import { type ProductUnit } from "@/lib/types";
 import ProductImage from "@/components/shared/ProductImage";
 
 type MarketplaceShopViewProps = {
@@ -75,8 +75,8 @@ export default function MarketplaceShopView({
   )}`;
 
   function getCategoryLabel(category: string) {
-    if (shopCategoryValues.includes(category as ShopCategory)) {
-      return categoryT(category as ShopCategory);
+    if (isShopCategory(category)) {
+      return categoryT(category);
     }
 
     return category;
@@ -162,7 +162,11 @@ export default function MarketplaceShopView({
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {shop.categories.map((category) => (
-                        <Badge key={category} variant="outline" className="px-2.5 py-1">
+                        <Badge
+                          key={category}
+                          variant="outline"
+                          className="h-5 rounded-full px-2 text-[10px] font-semibold"
+                        >
                           {getCategoryLabel(category)}
                         </Badge>
                       ))}

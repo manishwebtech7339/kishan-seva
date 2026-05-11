@@ -47,7 +47,13 @@ import {
   shopCategoryValues,
   type ProductFormValues,
 } from "@/lib/formSchemas";
-import { maxProductImages, type ProductApiResponse, type ProductDto, type ShopCategory } from "@/lib/types";
+import { isShopCategory } from "@/lib/shopCategories";
+import {
+  maxProductImages,
+  type ProductApiResponse,
+  type ProductDto,
+  type ShopCategory,
+} from "@/lib/types";
 import { uploadImageFiles } from "@/lib/uploadImageFiles";
 
 type ProductFormShop = {
@@ -143,8 +149,8 @@ export default function ProductForm({ shop, product }: ProductFormProps) {
     : shopCategoryValues;
 
   function getCategoryLabel(category: string) {
-    if (shopCategoryValues.includes(category as ShopCategory)) {
-      return categoryT(category as ShopCategory);
+    if (isShopCategory(category)) {
+      return categoryT(category);
     }
 
     return category;

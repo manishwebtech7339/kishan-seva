@@ -6,8 +6,13 @@ export type FarmerCrop = (typeof farmerCropValues)[number];
 export const shopCategoryValues = [
   "seeds",
   "fertilizer",
+  "pesticides",
   "tools",
   "irrigation",
+  "machinery",
+  "animal-feed",
+  "general-store",
+  "other",
 ] as const;
 export type ShopCategory = (typeof shopCategoryValues)[number];
 export const defaultShopCategory: ShopCategory = shopCategoryValues[0];

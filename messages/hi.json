@@ -329,8 +329,13 @@
       "categories": {
         "seeds": "बीज",
         "fertilizer": "उर्वरक",
+        "pesticides": "कीटनाशक",
         "tools": "औजार",
-        "irrigation": "सिंचाई"
+        "irrigation": "सिंचाई",
+        "machinery": "मशीनरी",
+        "animal-feed": "पशु आहार",
+        "general-store": "जनरल स्टोर",
+        "other": "अन्य"
       },
       "upload": {
         "title": "दुकान छवि",
