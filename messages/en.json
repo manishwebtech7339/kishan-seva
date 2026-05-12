@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Kisan Seva",
+    "title": "Kisan Kalyan",
     "description": "Your smart farming assistant"
   },
   "LanguageSwitcher": {
@@ -110,7 +110,7 @@
       "titleStart": "A smarter",
       "titleAccent": "digital partner",
       "titleEnd": "for every field and counter",
-      "description": "Kisan Seva helps farmers and shop owners manage money, shops, products, and local customer reach from one simple account.",
+      "description": "Kisan Kalyan helps farmers and shop owners manage money, shops, products, and local customer reach from one simple account.",
       "primaryCta": "Get Started",
       "secondaryCta": "Login",
       "highlights": {
@@ -130,7 +130,7 @@
     "provide": {
       "eyebrow": "What we provide",
       "title": "Everything needed for daily farm and shop work",
-      "description": "From money tracking to marketplace visibility, Kisan Seva keeps important work organized and easy to update.",
+      "description": "From money tracking to marketplace visibility, Kisan Kalyan keeps important work organized and easy to update.",
       "items": {
         "transactions": {
           "title": "Track daily transactions",
@@ -168,7 +168,7 @@
     "free": {
       "badge": "100% free",
       "title": "No charges for customers or shop owners",
-      "description": "Farmers and shops can use Kisan Seva completely free. There is no charge to create an account, manage shops, or use the core tools.",
+      "description": "Farmers and shops can use Kisan Kalyan completely free. There is no charge to create an account, manage shops, or use the core tools.",
       "points": {
         "farmers": "Free for every farmer account",
         "shops": "Free for every shop under your account",
@@ -180,9 +180,9 @@
       "title": "Send your inquiry on WhatsApp",
       "description": "If you want to know more, need support, or want help getting started, message us directly on WhatsApp.",
       "button": "Contact on WhatsApp",
-      "note": "Direct replies from the Kisan Seva team",
+      "note": "Direct replies from the Kisan Kalyan team",
       "unavailable": "WhatsApp support contact is being configured.",
-      "prefilledMessage": "Hello Kisan Seva, I would like to know more about your services."
+      "prefilledMessage": "Hello Kisan Kalyan, I would like to know more about your services."
     }
   },
   "AuthPhone": {
@@ -663,7 +663,7 @@
       "editProfile": "Edit profile",
       "myShops": "My shops",
       "shopCount": "{count, plural, =0 {No shops yet} one {# shop ready} other {# shops ready}}",
-      "version": "Kisan Seva v{version}"
+      "version": "Kisan Kalyan v{version}"
     },
     "editForm": {
       "title": "Edit Profile",

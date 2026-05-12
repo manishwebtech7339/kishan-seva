@@ -99,13 +99,13 @@ export default async function Home() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/"
-            aria-label="Kisan Seva"
+            aria-label="Kisan Kalyan"
             className="flex min-w-0 items-center gap-3"
           >
             <div className="grid size-11 shrink-0 place-content-center rounded-2xl bg-secondary/35 ring-1 ring-secondary/40">
               <Image
                 src="/logo.webp"
-                alt="Kisan Seva"
+                alt="Kisan Kalyan"
                 width={30}
                 height={30}
                 priority
@@ -114,7 +114,7 @@ export default async function Home() {
 
             <div className="min-w-0">
               <p className="truncate text-base font-semibold tracking-tight text-primary sm:text-lg">
-                Kisan Seva
+                Kisan Kalyan
               </p>
               <p className="hidden text-xs text-muted-foreground sm:block">
                 {t("nav.tagline")}

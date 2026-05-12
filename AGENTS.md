@@ -1,7 +1,7 @@
-# AGENTS.md - Kisan Seva
+# AGENTS.md - Kisan Kalyan
 
 ## Project Overview
-Kisan Seva is a mobile-first Progressive Web App (PWA) for farmers and local business owners to manage personal transactions, run multiple shops, publish products to a marketplace, maintain profile details, and receive app notifications from a single unified account.
+Kisan Kalyan is a mobile-first Progressive Web App (PWA) for farmers and local business owners to manage personal transactions, run multiple shops, publish products to a marketplace, maintain profile details, and receive app notifications from a single unified account.
 
 ## Current Stack
 

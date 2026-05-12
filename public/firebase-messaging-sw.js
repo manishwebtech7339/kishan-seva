@@ -45,7 +45,7 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage((payload) => {
   const notification = payload.notification || {};
   const data = payload.data || {};
-  const notificationTitle = notification.title || "Kisan Seva";
+  const notificationTitle = notification.title || "Kisan Kalyan";
   const notificationOptions = {
     body: notification.body || "",
     icon: "/logo.webp",

@@ -52,13 +52,13 @@ export default function MobileContainer({
           <div className="flex items-center gap-2 px-2 py-2 pr-4">
             <Link
               href="/home"
-              aria-label="Kisan Seva"
+              aria-label="Kisan Kalyan"
               className="flex min-w-0 flex-1 items-center gap-3"
             >
               <div className="grid size-10 shrink-0 place-content-center overflow-hidden rounded-full bg-secondary/30">
                 <Image
                   src="/logo.webp"
-                  alt="Kisan Seva"
+                  alt="Kisan Kalyan"
                   width={28}
                   height={28}
                   priority
@@ -66,12 +66,12 @@ export default function MobileContainer({
               </div>
 
               <p className="truncate text-base font-semibold tracking-tight text-primary">
-                Kisan Seva
+                Kisan Kalyan
               </p>
             </Link>
 
             <div className="flex shrink-0 items-center gap-2">
-              <Button
+              {/* <Button
                 type="button"
                 variant="ghost"
                 size="icon-sm"
@@ -79,7 +79,7 @@ export default function MobileContainer({
                 aria-label={t("notifications")}
               >
                 <HugeiconsIcon icon={Notification03Icon} size={18} />
-              </Button>
+              </Button> */}
               <Button asChild variant="ghost" size="icon-sm">
                 <Link href="/profile" aria-label={t("settings")}>
                   <HugeiconsIcon icon={Settings02Icon} size={18} />

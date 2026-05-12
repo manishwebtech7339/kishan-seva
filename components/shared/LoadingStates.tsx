@@ -83,7 +83,7 @@ export function LandingPageLoadingState() {
           <div className="grid size-24 place-content-center rounded-[2rem] bg-background/90 shadow-lg ring-1 ring-border/70">
             <Image
               src="/logo.webp"
-              alt="Kisan Seva"
+              alt="Kisan Kalyan"
               width={56}
               height={56}
               priority
@@ -92,7 +92,7 @@ export function LandingPageLoadingState() {
 
           <div className="space-y-2">
             <p className="text-xl font-semibold tracking-tight text-primary">
-              Kisan Seva
+              Kisan Kalyan
             </p>
             <div className="flex items-center justify-center text-muted-foreground">
               <Spinner className="size-5" strokeWidth={2.2} />
