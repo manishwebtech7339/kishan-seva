@@ -9,7 +9,18 @@
   "AppShell": {
     "header": {
       "notifications": "सूचनाएं",
-      "settings": "सेटिंग्स"
+      "settings": "सेटिंग्स",
+      "installApp": "ऐप इंस्टॉल करें"
+    },
+    "installPrompt": {
+      "title": "किसान कल्याण ऐप इंस्टॉल करें",
+      "description": "तेज़ पहुंच और फुल-स्क्रीन अनुभव के लिए ऐप को अपनी होम स्क्रीन पर जोड़ें।",
+      "iosDescription": "Safari में शेयर बटन खोलें और Add to Home Screen चुनें।",
+      "install": "इंस्टॉल करें",
+      "howToInstall": "कैसे इंस्टॉल करें",
+      "later": "बाद में",
+      "iosToastTitle": "ब्राउज़र मेनू से इंस्टॉल करें",
+      "iosToastDescription": "Safari में शेयर बटन खोलें और Add to Home Screen पर टैप करें।"
     },
     "bottomNav": {
       "home": "घर",

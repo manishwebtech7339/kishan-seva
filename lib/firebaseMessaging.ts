@@ -12,6 +12,8 @@ import {
 import { firebaseApp } from "@/lib/firebase";
 
 const notificationTokenStorageKey = "kisan-seva:fcm-token";
+const firebaseMessagingServiceWorkerScope =
+  "/firebase-cloud-messaging-push-scope";
 
 async function getBrowserMessaging() {
   if (typeof window === "undefined") {
@@ -32,7 +34,9 @@ async function registerFirebaseMessagingServiceWorker() {
     return null;
   }
 
-  return navigator.serviceWorker.register("/firebase-messaging-sw.js");
+  return navigator.serviceWorker.register("/firebase-messaging-sw.js", {
+    scope: firebaseMessagingServiceWorkerScope,
+  });
 }
 
 export async function getFirebaseMessagingToken(webPushKey: string) {

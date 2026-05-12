@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import NotificationBootstrap from "@/components/shared/NotificationBootstrap";
+import { PwaInstallProvider } from "@/components/shared/PwaInstall";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
-import NextTopLoader from 'nextjs-toploader';
+import NextTopLoader from "nextjs-toploader";
 import { FirebaseProvider } from "./FirebaseProvider";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -22,12 +23,45 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
 
   return {
+    applicationName: "Kisan Kalyan",
     title: t("title"),
     description: t("description"),
+    manifest: "/site.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.ico" },
+        {
+          url: "/favicon-16x16.png",
+          sizes: "16x16",
+          type: "image/png",
+        },
+        {
+          url: "/favicon-32x32.png",
+          sizes: "32x32",
+          type: "image/png",
+        },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
+    appleWebApp: {
+      capable: true,
+      title: "Kisan Kalyan",
+      statusBarStyle: "default",
+    },
+    other: {
+      "mobile-web-app-capable": "yes",
+    },
   };
 }
 
@@ -54,21 +88,25 @@ export default async function RootLayout({
       )}
     >
       <body>
-       <NextTopLoader
-        color="#22c55e"  
-        initialPosition={0.08}
-        crawlSpeed={200}
-        height={3}
-        crawl={true}
-        showSpinner={false}
-        easing="ease"
-        speed={300}
-        shadow="0 0 10px #22c55e, 0 0 5px #22c55e"
-      />
+        <NextTopLoader
+          color="#22c55e"
+          initialPosition={0.08}
+          crawlSpeed={200}
+          height={3}
+          crawl={true}
+          showSpinner={false}
+          easing="ease"
+          speed={300}
+          shadow="0 0 10px #22c55e, 0 0 5px #22c55e"
+        />
         <NextIntlClientProvider>
-          <NotificationBootstrap webPushKey={firebaseCloudMessagingWebPushKey} />
-           <FirebaseProvider />
-          {children}
+          <PwaInstallProvider>
+            <NotificationBootstrap
+              webPushKey={firebaseCloudMessagingWebPushKey}
+            />
+            <FirebaseProvider />
+            {children}
+          </PwaInstallProvider>
         </NextIntlClientProvider>
         <Toaster />
         <Analytics />

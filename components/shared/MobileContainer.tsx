@@ -5,12 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import {
-  Notification03Icon,
-  Settings02Icon,
-} from "@hugeicons/core-free-icons";
+import { Settings02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
+import {
+  InstallAppBanner,
+  InstallAppButton,
+} from "@/components/shared/PwaInstall";
 import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -71,15 +72,7 @@ export default function MobileContainer({
             </Link>
 
             <div className="flex shrink-0 items-center gap-2">
-              {/* <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                disabled
-                aria-label={t("notifications")}
-              >
-                <HugeiconsIcon icon={Notification03Icon} size={18} />
-              </Button> */}
+              <InstallAppButton />
               <Button asChild variant="ghost" size="icon-sm">
                 <Link href="/profile" aria-label={t("settings")}>
                   <HugeiconsIcon icon={Settings02Icon} size={18} />
@@ -87,6 +80,7 @@ export default function MobileContainer({
               </Button>
             </div>
           </div>
+          <InstallAppBanner />
         </header>
       ) : null}
 
