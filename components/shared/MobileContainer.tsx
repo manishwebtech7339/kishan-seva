@@ -59,8 +59,8 @@ export default function MobileContainer({
                 <Image
                   src="/logo.webp"
                   alt="Kisan Kalyan"
-                  width={28}
-                  height={28}
+                  width={40}
+                  height={40}
                   priority
                 />
               </div>

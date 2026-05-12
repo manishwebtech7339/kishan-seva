@@ -106,8 +106,8 @@ export default async function Home() {
               <Image
                 src="/logo.webp"
                 alt="Kisan Kalyan"
-                width={30}
-                height={30}
+                width={44}
+                height={44}
                 priority
               />
             </div>
