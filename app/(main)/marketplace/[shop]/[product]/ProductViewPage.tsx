@@ -13,6 +13,7 @@ import { MarketplaceProductDetails, MarketplaceProductListItem } from "@/lib/mar
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import ProductImage from "@/components/shared/ProductImage";
+import MarketplaceContactActions from "../../MarketplaceContactActions";
 
     function ProductViewPage(
     { product, latestProducts,   }: {
@@ -88,6 +89,16 @@ const unitT =   useTranslations("Products.units");
               <Badge variant="outline">{product.category}</Badge> 
               <Badge variant="secondary">Stock: {product.stockQuantity}</Badge>
             </div>
+
+            <MarketplaceContactActions
+              phone={product.contactPhone}
+              callLabel={t("contact.call")}
+              whatsappLabel={t("contact.whatsapp")}
+              whatsappMessage={t("contact.productMessage", {
+                product: product.name,
+                shop: product.shopName,
+              })}
+            />
 
             {product.description && (
               <div className="space-y-2">

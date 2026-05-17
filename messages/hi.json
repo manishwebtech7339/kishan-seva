@@ -792,6 +792,12 @@
       "emptyShopsTitle": "कोई दुकान नहीं मिली",
       "emptyShopsDescription": "दुकानें ढूंढने के लिए कोई अन्य खोज या स्थान आज़माएँ।"
     },
+    "contact": {
+      "call": "कॉल",
+      "whatsapp": "व्हाट्सऐप",
+      "shopMessage": "नमस्ते, मुझे आपका नंबर Kisan Kalyan application से {shop} के लिए मिला। https://kisankalyan.in",
+      "productMessage": "नमस्ते, मुझे आपका नंबर Kisan Kalyan application से {shop} पर {product} के लिए मिला। https://kisankalyan.in"
+    },
     "detail": {
       "backToMarketplace": "बाज़ार पर वापस जाएँ",
       "backToShop": "दुकान पर वापस जाएँ",

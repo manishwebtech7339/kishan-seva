@@ -31,6 +31,7 @@ import type {
 } from "@/lib/marketplace";
 import { type ProductUnit } from "@/lib/types";
 import ProductImage from "@/components/shared/ProductImage";
+import MarketplaceContactActions from "../MarketplaceContactActions";
 
 type MarketplaceShopViewProps = {
   shop: MarketplaceShopListItem;
@@ -189,6 +190,13 @@ export default function MarketplaceShopView({
                   </Link>
                 </Button>
               </div>
+
+              <MarketplaceContactActions
+                phone={shop.contactPhone}
+                callLabel={t("contact.call")}
+                whatsappLabel={t("contact.whatsapp")}
+                whatsappMessage={t("contact.shopMessage", { shop: shop.name })}
+              />
             </CardContent>
           </Card>
         </section>

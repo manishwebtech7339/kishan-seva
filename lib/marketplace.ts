@@ -25,6 +25,7 @@ export type MarketplaceShopListItem = {
   address: string;
   categories: ShopCategory[];
   image: string | null;
+  contactPhone: string | null;
 };
 
 export type MarketplaceProductListItem = {
@@ -55,6 +56,7 @@ export type MarketplaceProductDetails = {
   stockQuantity: number;
   description: string | null;
   customFields: { name: string; value: string }[];
+  contactPhone: string | null;
 };
 
 export type MarketplacePageResult<T> = {

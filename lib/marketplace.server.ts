@@ -1,5 +1,6 @@
 import "server-only";
 
+import { dbConnect } from "@/db";
 import { ProductModel, ShopModel } from "@/db/schemas";
 import { getFormattedAddress } from "@/lib/address";
 import type {
@@ -13,11 +14,17 @@ import type { AddressDetails, ShopCategory } from "@/lib/types";
 
 type MarketplaceShopRecord = {
   _id: unknown;
+  ownerId: string;
   name: string;
   addressDetails?: AddressDetails | null;
   address?: string | null;
   categories?: ShopCategory[] | null;
   image?: string | null;
+};
+
+type UserPhoneRecord = {
+  id?: string | null;
+  phone?: string | null;
 };
 
 function escapeRegex(value: string) {
@@ -43,6 +50,31 @@ function normalizeProductImage(product: { images?: string[] | null; image?: stri
   }
 
   return product.image?.trim() || null;
+}
+
+async function getUserPhoneMap(userIds: string[]) {
+  const ids = [...new Set(userIds.filter(Boolean))];
+
+  if (ids.length === 0) {
+    return new Map<string, string>();
+  }
+
+  const mongoose = await dbConnect();
+  const users = await mongoose.connection
+    .getClient()
+    .db(process.env.MONGODB_NAME)
+    .collection<UserPhoneRecord>("user")
+    .find({ id: { $in: ids } })
+    .project({ id: 1, phone: 1 })
+    .toArray();
+
+  return new Map(
+    users
+      .filter((user): user is { id: string; phone: string } =>
+        Boolean(user.id?.trim() && user.phone?.trim()),
+      )
+      .map((user) => [user.id, user.phone]),
+  );
 }
 
 export async function getMarketplaceShops({
@@ -88,6 +120,7 @@ export async function getMarketplaceShops({
     address: getFormattedAddress(shop.addressDetails, shop.address),
     categories: shop.categories ?? [],
     image: shop.image ?? null,
+    contactPhone: null,
   }));
 
   return {
@@ -159,9 +192,8 @@ export async function getMarketplaceProducts({
       $in: shopIds,
     },
   })
-    .select({ name: 1, addressDetails: 1, address: 1 })
+    .select({ name: 1, addressDetails: 1, address: 1, ownerId: 1 })
     .lean<MarketplaceShopRecord[]>();
-
   const shopMap = new Map(
     shopRecords.map((shop) => [
       String(shop._id),
@@ -207,6 +239,7 @@ export async function getMarketplaceShopById(shopId: string) {
     address: getFormattedAddress(shop.addressDetails, shop.address),
     categories: shop.categories ?? [],
     image: shop.image ?? null,
+    contactPhone: (await getUserPhoneMap([shop.ownerId])).get(shop.ownerId) ?? null,
   } satisfies MarketplaceShopListItem;
 }
 
@@ -216,7 +249,7 @@ export async function getMarketplaceProductsByShopId(shopId: string) {
     .lean();
 
   const shop = await ShopModel.findById(shopId)
-    .select({ name: 1, addressDetails: 1, address: 1 })
+    .select({ name: 1, addressDetails: 1, address: 1, ownerId: 1 })
     .lean<MarketplaceShopRecord | null>();
 
   return productRecords.map((product) => ({
@@ -246,7 +279,7 @@ export async function getLatestProductsByShopId(shopId: string, excludeProductId
     .lean();
 
   const shop = await ShopModel.findById(shopId)
-    .select({ name: 1, addressDetails: 1, address: 1 })
+    .select({ name: 1, addressDetails: 1, address: 1, ownerId: 1 })
     .lean<MarketplaceShopRecord | null>();
 
   return productRecords.map((product) => ({
@@ -275,7 +308,7 @@ export async function getMarketplaceProductById(shopId: string, productId: strin
   }
 
   const shop = await ShopModel.findById(shopId)
-    .select({ name: 1, addressDetails: 1, address: 1 })
+    .select({ name: 1, addressDetails: 1, address: 1, ownerId: 1 })
     .lean<MarketplaceShopRecord | null>();
 
   return {
@@ -304,8 +337,11 @@ export async function getMarketplaceProductDetailsById(shopId: string, productId
   }
 
   const shop = await ShopModel.findById(shopId)
-    .select({ name: 1, addressDetails: 1, address: 1 })
+    .select({ name: 1, addressDetails: 1, address: 1, ownerId: 1 })
     .lean<MarketplaceShopRecord | null>();
+  const contactPhone = shop
+    ? (await getUserPhoneMap([shop.ownerId])).get(shop.ownerId) ?? null
+    : null;
 
   return {
     id: String(product._id),
@@ -321,5 +357,6 @@ export async function getMarketplaceProductDetailsById(shopId: string, productId
     stockQuantity: product.stockQuantity,
     description: product.description ?? null,
     customFields: product.customFields ?? [],
+    contactPhone,
   } satisfies MarketplaceProductDetails;
 }
