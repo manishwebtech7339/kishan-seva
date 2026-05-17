@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import {
   Edit01FreeIcons,
   FilterAddFreeIcons,
+  PlusSignIcon,
   Search01Icon,
   Store04Icon,
 } from "@hugeicons/core-free-icons";
@@ -176,6 +177,7 @@ export default function ProductsInventory({
         {products.length > 0 && (
           <Button asChild className="w-full">
             <Link href={`/my-shops/${shop.id}/products/new`}>
+              <HugeiconsIcon icon={PlusSignIcon} size={16} />
               {t("inventory.addProduct")}
             </Link>
           </Button>
