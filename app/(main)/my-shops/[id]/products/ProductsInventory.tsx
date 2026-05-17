@@ -173,6 +173,14 @@ export default function ProductsInventory({
           </Card>
         </section>
 
+        {products.length > 0 && (
+          <Button asChild className="w-full">
+            <Link href={`/my-shops/${shop.id}/products/new`}>
+              {t("inventory.addProduct")}
+            </Link>
+          </Button>
+        )}
+
         {products.length === 0 ? (
           <Card>
             <CardContent className="space-y-4 text-center">
