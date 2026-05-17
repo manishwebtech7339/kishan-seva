@@ -1,7 +1,8 @@
 import "server-only";
 
-import { dbConnect } from "@/db";
-import { ProductModel, ShopModel } from "@/db/schemas";
+import { Types } from "mongoose";
+
+import { BetterAuthUserModel, ProductModel, ShopModel } from "@/db/schemas";
 import { getFormattedAddress } from "@/lib/address";
 import type {
   MarketplacePageResult,
@@ -23,7 +24,7 @@ type MarketplaceShopRecord = {
 };
 
 type UserPhoneRecord = {
-  id?: string | null;
+  _id: unknown;
   phone?: string | null;
 };
 
@@ -54,26 +55,28 @@ function normalizeProductImage(product: { images?: string[] | null; image?: stri
 
 async function getUserPhoneMap(userIds: string[]) {
   const ids = [...new Set(userIds.filter(Boolean))];
+  const objectIds = ids
+    .filter((id) => Types.ObjectId.isValid(id))
+    .map((id) => new Types.ObjectId(id));
 
-  if (ids.length === 0) {
+  if (objectIds.length === 0) {
     return new Map<string, string>();
   }
 
-  const mongoose = await dbConnect();
-  const users = await mongoose.connection
-    .getClient()
-    .db(process.env.MONGODB_NAME)
-    .collection<UserPhoneRecord>("user")
-    .find({ id: { $in: ids } })
-    .project({ id: 1, phone: 1 })
-    .toArray();
+  const users = await BetterAuthUserModel.find({
+    _id: {
+      $in: objectIds,
+    },
+  })
+    .select({ phone: 1 })
+    .lean<UserPhoneRecord[]>();
 
   return new Map(
     users
-      .filter((user): user is { id: string; phone: string } =>
-        Boolean(user.id?.trim() && user.phone?.trim()),
+      .filter((user): user is { _id: unknown; phone: string } =>
+        Boolean(user._id && user.phone?.trim()),
       )
-      .map((user) => [user.id, user.phone]),
+      .map((user) => [String(user._id), user.phone]),
   );
 }
 

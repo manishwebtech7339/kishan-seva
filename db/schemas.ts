@@ -2,6 +2,7 @@ import {
   model,
   models,
   Schema,
+  Types,
   type InferSchemaType,
   type Model,
 } from "mongoose";
@@ -107,10 +108,49 @@ const addressDetailsSchema = new Schema<AddressDetails>(
   },
 );
 
+const betterAuthUserSchema = new Schema(
+  {
+    name: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    email: {
+      type: String,
+      trim: true,
+      index: true,
+      default: "",
+    },
+    emailVerified: {
+      type: Boolean,
+      default: false,
+    },
+    phone: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+  },
+  {
+    collection: "user",
+    strict: false,
+    timestamps: true,
+  },
+);
+
+export type BetterAuthUserDocument = InferSchemaType<typeof betterAuthUserSchema> & {
+  _id: Types.ObjectId;
+};
+
+export const BetterAuthUserModel =
+  (models.BetterAuthUser as Model<BetterAuthUserDocument> | undefined) ??
+  model<BetterAuthUserDocument>("BetterAuthUser", betterAuthUserSchema);
+
 const shopSchema = new Schema(
   {
     ownerId: {
       type: String,
+      ref: "BetterAuthUser",
       required: true,
       trim: true,
     },
@@ -154,6 +194,7 @@ const userAddressSchema = new Schema(
   {
     userId: {
       type: String,
+      ref: "BetterAuthUser",
       required: true,
       trim: true,
       unique: true,
@@ -205,6 +246,7 @@ const productSchema = new Schema(
     },
     ownerId: {
       type: String,
+      ref: "BetterAuthUser",
       required: true,
       trim: true,
       index: true,
@@ -288,6 +330,7 @@ const transactionSchema = new Schema(
   {
     userId: {
       type: String,
+      ref: "BetterAuthUser",
       required: true,
       trim: true,
       index: true,
@@ -350,6 +393,7 @@ const notificationDeviceSchema = new Schema(
   {
     userId: {
       type: String,
+      ref: "BetterAuthUser",
       required: true,
       trim: true,
       index: true,
