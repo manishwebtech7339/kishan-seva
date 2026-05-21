@@ -3,7 +3,7 @@ import { z } from "zod/v3";
 
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
-import { ShopModel } from "@/db/schemas";
+import { ProductModel, ShopModel } from "@/db/schemas";
 import {
   buildAddressDetails,
   toAddressLocationValue,
@@ -204,6 +204,45 @@ export async function PUT(
   } catch (error) {
     return errorResponse(
       error instanceof Error ? error.message : "Unable to update shop",
+      400,
+    );
+  }
+}
+
+export async function DELETE(
+  _request: NextRequest,
+  context: RouteContext<"/api/users/shops/[id]">,
+) {
+  try {
+    const session = await checkSession();
+
+    if (!session?.user) {
+      return errorResponse("Unauthorized", 401);
+    }
+
+    const { id } = await context.params;
+
+    await dbConnect();
+
+    const shop = await ShopModel.findOne({
+      _id: id,
+      ownerId: session.user.id,
+    });
+
+    if (!shop) {
+      return errorResponse("Shop not found", 404);
+    }
+
+    await ProductModel.deleteMany({
+      shopId: id,
+      ownerId: session.user.id,
+    });
+    await shop.deleteOne();
+
+    return successResponse(null, "Shop deleted successfully.");
+  } catch (error) {
+    return errorResponse(
+      error instanceof Error ? error.message : "Unable to delete shop",
       400,
     );
   }

@@ -20,6 +20,18 @@ import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import {
   Field,
   FieldContent,
   FieldError,
@@ -50,6 +62,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
   const isOnboarding = searchParams.get("onboarding") === "true";
   const isEditing = Boolean(shopId);
   const [isLoadingShop, setIsLoadingShop] = useState(isEditing);
+  const [isDeletingShop, setIsDeletingShop] = useState(false);
   const [savedImageUrl, setSavedImageUrl] = useState("");
   const [objectPreviewUrl, setObjectPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -295,6 +308,40 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
       toast.error(
         error instanceof Error ? error.message : t("common.saveFailed"),
       );
+    }
+  }
+
+  async function handleDeleteShop() {
+    if (!shopId) {
+      return;
+    }
+
+    try {
+      setIsDeletingShop(true);
+
+      const response = await fetch(`/api/users/shops/${shopId}`, {
+        method: "DELETE",
+      });
+
+      const result = (await response.json().catch(() => null)) as
+        | { success?: boolean; message?: string }
+        | null;
+
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || t("shop.delete.toast.deleteFailed"));
+      }
+
+      toast.success(t("shop.delete.toast.deleted"));
+      router.push("/my-shops");
+      router.refresh();
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : t("shop.delete.toast.deleteFailed"),
+      );
+    } finally {
+      setIsDeletingShop(false);
     }
   }
 
@@ -574,7 +621,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
           <div className="mt-auto space-y-3 pb-4">
             <Button
               type="submit"
-              disabled={isSubmitting || isLoadingShop}
+              disabled={isSubmitting || isLoadingShop || isDeletingShop}
               className="w-full font-black"
             >
               {isLoadingShop
@@ -586,6 +633,51 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
                     : t("shop.submit")}
               <HugeiconsIcon icon={ArrowRight01Icon} className="ml-2" />
             </Button>
+
+            {isEditing ? (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    className="w-full"
+                    disabled={isSubmitting || isLoadingShop || isDeletingShop}
+                  >
+                    <HugeiconsIcon icon={Cancel01Icon} size={16} />
+                    {t("shop.delete.action")}
+                  </Button>
+                </AlertDialogTrigger>
+
+                <AlertDialogContent size="sm">
+                  <AlertDialogHeader>
+                    <AlertDialogMedia className="bg-destructive/10 text-destructive">
+                      <HugeiconsIcon icon={Cancel01Icon} size={24} />
+                    </AlertDialogMedia>
+                    <AlertDialogTitle>
+                      {t("shop.delete.dialog.title")}
+                    </AlertDialogTitle>
+                    <AlertDialogDescription>
+                      {t("shop.delete.dialog.description")}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+
+                  <AlertDialogFooter>
+                    <AlertDialogCancel disabled={isDeletingShop}>
+                      {t("shop.delete.dialog.cancel")}
+                    </AlertDialogCancel>
+                    <AlertDialogAction
+                      variant="destructive"
+                      disabled={isDeletingShop}
+                      onClick={handleDeleteShop}
+                    >
+                      {isDeletingShop
+                        ? t("shop.delete.dialog.deleting")
+                        : t("shop.delete.dialog.confirm")}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            ) : null}
 
             {isOnboarding && !isEditing ? (
               <Button asChild variant="ghost" className="w-full">

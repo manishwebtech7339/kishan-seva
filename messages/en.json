@@ -356,6 +356,20 @@
       "submit": "Save shop",
       "submitEdit": "Update shop",
       "manageProducts": "Manage products",
+      "delete": {
+        "action": "Delete shop",
+        "dialog": {
+          "title": "Delete this shop?",
+          "description": "This shop and all products listed under it will be deleted. You cannot undo this action.",
+          "cancel": "Cancel",
+          "confirm": "Delete Shop",
+          "deleting": "Deleting..."
+        },
+        "toast": {
+          "deleted": "Shop deleted successfully.",
+          "deleteFailed": "Unable to delete the shop right now."
+        }
+      },
       "skipForNow": "Skip for now",
       "backToShops": "Back to my shops"
     }
