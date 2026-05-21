@@ -1,4 +1,5 @@
 import { createHash } from "crypto";
+import { splitSetCookieHeader } from "better-auth/cookies";
 import { NextResponse } from "next/server";
 
 // import { dbConnect } from "@/db";
@@ -97,6 +98,8 @@ export function applyAuthResponseHeaders(
 
   const fallbackCookie = sourceHeaders.get("set-cookie");
   if (fallbackCookie) {
-    response.headers.append("set-cookie", fallbackCookie);
+    for (const cookie of splitSetCookieHeader(fallbackCookie)) {
+      response.headers.append("set-cookie", cookie);
+    }
   }
 }

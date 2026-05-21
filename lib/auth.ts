@@ -2,6 +2,9 @@ import { dbConnect } from "@/db";
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 
+const SESSION_EXPIRES_IN_SECONDS = 60 * 60 * 24 * 7;
+const SESSION_UPDATE_AGE_SECONDS = 60 * 60 * 24;
+
 export type AuthUser = {
   id: string;
   createdAt: Date;
@@ -33,6 +36,7 @@ export type AuthInstance = {
       body: {
         email: string;
         password: string;
+        rememberMe?: boolean;
       };
       headers: Headers;
       returnHeaders: true;
@@ -47,6 +51,7 @@ export type AuthInstance = {
         addressLatitude?: number | null;
         addressLongitude?: number | null;
         addressPlaceId?: string | null;
+        rememberMe?: boolean;
       };
       headers: Headers;
       returnHeaders: true;
@@ -78,8 +83,10 @@ export async function getAuth(): Promise<AuthInstance> {
         mongoose.connection.getClient(),
       );
       const db = client.db(process.env.MONGODB_NAME);
+      const baseURL = process.env.BETTER_AUTH_URL?.trim();
 
       return betterAuth({
+        ...(baseURL ? { baseURL } : {}),
         database: mongodbAdapter(db, {
           client,
         }),
@@ -125,7 +132,12 @@ export async function getAuth(): Promise<AuthInstance> {
           window: 60,
           max: 100,
         },
+        advanced: {
+          useSecureCookies: process.env.NODE_ENV === "production",
+        },
         session: {
+          expiresIn: SESSION_EXPIRES_IN_SECONDS,
+          updateAge: SESSION_UPDATE_AGE_SECONDS,
           cookieCache: {
             enabled: true,
             maxAge: 5 * 60,

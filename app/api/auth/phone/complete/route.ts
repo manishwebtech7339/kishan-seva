@@ -86,6 +86,7 @@ export async function POST(request: NextRequest) {
         body: {
           email,
           password,
+          rememberMe: true,
         },
         headers: request.headers,
         returnHeaders: true,
@@ -97,6 +98,7 @@ export async function POST(request: NextRequest) {
           name: normalizedPhone,
           phone: normalizedPhone,
           address: null,
+          rememberMe: true,
         },
         headers: request.headers,
         returnHeaders: true,
