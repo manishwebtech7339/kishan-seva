@@ -9,6 +9,7 @@ import {
   toAddressLocationValue,
 } from "@/lib/address";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
+import { generateUniqueShopSlug } from "@/lib/slugs";
 import {
   type AddressDetails,
   type ShopDto,
@@ -56,6 +57,7 @@ function mapShop(shop: {
   addressSublocality?: string | null;
   categories?: ShopDto["categories"] | null;
   image?: string | null;
+  slug: string;
 }): ShopDto {
   const addressValue = toAddressLocationValue({
     ...shop?.addressDetails,
@@ -76,6 +78,7 @@ function mapShop(shop: {
 
   return {
     id: String(shop?._id ?? ""),
+    slug: shop.slug.trim(),
     shopName: shop?.name ?? "",
     shopAddress: addressValue.address,
     shopAddressLatitude: addressValue.latitude,
@@ -146,7 +149,11 @@ export async function PUT(
       return errorResponse("Shop not found", 404);
     }
 
+    const previousName = updatedShop.name;
     updatedShop.name = body.shopName;
+    if (!updatedShop.slug || previousName !== updatedShop.name) {
+      updatedShop.slug = await generateUniqueShopSlug(body.shopName, id);
+    }
     updatedShop.addressDetails = buildAddressDetails({
       address: body.shopAddress,
       latitude: body.shopAddressLatitude ?? null,
@@ -164,7 +171,32 @@ export async function PUT(
     });
     updatedShop.categories = body.categories;
     updatedShop.image = body.brandingImageUrl || null;
-    await updatedShop.save();
+    let didSave = false;
+
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        await updatedShop.save();
+        didSave = true;
+        break;
+      } catch (error) {
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "code" in error &&
+          error.code === 11000 &&
+          attempt < 2
+        ) {
+          updatedShop.slug = await generateUniqueShopSlug(body.shopName, id);
+          continue;
+        }
+
+        throw error;
+      }
+    }
+
+    if (!didSave) {
+      throw new Error("Unable to generate a unique slug for this shop.");
+    }
 
     return successResponse<ShopResponseData>({
       shop: mapShop(updatedShop.toObject()),

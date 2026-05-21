@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { dbConnect } from "@/db";
 import {
-  getMarketplaceProductsByShopId,
-  getMarketplaceShopById,
+  getMarketplaceProductsByShopSlug,
+  getMarketplaceShopBySlug,
 } from "@/lib/marketplace.server";
 
 import MarketplaceShopView from "./MarketplaceShopView";
@@ -12,13 +12,13 @@ export default async function MarketplaceShopPage({
 }: {
   params: Promise<{ shop: string }>;
 }) {
-  const { shop: shopId } = await params;
+  const { shop: shopSlug } = await params;
 
   await dbConnect();
 
   const [shop, products] = await Promise.all([
-    getMarketplaceShopById(shopId),
-    getMarketplaceProductsByShopId(shopId),
+    getMarketplaceShopBySlug(shopSlug),
+    getMarketplaceProductsByShopSlug(shopSlug),
   ]);
 
   if (!shop) {

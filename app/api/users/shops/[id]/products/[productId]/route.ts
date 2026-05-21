@@ -8,6 +8,7 @@ import {
   createProductSchema,
   type ProductFormValues,
 } from "@/lib/formSchemas";
+import { generateUniqueProductSlug } from "@/lib/slugs";
 import type { ProductDto, ProductResponseData } from "@/lib/types";
 
 const productServerMessages: Record<string, string> = {
@@ -41,6 +42,7 @@ function mapProduct(product: {
   customFields?: ProductDto["customFields"] | null;
   createdAt?: Date | string | null;
   updatedAt?: Date | string | null;
+  slug: string;
 }): ProductDto {
   const imageUrls =
     product?.images?.filter((value): value is string => Boolean(value?.trim())) ??
@@ -54,6 +56,7 @@ function mapProduct(product: {
 
   return {
     id: String(product?._id ?? ""),
+    slug: product.slug.trim(),
     shopId: product?.shopId ?? "",
     name: product?.name ?? "",
     imageUrl: normalizedImageUrls[0] ?? "",
@@ -145,7 +148,11 @@ export async function PUT(
 
     const imageUrls = validation.data.imageUrls.map((imageUrl) => imageUrl.trim());
 
+    const previousName = product.name;
     product.name = validation.data.name.trim();
+    if (!product.slug || previousName !== product.name) {
+      product.slug = await generateUniqueProductSlug(product.name, id, productId);
+    }
     product.set(
       "images",
       imageUrls,
@@ -163,7 +170,32 @@ export async function PUT(
         value: field.value.trim(),
       })),
     );
-    await product.save();
+    let didSave = false;
+
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        await product.save();
+        didSave = true;
+        break;
+      } catch (error) {
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "code" in error &&
+          error.code === 11000 &&
+          attempt < 2
+        ) {
+          product.slug = await generateUniqueProductSlug(product.name, id, productId);
+          continue;
+        }
+
+        throw error;
+      }
+    }
+
+    if (!didSave) {
+      throw new Error("Unable to generate a unique slug for this product.");
+    }
 
     return successResponse<ProductResponseData>(
       {

@@ -21,6 +21,7 @@ export type MarketplacePageSearchParams = {
 
 export type MarketplaceShopListItem = {
   id: string;
+  slug: string;
   name: string;
   address: string;
   categories: ShopCategory[];
@@ -30,7 +31,9 @@ export type MarketplaceShopListItem = {
 
 export type MarketplaceProductListItem = {
   id: string;
+  slug: string;
   shopId: string;
+  shopSlug: string;
   shopName: string;
   shopAddress: string;
   name: string;
@@ -44,7 +47,9 @@ export type MarketplaceProductListItem = {
 
 export type MarketplaceProductDetails = {
   id: string;
+  slug: string;
   shopId: string;
+  shopSlug: string;
   shopName: string;
   shopAddress: string;
   name: string;

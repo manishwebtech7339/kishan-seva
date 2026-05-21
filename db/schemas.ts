@@ -159,6 +159,11 @@ const shopSchema = new Schema(
       required: true,
       trim: true,
     },
+    slug: {
+      type: String,
+      required: true,
+      trim: true,
+    },
     addressDetails: {
       type: addressDetailsSchema,
       required: true,
@@ -182,6 +187,10 @@ const shopSchema = new Schema(
   },
 );
 
+shopSchema.index(
+  { slug: 1 },
+  { unique: true },
+);
 shopSchema.index({ "addressDetails.location": "2dsphere" });
 
 export type ShopDocument = InferSchemaType<typeof shopSchema>; 
@@ -256,6 +265,11 @@ const productSchema = new Schema(
       required: true,
       trim: true,
     },
+    slug: {
+      type: String,
+      required: true,
+      trim: true,
+    },
     images: {
       type: [String],
       default: [],
@@ -299,6 +313,10 @@ const productSchema = new Schema(
   },
 );
 
+productSchema.index(
+  { shopId: 1, slug: 1 },
+  { unique: true },
+);
 productSchema.index({ ownerId: 1, shopId: 1, updatedAt: -1, createdAt: -1 });
 productSchema.index({ ownerId: 1, shopId: 1, category: 1 });
 

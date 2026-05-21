@@ -280,7 +280,7 @@ export default function MarketplaceShopView({
                 <Card >
                   <CardContent className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3">
                     <Link
-                      href={`/marketplace/${featuredProduct.shopId}/${featuredProduct.id}`}
+                      href={`/marketplace/${featuredProduct.shopSlug}/${featuredProduct.slug}`}
                       className="block"
                     >
                       <ProductImage
@@ -294,7 +294,7 @@ export default function MarketplaceShopView({
                       <div>
                         
                           <Link
-                            href={`/marketplace/${featuredProduct.shopId}/${featuredProduct.id}`}
+                            href={`/marketplace/${featuredProduct.shopSlug}/${featuredProduct.slug}`}
                             className="block"
                           >
                             <h3 className="line-clamp-2   leading-tight">
@@ -317,7 +317,7 @@ export default function MarketplaceShopView({
                         </p>
                       <Button asChild size="icon-sm" className="mt-auto shrink-0">
                         <Link
-                          href={`/marketplace/${featuredProduct.shopId}/${featuredProduct.id}`}
+                          href={`/marketplace/${featuredProduct.shopSlug}/${featuredProduct.slug}`}
                           aria-label={t("detail.actions.openProduct")}
                         >
                           <HugeiconsIcon icon={Eye} size={16} />
@@ -338,7 +338,7 @@ export default function MarketplaceShopView({
                     >
                       <CardContent className="space-y-3">
                         <Link
-                          href={`/marketplace/${product.shopId}/${product.id}`}
+                          href={`/marketplace/${product.shopSlug}/${product.slug}`}
                           className="block"
                         >
                           <ProductImage
@@ -351,7 +351,7 @@ export default function MarketplaceShopView({
                         <div className="space-y-1">
                           <div className="space-y-1">
                             <Link
-                              href={`/marketplace/${product.shopId}/${product.id}`}
+                              href={`/marketplace/${product.shopSlug}/${product.slug}`}
                               className="block"
                             >
                               <h3 className="line-clamp-2 text-sm font-semibold leading-tight">
@@ -372,7 +372,7 @@ export default function MarketplaceShopView({
 
                             <Button asChild size="icon-xs" variant="outline" className="shrink-0">
                               <Link
-                                href={`/marketplace/${product.shopId}/${product.id}`}
+                                href={`/marketplace/${product.shopSlug}/${product.slug}`}
                                 aria-label={t("detail.actions.openProduct")}
                               >
                                 <HugeiconsIcon icon={Eye} size={14} />

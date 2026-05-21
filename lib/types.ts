@@ -117,6 +117,7 @@ export type AddressLocationValue = {
 
 export type ShopDto = {
   id: string;
+  slug: string;
   shopName: string;
   shopAddress: string;
   shopAddressLatitude?: number | null;
@@ -153,6 +154,7 @@ export type ProductCustomFieldDto = {
 
 export type ProductDto = {
   id: string;
+  slug: string;
   shopId: string;
   name: string;
   imageUrl: string;

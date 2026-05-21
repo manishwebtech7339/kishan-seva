@@ -18,6 +18,7 @@ type ShopRecord = {
 type ProductRecord = {
   _id: { toString(): string };
   shopId: string;
+  slug: string;
   name: string;
   images?: string[] | null;
   image?: string | null;
@@ -78,6 +79,7 @@ export default async function ProductsPage({ params }: ProductsPageProps) {
 
     return {
       id: product._id.toString(),
+      slug: product.slug.trim(),
       shopId: product.shopId,
       name: product.name,
       imageUrl: normalizedImageUrls[0] ?? "",

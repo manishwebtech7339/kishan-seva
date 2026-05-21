@@ -42,7 +42,7 @@ function ProductCard({
   unitLabel: string;
 }) {
   return (
-    <Link href={`/marketplace/${item.shopId}/${item.id}`} className="block">
+    <Link href={`/marketplace/${item.shopSlug}/${item.slug}`} className="block">
       <Card size="sm" className="transition-colors hover:bg-muted/40">
         <CardContent className="flex items-start gap-3">
           <div
@@ -91,7 +91,7 @@ function ShopCard({
   categoryLabels: Record<ShopCategory, string>;
 }) {
   return (
-    <Link href={`/marketplace/${item.id}`} className="block">
+    <Link href={`/marketplace/${item.slug}`} className="block">
       <Card size="sm" className="transition-colors hover:bg-muted/40">
         <CardContent className="flex items-start gap-3">
           <div

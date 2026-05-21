@@ -8,6 +8,7 @@ import {
   createProductSchema,
   type ProductFormValues,
 } from "@/lib/formSchemas";
+import { generateUniqueProductSlug } from "@/lib/slugs";
 import type {
   ProductDto,
   ProductResponseData,
@@ -45,6 +46,7 @@ function mapProduct(product: {
   customFields?: ProductDto["customFields"] | null;
   createdAt?: Date | string | null;
   updatedAt?: Date | string | null;
+  slug: string;
 }): ProductDto {
   const imageUrls =
     product?.images?.filter((value): value is string => Boolean(value?.trim())) ??
@@ -58,6 +60,7 @@ function mapProduct(product: {
 
   return {
     id: String(product?._id ?? ""),
+    slug: product.slug.trim(),
     shopId: product?.shopId ?? "",
     name: product?.name ?? "",
     imageUrl: normalizedImageUrls[0] ?? "",
@@ -154,22 +157,46 @@ export async function POST(
 
     const imageUrls = validation.data.imageUrls.map((imageUrl) => imageUrl.trim());
 
-    const product = await ProductModel.create({
-      shopId: id,
-      ownerId: session.user.id,
-      name: validation.data.name.trim(),
-      images: imageUrls,
-      image: imageUrls[0] ?? null,
-      category: validation.data.category.trim(),
-      price: validation.data.price,
-      unit: validation.data.unit,
-      stockQuantity: validation.data.stockQuantity,
-      description: validation.data.description?.trim() || null,
-      customFields: validation.data.customFields.map((field) => ({
-        name: field.name.trim(),
-        value: field.value.trim(),
-      })),
-    });
+    let product = null;
+
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        product = await ProductModel.create({
+          shopId: id,
+          ownerId: session.user.id,
+          name: validation.data.name.trim(),
+          slug: await generateUniqueProductSlug(validation.data.name, id),
+          images: imageUrls,
+          image: imageUrls[0] ?? null,
+          category: validation.data.category.trim(),
+          price: validation.data.price,
+          unit: validation.data.unit,
+          stockQuantity: validation.data.stockQuantity,
+          description: validation.data.description?.trim() || null,
+          customFields: validation.data.customFields.map((field) => ({
+            name: field.name.trim(),
+            value: field.value.trim(),
+          })),
+        });
+        break;
+      } catch (error) {
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "code" in error &&
+          error.code === 11000 &&
+          attempt < 2
+        ) {
+          continue;
+        }
+
+        throw error;
+      }
+    }
+
+    if (!product) {
+      throw new Error("Unable to generate a unique slug for this product.");
+    }
 
     return successResponse<ProductResponseData>(
       {

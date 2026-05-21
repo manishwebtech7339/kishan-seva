@@ -9,6 +9,7 @@ import {
   toAddressLocationValue,
 } from "@/lib/address";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
+import { generateUniqueShopSlug } from "@/lib/slugs";
 import {
   type AddressDetails,
   type ShopDto,
@@ -57,6 +58,7 @@ function mapShop(shop: {
   addressSublocality?: string | null;
   categories?: ShopDto["categories"] | null;
   image?: string | null;
+  slug: string;
 }): ShopDto {
   const addressValue = toAddressLocationValue({
     ...shop?.addressDetails,
@@ -77,6 +79,7 @@ function mapShop(shop: {
 
   return {
     id: String(shop?._id ?? ""),
+    slug: shop.slug.trim(),
     shopName: shop?.name ?? "",
     shopAddress: addressValue.address,
     shopAddressLatitude: addressValue.latitude,
@@ -125,27 +128,51 @@ export async function POST(request: NextRequest) {
 
     const body = shopProfileSchema.parse(await request.json());
     await dbConnect();
-    const shop = await ShopModel.create({
-      ownerId: session.user.id,
-      name: body.shopName,
-      addressDetails: buildAddressDetails({
-        address: body.shopAddress,
-        latitude: body.shopAddressLatitude ?? null,
-        longitude: body.shopAddressLongitude ?? null,
-        placeId: body.shopAddressPlaceId ?? null,
-        state: body.shopAddressState ?? null,
-        stateCode: body.shopAddressStateCode ?? null,
-        district: body.shopAddressDistrict ?? null,
-        city: body.shopAddressCity ?? null,
-        postalCode: body.shopAddressPostalCode ?? null,
-        country: body.shopAddressCountry ?? null,
-        countryCode: body.shopAddressCountryCode ?? null,
-        locality: body.shopAddressLocality ?? null,
-        sublocality: body.shopAddressSublocality ?? null,
-      }),
-      categories: body.categories,
-      image: body.brandingImageUrl || null,
-    });
+    let shop = null;
+
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        shop = await ShopModel.create({
+          ownerId: session.user.id,
+          name: body.shopName,
+          slug: await generateUniqueShopSlug(body.shopName),
+          addressDetails: buildAddressDetails({
+            address: body.shopAddress,
+            latitude: body.shopAddressLatitude ?? null,
+            longitude: body.shopAddressLongitude ?? null,
+            placeId: body.shopAddressPlaceId ?? null,
+            state: body.shopAddressState ?? null,
+            stateCode: body.shopAddressStateCode ?? null,
+            district: body.shopAddressDistrict ?? null,
+            city: body.shopAddressCity ?? null,
+            postalCode: body.shopAddressPostalCode ?? null,
+            country: body.shopAddressCountry ?? null,
+            countryCode: body.shopAddressCountryCode ?? null,
+            locality: body.shopAddressLocality ?? null,
+            sublocality: body.shopAddressSublocality ?? null,
+          }),
+          categories: body.categories,
+          image: body.brandingImageUrl || null,
+        });
+        break;
+      } catch (error) {
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "code" in error &&
+          error.code === 11000 &&
+          attempt < 2
+        ) {
+          continue;
+        }
+
+        throw error;
+      }
+    }
+
+    if (!shop) {
+      throw new Error("Unable to generate a unique slug for this shop.");
+    }
 
     return successResponse<ShopResponseData>(
       {

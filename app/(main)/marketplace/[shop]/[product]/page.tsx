@@ -1,7 +1,10 @@
  
 import { notFound } from "next/navigation"; 
 import { dbConnect } from "@/db"; 
-import { getLatestProductsByShopId, getMarketplaceProductDetailsById } from "@/lib/marketplace.server";
+import {
+  getLatestProductsByShopSlug,
+  getMarketplaceProductDetailsBySlug,
+} from "@/lib/marketplace.server";
 import ProductViewPage from "./ProductViewPage";
 
 export default async function MarketplaceProductPage({
@@ -9,18 +12,18 @@ export default async function MarketplaceProductPage({
 }: {
   params: Promise<{ shop: string; product: string }>;
 }) {
-  const { shop: shopId, product: productId } = await params;
+  const { shop: shopSlug, product: productSlug } = await params;
 
   await dbConnect();
 
-  const [  product, latestProducts] = await Promise.all([ 
-    getMarketplaceProductDetailsById(shopId, productId),
-    getLatestProductsByShopId(shopId, productId, 6),
+  const [product, latestProducts] = await Promise.all([
+    getMarketplaceProductDetailsBySlug(shopSlug, productSlug),
+    getLatestProductsByShopSlug(shopSlug, productSlug, 6),
   ]);
 
   if (!product) {
     notFound();
   }
-return  <ProductViewPage product={product} latestProducts={latestProducts}   />;
+  return <ProductViewPage product={product} latestProducts={latestProducts} />;
  
 }

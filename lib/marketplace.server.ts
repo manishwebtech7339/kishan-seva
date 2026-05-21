@@ -1,7 +1,5 @@
 import "server-only";
 
-import { Types } from "mongoose";
-
 import { BetterAuthUserModel, ProductModel, ShopModel } from "@/db/schemas";
 import { getFormattedAddress } from "@/lib/address";
 import type {
@@ -11,16 +9,33 @@ import type {
   MarketplaceQueryParams,
   MarketplaceShopListItem,
 } from "@/lib/marketplace";
+import { getDocumentSlugPath } from "@/lib/slugs";
 import type { AddressDetails, ShopCategory } from "@/lib/types";
 
 type MarketplaceShopRecord = {
   _id: unknown;
   ownerId: string;
   name: string;
+  slug: string;
   addressDetails?: AddressDetails | null;
   address?: string | null;
   categories?: ShopCategory[] | null;
   image?: string | null;
+};
+
+type MarketplaceProductRecord = {
+  _id: unknown;
+  shopId: string;
+  name: string;
+  slug: string;
+  images?: string[] | null;
+  image?: string | null;
+  category: string;
+  price: number;
+  unit: MarketplaceProductListItem["unit"];
+  stockQuantity: number;
+  description?: string | null;
+  customFields?: MarketplaceProductDetails["customFields"] | null;
 };
 
 type UserPhoneRecord = {
@@ -51,6 +66,19 @@ function normalizeProductImage(product: { images?: string[] | null; image?: stri
   }
 
   return product.image?.trim() || null;
+}
+
+async function findMarketplaceShopBySlug(shopSlug: string) {
+  return ShopModel.findOne({
+    slug: shopSlug,
+  }).lean<MarketplaceShopRecord | null>();
+}
+
+async function findMarketplaceProductBySlug(shopId: string, productSlug: string) {
+  return ProductModel.findOne({
+    shopId,
+    slug: productSlug,
+  }).lean<MarketplaceProductRecord | null>();
 }
 
 async function getUserPhoneMap(userIds: string[]) {
@@ -119,6 +147,7 @@ export async function getMarketplaceShops({
   const hasMore = shopRecords.length > limit;
   const items = shopRecords.slice(0, limit).map((shop) => ({
     id: String(shop._id),
+    slug: getDocumentSlugPath(shop),
     name: shop.name,
     address: getFormattedAddress(shop.addressDetails, shop.address),
     categories: shop.categories ?? [],
@@ -185,7 +214,7 @@ export async function getMarketplaceProducts({
     .sort({ updatedAt: -1, createdAt: -1 })
     .skip(offset)
     .limit(limit + 1)
-    .lean();
+    .lean<MarketplaceProductRecord[]>();
 
   const hasMore = productRecords.length > limit;
   const pagedProducts = productRecords.slice(0, limit);
@@ -195,13 +224,14 @@ export async function getMarketplaceProducts({
       $in: shopIds,
     },
   })
-    .select({ name: 1, addressDetails: 1, address: 1, ownerId: 1 })
+    .select({ name: 1, slug: 1, addressDetails: 1, address: 1, ownerId: 1 })
     .lean<MarketplaceShopRecord[]>();
   const shopMap = new Map(
     shopRecords.map((shop) => [
       String(shop._id),
       {
         name: shop.name,
+        slug: getDocumentSlugPath(shop),
         address: getFormattedAddress(shop.addressDetails, shop.address),
       },
     ]),
@@ -213,7 +243,9 @@ export async function getMarketplaceProducts({
 
       return {
         id: String(product._id),
+        slug: getDocumentSlugPath(product),
         shopId: product.shopId,
+        shopSlug: getDocumentSlugPath(shop),
         shopName: shop?.name ?? "",
         shopAddress: shop?.address ?? "",
         name: product.name,
@@ -229,8 +261,8 @@ export async function getMarketplaceProducts({
   };
 }
 
-export async function getMarketplaceShopById(shopId: string) {
-  const shop = await ShopModel.findById(shopId).lean<MarketplaceShopRecord | null>();
+export async function getMarketplaceShopBySlug(shopIdentifier: string) {
+  const shop = await findMarketplaceShopBySlug(shopIdentifier);
 
   if (!shop) {
     return null;
@@ -238,6 +270,7 @@ export async function getMarketplaceShopById(shopId: string) {
 
   return {
     id: String(shop._id),
+    slug: getDocumentSlugPath(shop),
     name: shop.name,
     address: getFormattedAddress(shop.addressDetails, shop.address),
     categories: shop.categories ?? [],
@@ -246,18 +279,23 @@ export async function getMarketplaceShopById(shopId: string) {
   } satisfies MarketplaceShopListItem;
 }
 
-export async function getMarketplaceProductsByShopId(shopId: string) {
-  const productRecords = await ProductModel.find({ shopId })
-    .sort({ updatedAt: -1, createdAt: -1 })
-    .lean();
+export async function getMarketplaceProductsByShopSlug(shopIdentifier: string) {
+  const shop = await findMarketplaceShopBySlug(shopIdentifier);
 
-  const shop = await ShopModel.findById(shopId)
-    .select({ name: 1, addressDetails: 1, address: 1, ownerId: 1 })
-    .lean<MarketplaceShopRecord | null>();
+  if (!shop) {
+    return [];
+  }
+
+  const resolvedShopId = String(shop._id);
+  const productRecords = await ProductModel.find({ shopId: resolvedShopId })
+    .sort({ updatedAt: -1, createdAt: -1 })
+    .lean<MarketplaceProductRecord[]>();
 
   return productRecords.map((product) => ({
     id: String(product._id),
+    slug: getDocumentSlugPath(product),
     shopId: product.shopId,
+    shopSlug: getDocumentSlugPath(shop),
     shopName: shop?.name ?? "",
     shopAddress: getFormattedAddress(shop?.addressDetails, shop?.address),
     name: product.name,
@@ -270,24 +308,35 @@ export async function getMarketplaceProductsByShopId(shopId: string) {
   })) satisfies MarketplaceProductListItem[];
 }
 
-export async function getLatestProductsByShopId(shopId: string, excludeProductId?: string, limit = 6) {
-  const filter: Record<string, unknown> = { shopId };
-  if (excludeProductId) {
-    filter._id = { $ne: excludeProductId };
+export async function getLatestProductsByShopSlug(
+  shopIdentifier: string,
+  excludeProductIdentifier?: string,
+  limit = 6,
+) {
+  const shop = await findMarketplaceShopBySlug(shopIdentifier);
+
+  if (!shop) {
+    return [];
+  }
+
+  const filter: Record<string, unknown> = {
+    shopId: String(shop._id),
+  };
+
+  if (excludeProductIdentifier) {
+    filter.slug = { $ne: excludeProductIdentifier };
   }
 
   const productRecords = await ProductModel.find(filter)
     .sort({ updatedAt: -1, createdAt: -1 })
     .limit(limit)
-    .lean();
-
-  const shop = await ShopModel.findById(shopId)
-    .select({ name: 1, addressDetails: 1, address: 1, ownerId: 1 })
-    .lean<MarketplaceShopRecord | null>();
+    .lean<MarketplaceProductRecord[]>();
 
   return productRecords.map((product) => ({
     id: String(product._id),
+    slug: getDocumentSlugPath(product),
     shopId: product.shopId,
+    shopSlug: getDocumentSlugPath(shop),
     shopName: shop?.name ?? "",
     shopAddress: getFormattedAddress(shop?.addressDetails, shop?.address),
     name: product.name,
@@ -300,23 +349,30 @@ export async function getLatestProductsByShopId(shopId: string, excludeProductId
   })) satisfies MarketplaceProductListItem[];
 }
 
-export async function getMarketplaceProductById(shopId: string, productId: string) {
-  const product = await ProductModel.findOne({
-    _id: productId,
-    shopId,
-  }).lean();
+export async function getMarketplaceProductBySlug(
+  shopIdentifier: string,
+  productIdentifier: string,
+) {
+  const shop = await findMarketplaceShopBySlug(shopIdentifier);
+
+  if (!shop) {
+    return null;
+  }
+
+  const product = await findMarketplaceProductBySlug(
+    String(shop._id),
+    productIdentifier,
+  );
 
   if (!product) {
     return null;
   }
 
-  const shop = await ShopModel.findById(shopId)
-    .select({ name: 1, addressDetails: 1, address: 1, ownerId: 1 })
-    .lean<MarketplaceShopRecord | null>();
-
   return {
     id: String(product._id),
+    slug: getDocumentSlugPath(product),
     shopId: product.shopId,
+    shopSlug: getDocumentSlugPath(shop),
     shopName: shop?.name ?? "",
     shopAddress: getFormattedAddress(shop?.addressDetails, shop?.address),
     name: product.name,
@@ -329,26 +385,34 @@ export async function getMarketplaceProductById(shopId: string, productId: strin
   } satisfies MarketplaceProductListItem;
 }
 
-export async function getMarketplaceProductDetailsById(shopId: string, productId: string) {
-  const product = await ProductModel.findOne({
-    _id: productId,
-    shopId,
-  }).lean();
+export async function getMarketplaceProductDetailsBySlug(
+  shopIdentifier: string,
+  productIdentifier: string,
+) {
+  const shop = await findMarketplaceShopBySlug(shopIdentifier);
+
+  if (!shop) {
+    return null;
+  }
+
+  const product = await findMarketplaceProductBySlug(
+    String(shop._id),
+    productIdentifier,
+  );
 
   if (!product) {
     return null;
   }
 
-  const shop = await ShopModel.findById(shopId)
-    .select({ name: 1, addressDetails: 1, address: 1, ownerId: 1 })
-    .lean<MarketplaceShopRecord | null>();
   const contactPhone = shop
     ? (await getUserPhoneMap([shop.ownerId])).get(shop.ownerId) ?? null
     : null;
 
   return {
     id: String(product._id),
+    slug: getDocumentSlugPath(product),
     shopId: product.shopId,
+    shopSlug: getDocumentSlugPath(shop),
     shopName: shop?.name ?? "",
     shopAddress: getFormattedAddress(shop?.addressDetails, shop?.address),
     name: product.name,

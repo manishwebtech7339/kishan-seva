@@ -129,7 +129,7 @@ const unitT =   useTranslations("Products.units");
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">{t("detail.latestProducts")}</h2>
               <Button asChild variant="ghost" size="sm">
-                <Link href={`/marketplace/${product.shopId}`}>{t("detail.viewMore")}</Link>
+                <Link href={`/marketplace/${product.shopSlug}`}>{t("detail.viewMore")}</Link>
               </Button>
             </div>
 
@@ -141,7 +141,7 @@ const unitT =   useTranslations("Products.units");
                     >
                       <CardContent className="space-y-3">
                         <Link
-                          href={`/marketplace/${item.shopId}/${item.id}`}
+                          href={`/marketplace/${item.shopSlug}/${item.slug}`}
                           className="block"
                         >
                           <ProductImage
@@ -154,7 +154,7 @@ const unitT =   useTranslations("Products.units");
                         <div className="space-y-1">
                           <div className="space-y-1">
                             <Link
-                              href={`/marketplace/${item.shopId}/${item.id}`}
+                              href={`/marketplace/${item.shopSlug}/${item.slug}`}
                               className="block"
                             >
                               <h3 className="line-clamp-2 text-sm font-semibold leading-tight">
@@ -175,7 +175,7 @@ const unitT =   useTranslations("Products.units");
 
                             <Button asChild size="icon-xs" variant="outline" className="shrink-0">
                               <Link
-                                href={`/marketplace/${item.shopId}/${item.id}`}
+                                href={`/marketplace/${item.shopSlug}/${item.slug}`}
                                 aria-label={t("detail.actions.openProduct")}
                               >
                                 <HugeiconsIcon icon={Eye} size={14} />
