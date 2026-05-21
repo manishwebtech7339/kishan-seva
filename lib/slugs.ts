@@ -81,11 +81,14 @@ async function resolveUniqueSlug({
     slug: buildSlugRegex(normalizedBaseSlug),
     ...(excludeId ? { _id: { $ne: excludeId } } : {}),
   };
-  const model = type === "shop" ? ShopModel : ProductModel;
-  const records = await model
-    .find(slugFilter)
-    .select({ slug: 1 })
-    .lean<Array<{ slug: string }>>();
+  const records =
+    type === "shop"
+      ? await ShopModel.find(slugFilter)
+          .select({ slug: 1 })
+          .lean<Array<{ slug: string }>>()
+      : await ProductModel.find(slugFilter)
+          .select({ slug: 1 })
+          .lean<Array<{ slug: string }>>();
 
   return pickUniqueSlug(
     normalizedBaseSlug,

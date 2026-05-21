@@ -11,6 +11,7 @@ import type {
 } from "@/lib/marketplace";
 import { getDocumentSlugPath } from "@/lib/slugs";
 import type { AddressDetails, ShopCategory } from "@/lib/types";
+import { Types } from "mongoose";
 
 type MarketplaceShopRecord = {
   _id: unknown;
@@ -245,7 +246,7 @@ export async function getMarketplaceProducts({
         id: String(product._id),
         slug: getDocumentSlugPath(product),
         shopId: product.shopId,
-        shopSlug: getDocumentSlugPath(shop),
+        shopSlug: shop?.slug ?? "",
         shopName: shop?.name ?? "",
         shopAddress: shop?.address ?? "",
         name: product.name,
