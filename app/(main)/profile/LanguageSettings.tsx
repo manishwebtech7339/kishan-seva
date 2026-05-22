@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 import { saveLocalePreference } from "./actions";
 
-const languageOptions: AppLocale[] = ["en", "hi"];
+const languageOptions: AppLocale[] = ["hi", "en"];
 
 export default function LanguageSettings() {
   const router = useRouter();

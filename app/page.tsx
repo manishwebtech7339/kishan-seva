@@ -16,6 +16,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
+import HeaderSettingsMenu from "@/components/shared/HeaderSettingsMenu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -134,6 +135,8 @@ export default async function Home() {
                 {t("nav.contact")}
               </Link>
             </nav>
+
+            <HeaderSettingsMenu showSettingsLink={false} />
 
             <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
               <Link href="/auth/phone?intent=login">{t("hero.secondaryCta")}</Link>

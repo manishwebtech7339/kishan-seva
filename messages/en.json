@@ -10,7 +10,10 @@
     "header": {
       "notifications": "Notifications",
       "settings": "Settings",
-      "installApp": "Install app"
+      "installApp": "Install app",
+      "openQuickSettings": "Open quick settings",
+      "quickSettings": "Quick settings",
+      "language": "Language"
     },
     "installPrompt": {
       "title": "Install Kisan Kalyan",
@@ -702,7 +705,7 @@
       "description": "Choose the language you want to use in Kishan Seva.",
       "englishLabel": "English",
       "englishDescription": "Use the app in English.",
-      "hindiLabel": "हिंदी",
+      "hindiLabel": "Hindi",
       "hindiDescription": "Use the app in Hindi.",
       "selected": "Selected",
       "choose": "Choose",

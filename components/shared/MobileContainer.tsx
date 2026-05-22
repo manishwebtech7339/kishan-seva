@@ -4,16 +4,13 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { Settings02Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 
+import HeaderSettingsMenu from "@/components/shared/HeaderSettingsMenu";
 import {
   InstallAppBanner,
   InstallAppButton,
 } from "@/components/shared/PwaInstall";
 import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type MobileContainerProps = {
@@ -36,7 +33,6 @@ export default function MobileContainer({
   contentClassName,
 }: MobileContainerProps) {
   const pathname = usePathname();
-  const t = useTranslations("AppShell.header");
   const showAppShell = shellRoutePrefixes.some(
     (route) => pathname === route || pathname.startsWith(`${route}/`),
   );
@@ -73,11 +69,7 @@ export default function MobileContainer({
 
             <div className="flex shrink-0 items-center gap-2">
               <InstallAppButton />
-              <Button asChild variant="ghost" size="icon-sm">
-                <Link href="/profile" aria-label={t("settings")}>
-                  <HugeiconsIcon icon={Settings02Icon} size={18} />
-                </Link>
-              </Button>
+              <HeaderSettingsMenu />
             </div>
           </div>
           <InstallAppBanner />
