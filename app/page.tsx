@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import {
   ArrowRight01Icon,
@@ -22,6 +23,49 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { checkSession } from "@/db/helper";
 import { getPostAuthRedirectPath } from "@/lib/common/auth";
+import {
+  absoluteUrl,
+  buildKeywords,
+  getOpenGraphImage,
+  getOpenGraphLocale,
+  publicRobots,
+} from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations("Metadata");
+  const title = t("landingTitle");
+  const description = t("landingDescription");
+  const ogImage = getOpenGraphImage(locale, title);
+
+  return {
+    title,
+    description,
+    keywords: buildKeywords(
+      t.raw("defaultKeywords") as string[],
+      t.raw("landingKeywords") as string[],
+    ),
+    alternates: {
+      canonical: "/",
+    },
+    robots: publicRobots,
+    openGraph: {
+      type: "website",
+      locale: getOpenGraphLocale(locale),
+      url: absoluteUrl("/"),
+      siteName: t("siteName"),
+      title,
+      description,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage.url],
+    },
+  };
+}
 
 export default async function Home() {
   const session = await checkSession();
@@ -30,10 +74,52 @@ export default async function Home() {
     redirect(await getPostAuthRedirectPath(session.user));
   }
 
+  const locale = await getLocale();
   const t = await getTranslations("AuthStart");
+  const seoT = await getTranslations("Metadata");
   const whatsappHref = `https://wa.me/917339928167?text=${encodeURIComponent(
     t("contact.prefilledMessage"),
   )}`;
+  const websiteUrl = absoluteUrl("/");
+  const marketplaceUrl = absoluteUrl("/marketplace");
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: seoT("siteName"),
+      url: websiteUrl,
+      description: seoT("landingDescription"),
+      inLanguage: locale,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${marketplaceUrl}?search={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: seoT("siteName"),
+      url: websiteUrl,
+      logo: absoluteUrl("/logo.webp"),
+      description: seoT("defaultDescription"),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: seoT("siteName"),
+      url: websiteUrl,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: locale,
+      description: seoT("landingDescription"),
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "INR",
+      },
+    },
+  ];
 
   const provideItems = [
     {
@@ -96,6 +182,12 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-[linear-gradient(180deg,rgba(242,252,236,0.9),rgba(255,255,255,1)_24%,rgba(255,249,232,0.95)_100%)] text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData),
+        }}
+      />
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link

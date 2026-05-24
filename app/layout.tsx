@@ -10,6 +10,13 @@ import { cn } from "@/lib/utils";
 import NextTopLoader from "nextjs-toploader";
 import { FirebaseProvider } from "./FirebaseProvider";
 import { Analytics } from "@vercel/analytics/next";
+import {
+  buildKeywords,
+  getOpenGraphImage,
+  getOpenGraphLocale,
+  getSiteUrl,
+  publicRobots,
+} from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -31,12 +38,38 @@ export const viewport: Viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const t = await getTranslations("Metadata");
+  const defaultTitle = t("defaultTitle");
+  const defaultDescription = t("defaultDescription");
+  const siteName = t("siteName");
+  const ogImage = getOpenGraphImage(locale, defaultTitle);
 
   return {
-    applicationName: "Kisan Kalyan",
-    title: t("title"),
-    description: t("description"),
+    metadataBase: new URL(getSiteUrl()),
+    applicationName: siteName,
+    title: {
+      default: defaultTitle,
+      template: `%s | ${siteName}`,
+    },
+    description: defaultDescription,
+    keywords: buildKeywords(t.raw("defaultKeywords") as string[]),
+    robots: publicRobots,
+    openGraph: {
+      type: "website",
+      locale: getOpenGraphLocale(locale),
+      url: "/",
+      siteName,
+      title: defaultTitle,
+      description: defaultDescription,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: defaultTitle,
+      description: defaultDescription,
+      images: [ogImage.url],
+    },
     manifest: "/site.webmanifest",
     icons: {
       icon: [
@@ -56,7 +89,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     appleWebApp: {
       capable: true,
-      title: "Kisan Kalyan",
+      title: siteName,
       statusBarStyle: "default",
     },
     other: {
