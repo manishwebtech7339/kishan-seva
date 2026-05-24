@@ -9,6 +9,7 @@ import type { AddressDetails, ShopCategory } from "@/lib/types";
 
 type ShopListRecord = {
   _id: { toString(): string };
+  slug: string;
   name: string;
   addressDetails?: AddressDetails | null;
   address?: string | null;
@@ -37,6 +38,7 @@ async function MyShopsPageContent({ userId }: { userId: string }) {
 
   const shops = shopRecords.map((shop) => ({
     id: shop._id.toString(),
+    slug: shop.slug.trim(),
     name: shop.name,
     address: getFormattedAddress(shop.addressDetails, shop.address),
     categories: shop.categories ?? [],

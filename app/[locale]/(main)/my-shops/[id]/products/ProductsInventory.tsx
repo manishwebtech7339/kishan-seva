@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   Edit01FreeIcons,
+  Eye,
   FilterAddFreeIcons,
   PlusSignIcon,
   Search01Icon,
@@ -14,6 +15,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import MobileContainer from "@/components/shared/MobileContainer";
+import PublicShareButton from "@/components/shared/PublicShareButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -27,6 +29,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 
 type InventoryShop = {
   id: string;
+  slug: string;
   name: string;
   address: string;
   categories: ShopCategory[];
@@ -105,11 +108,28 @@ export default function ProductsInventory({
     return t(`units.${unit}`);
   }
 
+  const marketplaceShopHref = `/marketplace/${shop.slug}`;
+
   return (
     <MobileContainer>
       <div className="flex flex-1 flex-col gap-4">
         <section className="space-y-3 px-1">
           <Badge variant="secondary">{shop.name}</Badge>
+          <div className="grid grid-cols-2 gap-3">
+            <Button asChild variant="outline" className="w-full">
+              <Link href={marketplaceShopHref}>
+                <HugeiconsIcon icon={Eye} size={16} />
+                {t("inventory.actions.openMarketplace")}
+              </Link>
+            </Button>
+            <PublicShareButton
+              title={shop.name}
+              text={t("inventory.share.shopText", { shop: shop.name })}
+              label={t("inventory.actions.shareShop")}
+              url={marketplaceShopHref}
+              className="w-full"
+            />
+          </div>
           {/* <div>
             <h1>{t("inventory.heading")}</h1>
             <p className="text-sm text-muted-foreground">
@@ -307,6 +327,22 @@ export default function ProductsInventory({
                           <HugeiconsIcon icon={Edit01FreeIcons} size={16} />
                         </Link>
                       </Button>
+                      <Button asChild variant="outline" size="sm">
+                        <Link href={`${marketplaceShopHref}/${product.slug}`}>
+                          <HugeiconsIcon icon={Eye} size={16} />
+                          {t("inventory.actions.openMarketplace")}
+                        </Link>
+                      </Button>
+                      <PublicShareButton
+                        title={product.name}
+                        text={t("inventory.share.productText", {
+                          product: product.name,
+                          shop: shop.name,
+                        })}
+                        label={t("inventory.actions.shareProduct")}
+                        url={`${marketplaceShopHref}/${product.slug}`}
+                        className="w-full"
+                      />
                     </div>
                   </CardContent>
                 </Card>

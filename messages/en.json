@@ -472,6 +472,9 @@
       "submit": "Save shop",
       "submitEdit": "Update shop",
       "manageProducts": "Manage products",
+      "openMarketplace": "Open market page",
+      "shareMarketplace": "Share shop",
+      "shareText": "Browse {shop} on Kisan Kalyan.",
       "delete": {
         "action": "Delete shop",
         "dialog": {
@@ -503,8 +506,11 @@
     "actions": {
       "edit": "Edit",
       "transactions": "Transactions",
-      "products": "Products"
+      "products": "Products",
+      "openMarketplace": "Open market",
+      "share": "Share"
     },
+    "shareText": "Browse {shop} on Kisan Kalyan.",
     "growth": {
       "title": "New Business?",
       "description": "Start managing your next shop in just a few taps whenever you are ready.",
@@ -568,7 +574,14 @@
       "stockLine": "{quantity} {unit} available",
       "actions": {
         "view": "View",
-        "edit": "Edit"
+        "edit": "Edit",
+        "openMarketplace": "Open market",
+        "shareShop": "Share shop",
+        "shareProduct": "Share"
+      },
+      "share": {
+        "shopText": "Browse {shop} on Kisan Kalyan.",
+        "productText": "Check {product} from {shop} on Kisan Kalyan."
       },
       "empty": {
         "title": "No products yet",
@@ -658,8 +671,11 @@
       "actions": {
         "edit": "Edit Product",
         "delete": "Delete Product",
-        "backToInventory": "Back to Inventory"
+        "backToInventory": "Back to Inventory",
+        "openMarketplace": "Open market page",
+        "shareMarketplace": "Share product"
       },
+      "shareText": "Check {product} from {shop} on Kisan Kalyan.",
       "toast": {
         "deleted": "Product deleted successfully.",
         "deleteFailed": "Unable to delete the product right now."
@@ -927,6 +943,14 @@
       "whatsapp": "WhatsApp",
       "shopMessage": "Hello, I found your number from Kisan Kalyan application for {shop}. https://kisankalyan.in",
       "productMessage": "Hello, I found your number from Kisan Kalyan application for {product} at {shop}. https://kisankalyan.in"
+    },
+    "share": {
+      "shopLabel": "Share shop",
+      "productLabel": "Share product",
+      "shopText": "Browse {shop} on Kisan Kalyan.",
+      "productText": "Check {product} from {shop} on Kisan Kalyan.",
+      "copied": "Link copied",
+      "failed": "Unable to share this link"
     },
     "detail": {
       "backToMarketplace": "Back to Marketplace",

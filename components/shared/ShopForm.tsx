@@ -11,12 +11,14 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
   Cancel01Icon,
+  Eye,
   Store04Icon,
 } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
 import AddressField from "@/components/shared/AddressField";
 import MobileContainer from "@/components/shared/MobileContainer";
+import PublicShareButton from "@/components/shared/PublicShareButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -64,6 +66,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
   const [isLoadingShop, setIsLoadingShop] = useState(isEditing);
   const [isDeletingShop, setIsDeletingShop] = useState(false);
   const [savedImageUrl, setSavedImageUrl] = useState("");
+  const [savedShopSlug, setSavedShopSlug] = useState("");
   const [objectPreviewUrl, setObjectPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -110,6 +113,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
   const shopAddressCountryCode = watch("shopAddressCountryCode");
   const shopAddressLocality = watch("shopAddressLocality");
   const shopAddressSublocality = watch("shopAddressSublocality");
+  const shopName = watch("shopName");
 
   useEffect(() => {
     return () => {
@@ -178,6 +182,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
           brandingImage: undefined,
         });
         setSavedImageUrl(data.data.shop.brandingImageUrl || "");
+        setSavedShopSlug(data.data.shop.slug || "");
       } catch (error) {
         toast.error(
           error instanceof Error ? error.message : t("common.loadFailed"),
@@ -350,6 +355,9 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
   );
 
   const previewUrl = objectPreviewUrl || savedImageUrl;
+  const marketplaceShopHref = savedShopSlug
+    ? `/marketplace/${savedShopSlug}`
+    : "";
 
   return (
     <MobileContainer>
@@ -365,6 +373,26 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
                 ? t("shop.introOnboarding")
                 : t("shop.intro")}
           </p>
+
+          {isEditing && marketplaceShopHref ? (
+            <div className="grid grid-cols-2 gap-3">
+              <Button asChild variant="outline" className="w-full">
+                <Link href={marketplaceShopHref}>
+                  <HugeiconsIcon icon={Eye} size={16} />
+                  {t("shop.openMarketplace")}
+                </Link>
+              </Button>
+              <PublicShareButton
+                title={shopName || t("shop.fields.shopName")}
+                text={t("shop.shareText", {
+                  shop: shopName || t("shop.fields.shopName"),
+                })}
+                label={t("shop.shareMarketplace")}
+                url={marketplaceShopHref}
+                className="w-full"
+              />
+            </div>
+          ) : null}
         </div>
 
         <form

@@ -9,6 +9,7 @@ import type { AddressDetails, ProductDto, ShopCategory } from "@/lib/types";
 
 type ShopRecord = {
   _id: { toString(): string };
+  slug: string;
   name: string;
   addressDetails?: AddressDetails | null;
   address?: string | null;
@@ -99,6 +100,7 @@ export default async function ProductsPage({ params }: ProductsPageProps) {
     <ProductsInventory
       shop={{
         id: shop._id.toString(),
+        slug: shop.slug.trim(),
         name: shop.name,
         address: getFormattedAddress(shop.addressDetails, shop.address),
         categories: shop.categories ?? [],

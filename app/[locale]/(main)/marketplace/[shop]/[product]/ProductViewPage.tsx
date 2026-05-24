@@ -14,6 +14,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import ProductImage from "@/components/shared/ProductImage";
 import MarketplaceContactActions from "../../MarketplaceContactActions";
+import PublicShareButton from "@/components/shared/PublicShareButton";
 
     function ProductViewPage(
     { product, latestProducts,   }: {
@@ -98,6 +99,16 @@ const unitT =   useTranslations("Products.units");
                 product: product.name,
                 shop: product.shopName,
               })}
+            />
+
+            <PublicShareButton
+              title={product.name}
+              text={t("share.productText", {
+                product: product.name,
+                shop: product.shopName,
+              })}
+              label={t("share.productLabel")}
+              className="w-full"
             />
 
             {product.description && (

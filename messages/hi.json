@@ -487,6 +487,9 @@
       "submit": "दुकान सेव करें",
       "submitEdit": "दुकान अपडेट करें",
       "manageProducts": "प्रोडक्ट संभालें",
+      "openMarketplace": "मार्केट पेज खोलें",
+      "shareMarketplace": "दुकान शेयर करें",
+      "shareText": "Kisan Kalyan पर {shop} देखें।",
       "delete": {
         "action": "दुकान हटाएं",
         "dialog": {
@@ -518,8 +521,11 @@
     "actions": {
       "edit": "बदलें",
       "transactions": "लेन-देन",
-      "products": "प्रोडक्ट"
+      "products": "प्रोडक्ट",
+      "openMarketplace": "मार्केट खोलें",
+      "share": "शेयर करें"
     },
+    "shareText": "Kisan Kalyan पर {shop} देखें।",
     "growth": {
       "title": "नया बिजनेस?",
       "description": "जब तैयार हों, कुछ टैप में अपनी अगली दुकान संभालना शुरू करें।",
@@ -583,7 +589,14 @@
       "stockLine": "{quantity} {unit} बचा है",
       "actions": {
         "view": "देखें",
-        "edit": "बदलें"
+        "edit": "बदलें",
+        "openMarketplace": "मार्केट खोलें",
+        "shareShop": "दुकान शेयर करें",
+        "shareProduct": "शेयर करें"
+      },
+      "share": {
+        "shopText": "Kisan Kalyan पर {shop} देखें।",
+        "productText": "Kisan Kalyan पर {shop} का {product} देखें।"
       },
       "empty": {
         "title": "अभी कोई प्रोडक्ट नहीं",
@@ -673,8 +686,11 @@
       "actions": {
         "edit": "प्रोडक्ट बदलें",
         "delete": "प्रोडक्ट हटाएं",
-        "backToInventory": "स्टॉक पर वापस जाएं"
+        "backToInventory": "स्टॉक पर वापस जाएं",
+        "openMarketplace": "मार्केट पेज खोलें",
+        "shareMarketplace": "प्रोडक्ट शेयर करें"
       },
+      "shareText": "Kisan Kalyan पर {shop} का {product} देखें।",
       "toast": {
         "deleted": "प्रोडक्ट हट गया।",
         "deleteFailed": "अभी प्रोडक्ट हट नहीं पा रहा है।"
@@ -942,6 +958,14 @@
       "whatsapp": "WhatsApp",
       "shopMessage": "नमस्ते, मुझे Kisan Kalyan application पर {shop} के लिए आपका नंबर मिला। https://kisankalyan.in",
       "productMessage": "नमस्ते, मुझे Kisan Kalyan application पर {shop} में {product} के लिए आपका नंबर मिला। https://kisankalyan.in"
+    },
+    "share": {
+      "shopLabel": "दुकान शेयर करें",
+      "productLabel": "प्रोडक्ट शेयर करें",
+      "shopText": "Kisan Kalyan पर {shop} देखें।",
+      "productText": "Kisan Kalyan पर {shop} का {product} देखें।",
+      "copied": "लिंक कॉपी हो गया",
+      "failed": "यह लिंक शेयर नहीं हो पाया"
     },
     "detail": {
       "backToMarketplace": "मार्केट पर वापस जाएं",

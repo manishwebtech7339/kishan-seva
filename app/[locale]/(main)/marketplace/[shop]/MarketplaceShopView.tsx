@@ -32,6 +32,7 @@ import type {
 import { type ProductUnit } from "@/lib/types";
 import ProductImage from "@/components/shared/ProductImage";
 import MarketplaceContactActions from "../MarketplaceContactActions";
+import PublicShareButton from "@/components/shared/PublicShareButton";
 
 type MarketplaceShopViewProps = {
   shop: MarketplaceShopListItem;
@@ -126,9 +127,18 @@ export default function MarketplaceShopView({
                 <Badge className="bg-secondary text-secondary-foreground">
                   {t("detail.marketplaceBadge")}
                 </Badge>
-                <Badge variant="outline" className="border-background/70 bg-background/85">
-                  {t("detail.productCount", { count: products.length })}
-                </Badge>
+                <div className="flex items-center gap-2">
+                  <Badge variant="outline" className="border-background/70 bg-background/85">
+                    {t("detail.productCount", { count: products.length })}
+                  </Badge>
+                  <PublicShareButton
+                    title={shop.name}
+                    text={t("share.shopText", { shop: shop.name })}
+                    label={t("share.shopLabel")}
+                    iconOnly
+                    className="border-background/70 bg-background/85 text-foreground hover:bg-background"
+                  />
+                </div>
               </div>
 
               <div className="absolute inset-x-4 bottom-4 space-y-1 text-background">

@@ -3,12 +3,14 @@ import { getTranslations } from "next-intl/server";
 import {
   Add01Icon,
   ArrowRight01Icon,
+  Eye,
   Location01Icon,
   Store04Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import MobileContainer from "@/components/shared/MobileContainer"; 
+import PublicShareButton from "@/components/shared/PublicShareButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,6 +20,7 @@ import { cn } from "@/lib/utils";
 
 export type MyShopItem = {
   id: string;
+  slug: string;
   name: string;
   address: string;
   categories: ShopCategory[];
@@ -83,6 +86,7 @@ export default async function MyShops({ shops }: MyShopsProps) {
             {shops.map((shop) => {
               const primaryCategory = shop.categories[0];
               const categoryBadges = shop.categories.slice(0, 3);
+              const marketplaceShopHref = `/marketplace/${shop.slug}`;
 
               return (
                 <Card
@@ -170,6 +174,19 @@ export default async function MyShops({ shops }: MyShopsProps) {
                             {t("actions.products")}
                           </Link>
                         </Button>
+                        <Button asChild variant="outline" size="sm">
+                          <Link href={marketplaceShopHref}>
+                            <HugeiconsIcon icon={Eye} size={16} />
+                            {t("actions.openMarketplace")}
+                          </Link>
+                        </Button>
+                        <PublicShareButton
+                          title={shop.name}
+                          text={t("shareText", { shop: shop.name })}
+                          label={t("actions.share")}
+                          url={marketplaceShopHref}
+                          className="w-full"
+                        />
                       </div>
                     </div>
                   </CardContent>

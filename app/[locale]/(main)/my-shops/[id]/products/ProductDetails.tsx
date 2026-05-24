@@ -8,12 +8,14 @@ import { format } from "date-fns";
 import {
   ArrowRight01Icon,
   Calendar03Icon,
+  Eye,
   Plant01Icon,
   Store04Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import MobileContainer from "@/components/shared/MobileContainer";
+import PublicShareButton from "@/components/shared/PublicShareButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -27,6 +29,7 @@ import { getProductStockState } from "./productUtils";
 
 type DetailShop = {
   id: string;
+  slug: string;
   name: string;
   address: string;
   categories: ShopCategory[];
@@ -125,6 +128,7 @@ export default function ProductDetails({
       value: field.value,
     })),
   ];
+  const marketplaceProductHref = `/marketplace/${shop.slug}/${product.slug}`;
 
   return (
     <MobileContainer>
@@ -291,6 +295,24 @@ export default function ProductDetails({
                     <HugeiconsIcon icon={ArrowRight01Icon} size={16} />
                   </Link>
                 </Button>
+
+                <Button asChild variant="secondary" className="w-full">
+                  <Link href={marketplaceProductHref}>
+                    <HugeiconsIcon icon={Eye} size={16} />
+                    {t("detail.actions.openMarketplace")}
+                  </Link>
+                </Button>
+
+                <PublicShareButton
+                  title={product.name}
+                  text={t("detail.shareText", {
+                    product: product.name,
+                    shop: shop.name,
+                  })}
+                  label={t("detail.actions.shareMarketplace")}
+                  url={marketplaceProductHref}
+                  className="w-full"
+                />
 
                 <DeleteProductButton shopId={shop.id} productId={product.id} />
 
