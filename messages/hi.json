@@ -138,7 +138,10 @@
     "header": {
       "notifications": "नोटिफिकेशन",
       "settings": "सेटिंग्स",
-      "installApp": "ऐप इंस्टॉल करें"
+      "installApp": "ऐप इंस्टॉल करें",
+      "openQuickSettings": "सेटिंग्स खोलें",
+"quickSettings": "सेटिंग्स",
+"language": "भाषा"
     },
     "installPrompt": {
       "title": "Kisan Kalyan इंस्टॉल करें",
