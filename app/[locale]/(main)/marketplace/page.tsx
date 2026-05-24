@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import Marketplace from "@/app/(main)/marketplace/Marketplace";
-import MarketplaceFilters from "@/app/(main)/marketplace/MarketplaceFilters";
+import Marketplace from "@/app/[locale]/(main)/marketplace/Marketplace";
+import MarketplaceFilters from "@/app/[locale]/(main)/marketplace/MarketplaceFilters";
 import MobileContainer from "@/components/shared/MobileContainer";
 import { dbConnect } from "@/db";
 import {
@@ -14,13 +14,15 @@ import {
   parseMarketplacePageSearchParams,
 } from "@/lib/marketplace";
 import {
-  absoluteUrl,
   buildKeywords,
+  getLocalizedAlternates,
   getOpenGraphImage,
   getOpenGraphLocale,
+  localizedUrl,
   nonCanonicalRobots,
   publicRobots,
 } from "@/lib/seo";
+import type { AppLocale } from "@/lib/i18n/config";
 
 export async function generateMetadata({
   searchParams,
@@ -53,13 +55,13 @@ export async function generateMetadata({
       query ? [query] : [],
     ),
     alternates: {
-      canonical: "/marketplace",
+      ...getLocalizedAlternates("/marketplace", locale),
     },
     robots: hasNonCanonicalFilters ? nonCanonicalRobots : publicRobots,
     openGraph: {
       type: "website",
       locale: getOpenGraphLocale(locale),
-      url: absoluteUrl("/marketplace"),
+      url: localizedUrl("/marketplace", locale as AppLocale),
       siteName: t("siteName"),
       title,
       description,
@@ -89,6 +91,7 @@ async function MarketplacePageContent({
 }) {
   const params = parseMarketplacePageSearchParams(await searchParams);
   const locale = await getLocale();
+  const appLocale = locale as AppLocale;
   const t = await getTranslations("Marketplace");
   const seoT = await getTranslations("Metadata");
   const isCanonicalMarketplacePage =
@@ -121,8 +124,8 @@ async function MarketplacePageContent({
       ? seoT("marketplaceSearchDescription", { query: params.search.trim() })
       : seoT("marketplaceDescription"),
     url: isCanonicalMarketplacePage
-      ? absoluteUrl("/marketplace")
-      : `${absoluteUrl("/marketplace")}?${new URLSearchParams({
+      ? localizedUrl("/marketplace", appLocale)
+      : `${localizedUrl("/marketplace", appLocale)}?${new URLSearchParams({
           tab: params.tab,
           ...(params.search.trim() ? { search: params.search.trim() } : {}),
         }).toString()}`,
@@ -136,21 +139,22 @@ async function MarketplacePageContent({
           ? shops.items.map((shop, index) => ({
               "@type": "ListItem",
               position: index + 1,
-              url: absoluteUrl(`/marketplace/${shop.slug}`),
+              url: localizedUrl(`/marketplace/${shop.slug}`, appLocale),
               name: shop.name,
             }))
           : products.items.map((product, index) => ({
               "@type": "ListItem",
               position: index + 1,
-              url: absoluteUrl(
+              url: localizedUrl(
                 `/marketplace/${product.shopSlug}/${product.slug}`,
+                appLocale,
               ),
               name: product.name,
             })),
     },
     potentialAction: {
       "@type": "SearchAction",
-      target: `${absoluteUrl("/marketplace")}?search={search_term_string}`,
+      target: `${localizedUrl("/marketplace", appLocale)}?search={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };

@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 
 import { dbConnect } from "@/db";
 import { ProductModel, ShopModel } from "@/db/schemas";
-import { absoluteUrl } from "@/lib/seo";
+import { APP_LOCALES } from "@/lib/i18n/config";
+import { localizedUrl } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -22,46 +23,47 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     shops.map((shop) => [String(shop._id), shop.slug.trim()] as const),
   );
 
-  const staticPages: MetadataRoute.Sitemap = [
+  const staticPages: MetadataRoute.Sitemap = APP_LOCALES.flatMap((locale) => [
     {
-      url: absoluteUrl("/"),
+      url: localizedUrl("/", locale),
       lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
+      changeFrequency: "weekly" as const,
+      priority: locale === "hi" ? 1 : 0.95,
     },
     {
-      url: absoluteUrl("/marketplace"),
+      url: localizedUrl("/marketplace", locale),
       lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
+      changeFrequency: "daily" as const,
+      priority: locale === "hi" ? 0.9 : 0.85,
     },
-  ];
+  ]);
 
   const shopPages: MetadataRoute.Sitemap = shops
     .filter((shop) => shop.slug?.trim())
-    .map((shop) => ({
-      url: absoluteUrl(`/marketplace/${shop.slug.trim()}`),
-      lastModified: shop.updatedAt ?? new Date(),
-      changeFrequency: "daily" as const,
-      priority: 0.8,
-    }));
+    .flatMap((shop) =>
+      APP_LOCALES.map((locale) => ({
+        url: localizedUrl(`/marketplace/${shop.slug.trim()}`, locale),
+        lastModified: shop.updatedAt ?? new Date(),
+        changeFrequency: "daily" as const,
+        priority: locale === "hi" ? 0.8 : 0.75,
+      })),
+    );
 
   const productPages = products
-    .map((product): MetadataRoute.Sitemap[number] | null => {
+    .flatMap((product): MetadataRoute.Sitemap => {
       const shopSlug = shopSlugById.get(product.shopId);
 
       if (!shopSlug || !product.slug?.trim()) {
-        return null;
+        return [];
       }
 
-      return {
-        url: absoluteUrl(`/marketplace/${shopSlug}/${product.slug.trim()}`),
+      return APP_LOCALES.map((locale) => ({
+        url: localizedUrl(`/marketplace/${shopSlug}/${product.slug.trim()}`, locale),
         lastModified: product.updatedAt ?? new Date(),
         changeFrequency: "daily" as const,
-        priority: 0.7,
-      };
-    })
-    .filter((entry): entry is MetadataRoute.Sitemap[number] => Boolean(entry));
+        priority: locale === "hi" ? 0.7 : 0.65,
+      }));
+    });
 
   return [...staticPages, ...shopPages, ...productPages];
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { CheckmarkCircle02Icon, Globe02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -9,7 +9,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import type { AppLocale } from "@/lib/i18n/config";
+import { localizePathname, type AppLocale } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 
 import { saveLocalePreference } from "./actions";
@@ -18,6 +18,7 @@ const languageOptions: AppLocale[] = ["hi", "en"];
 
 export default function LanguageSettings() {
   const router = useRouter();
+  const pathname = usePathname();
   const locale = useLocale() as AppLocale;
   const t = useTranslations("Profile");
   const [isPending, startTransition] = useTransition();
@@ -31,6 +32,7 @@ export default function LanguageSettings() {
       try {
         await saveLocalePreference(nextLocale);
         toast.success(t("language.updated"));
+        router.replace(localizePathname(pathname, nextLocale));
         router.refresh();
       } catch {
         toast.error(t("language.updateFailed"));

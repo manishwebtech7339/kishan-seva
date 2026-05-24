@@ -7,15 +7,17 @@ import {
   getMarketplaceProductDetailsBySlug,
 } from "@/lib/marketplace.server";
 import {
-  absoluteUrl,
   buildKeywords,
   cleanDescription,
+  getLocalizedAlternates,
   getLocalizedOgImagePath,
   getOpenGraphLocale,
+  localizedUrl,
   privateRobots,
   publicRobots,
   resolveSeoImageUrl,
 } from "@/lib/seo";
+import type { AppLocale } from "@/lib/i18n/config";
 import ProductViewPage from "./ProductViewPage";
 
 export async function generateMetadata({
@@ -52,9 +54,8 @@ export async function generateMetadata({
             productName: product.name,
           }),
   );
-  const productUrl = absoluteUrl(
-    `/marketplace/${product.shopSlug}/${product.slug}`,
-  );
+  const productPath = `/marketplace/${product.shopSlug}/${product.slug}`;
+  const productUrl = localizedUrl(productPath, locale as AppLocale);
   const primaryImage = resolveSeoImageUrl(
     product.images[0] ?? product.image,
     getLocalizedOgImagePath(locale),
@@ -69,7 +70,7 @@ export async function generateMetadata({
       [product.name, product.category, product.shopName],
     ),
     alternates: {
-      canonical: `/marketplace/${product.shopSlug}/${product.slug}`,
+      ...getLocalizedAlternates(productPath, locale),
     },
     robots: publicRobots,
     openGraph: {
@@ -103,6 +104,7 @@ export default async function MarketplaceProductPage({
   params: Promise<{ shop: string; product: string }>;
 }) {
   const locale = await getLocale();
+  const appLocale = locale as AppLocale;
   const t = await getTranslations("Metadata");
   const { shop: shopSlug, product: productSlug } = await params;
 
@@ -129,10 +131,11 @@ export default async function MarketplaceProductPage({
             productName: product.name,
           }),
   );
-  const productUrl = absoluteUrl(
+  const productUrl = localizedUrl(
     `/marketplace/${product.shopSlug}/${product.slug}`,
+    appLocale,
   );
-  const shopUrl = absoluteUrl(`/marketplace/${product.shopSlug}`);
+  const shopUrl = localizedUrl(`/marketplace/${product.shopSlug}`, appLocale);
   const imageUrls =
     product.images.length > 0
       ? product.images.map((image) =>
@@ -188,13 +191,13 @@ export default async function MarketplaceProductPage({
           "@type": "ListItem",
           position: 1,
           name: t("siteName"),
-          item: absoluteUrl("/"),
+          item: localizedUrl("/", appLocale),
         },
         {
           "@type": "ListItem",
           position: 2,
           name: t("marketplaceTitle"),
-          item: absoluteUrl("/marketplace"),
+          item: localizedUrl("/marketplace", appLocale),
         },
         {
           "@type": "ListItem",

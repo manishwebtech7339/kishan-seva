@@ -8,16 +8,18 @@ import {
   getMarketplaceShopBySlug,
 } from "@/lib/marketplace.server";
 import {
-  absoluteUrl,
   buildKeywords,
   cleanDescription,
   formatSeoLabel,
+  getLocalizedAlternates,
   getLocalizedOgImagePath,
   getOpenGraphLocale,
+  localizedUrl,
   privateRobots,
   publicRobots,
   resolveSeoImageUrl,
 } from "@/lib/seo";
+import type { AppLocale } from "@/lib/i18n/config";
 
 import MarketplaceShopView from "./MarketplaceShopView";
 
@@ -57,7 +59,8 @@ export async function generateMetadata({
         )
       : t("shopDescriptionFallback", { shopName: shop.name }),
   );
-  const shopUrl = absoluteUrl(`/marketplace/${shop.slug}`);
+  const shopPath = `/marketplace/${shop.slug}`;
+  const shopUrl = localizedUrl(shopPath, locale as AppLocale);
   const imageUrl = resolveSeoImageUrl(
     shop.image,
     getLocalizedOgImagePath(locale),
@@ -72,7 +75,7 @@ export async function generateMetadata({
       [shop.name, ...categoryLabels],
     ),
     alternates: {
-      canonical: `/marketplace/${shop.slug}`,
+      ...getLocalizedAlternates(shopPath, locale),
     },
     robots: publicRobots,
     openGraph: {
@@ -106,6 +109,7 @@ export default async function MarketplaceShopPage({
   params: Promise<{ shop: string }>;
 }) {
   const locale = await getLocale();
+  const appLocale = locale as AppLocale;
   const t = await getTranslations("Metadata");
   const { shop: shopSlug } = await params;
 
@@ -135,7 +139,7 @@ export default async function MarketplaceShopPage({
         )
       : t("shopDescriptionFallback", { shopName: shop.name }),
   );
-  const shopUrl = absoluteUrl(`/marketplace/${shop.slug}`);
+  const shopUrl = localizedUrl(`/marketplace/${shop.slug}`, appLocale);
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -159,13 +163,13 @@ export default async function MarketplaceShopPage({
           "@type": "ListItem",
           position: 1,
           name: t("siteName"),
-          item: absoluteUrl("/"),
+          item: localizedUrl("/", appLocale),
         },
         {
           "@type": "ListItem",
           position: 2,
           name: t("marketplaceTitle"),
-          item: absoluteUrl("/marketplace"),
+          item: localizedUrl("/marketplace", appLocale),
         },
         {
           "@type": "ListItem",
@@ -183,7 +187,7 @@ export default async function MarketplaceShopPage({
       itemListElement: products.map((product, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        url: absoluteUrl(`/marketplace/${shop.slug}/${product.slug}`),
+        url: localizedUrl(`/marketplace/${shop.slug}/${product.slug}`, appLocale),
         name: product.name,
       })),
     },

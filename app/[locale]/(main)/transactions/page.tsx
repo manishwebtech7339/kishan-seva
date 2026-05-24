@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import Transactions from "@/app/(main)/transactions/Transactions";
+import Transactions from "@/app/[locale]/(main)/transactions/Transactions";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ShopModel, TransactionModel } from "@/db/schemas";

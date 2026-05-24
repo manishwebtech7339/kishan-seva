@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 
+import {
+  APP_LOCALES,
+  localizePathname,
+  type AppLocale,
+} from "@/lib/i18n/config";
 
 function normalizeUrl(value?: string | null) {
   const trimmedValue = value?.trim();
@@ -16,17 +21,47 @@ function normalizeUrl(value?: string | null) {
 }
 
 export function getSiteUrl() {
-
-
-return normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) || normalizeUrl(process.env.BETTER_AUTH_URL!) || "https://kisankalyan.in";
- 
-   
+  return (
+    normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) ||
+    normalizeUrl(process.env.BETTER_AUTH_URL!) ||
+    "https://kisankalyan.in"
+  );
 }
 
 export function absoluteUrl(path = "/") {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
 
   return new URL(normalizedPath, getSiteUrl()).toString();
+}
+
+export function localizedUrl(path: string, locale: AppLocale) {
+  return absoluteUrl(localizePathname(path, locale));
+}
+
+export function getLanguageAlternates(path: string) {
+  const languages = Object.fromEntries(
+    APP_LOCALES.map((locale) => [
+      locale,
+      localizedUrl(path, locale),
+    ]),
+  ) as Record<AppLocale, string>;
+
+  return {
+    canonical: localizedUrl(path, "hi"),
+    languages: {
+      ...languages,
+      "x-default": localizedUrl(path, "hi"),
+    },
+  };
+}
+
+export function getLocalizedAlternates(path: string, locale: string) {
+  const appLocale = locale === "en" ? "en" : "hi";
+
+  return {
+    canonical: localizedUrl(path, appLocale),
+    languages: getLanguageAlternates(path).languages,
+  };
 }
 
 export function resolveSeoImageUrl(

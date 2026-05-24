@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Home09Icon,
   Plant01Icon,
@@ -13,6 +13,11 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import { cn } from "@/lib/utils";
+import {
+  localizePathname,
+  stripLocalePrefix,
+  type AppLocale,
+} from "@/lib/i18n/config";
 
 type BottomNavKey =
   | "home"
@@ -74,6 +79,8 @@ export default function MobileBottomNavbar({
   className,
 }: MobileBottomNavbarProps) {
   const pathname = usePathname();
+  const locale = useLocale() as AppLocale;
+  const pathnameWithoutLocale = stripLocalePrefix(pathname);
   const t = useTranslations("AppShell.bottomNav");
 
   return (
@@ -88,7 +95,11 @@ export default function MobileBottomNavbar({
         {items.map((item) => {
           const meta = navMeta[item.key];
           const href = item.href ?? "#";
-          const isActive = !item.disabled && meta.isActive(pathname);
+          const localizedHref = item.href
+            ? localizePathname(item.href, locale)
+            : href;
+          const isActive =
+            !item.disabled && meta.isActive(pathnameWithoutLocale);
           const content = (
             <>
               <HugeiconsIcon icon={meta.icon} size={18} />
@@ -100,7 +111,7 @@ export default function MobileBottomNavbar({
             <li key={item.key}>
                
                 <Link
-                  href={href}
+                  href={localizedHref}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "flex min-h-12 flex-col items-center justify-center gap-1 rounded-full px-1.5 text-[10px] font-semibold leading-none transition-colors",

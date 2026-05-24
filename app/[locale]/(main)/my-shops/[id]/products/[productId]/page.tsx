@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 
-import ProductDetails from "@/app/(main)/my-shops/[id]/products/ProductDetails";
+import ProductDetails from "@/app/[locale]/(main)/my-shops/[id]/products/ProductDetails";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ProductModel, ShopModel } from "@/db/schemas";

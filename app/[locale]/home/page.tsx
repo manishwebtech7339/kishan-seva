@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import Home, { type HomeTransactionItem } from "@/app/home/Home";
+import Home, { type HomeTransactionItem } from "@/app/[locale]/home/Home";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ShopModel, TransactionModel } from "@/db/schemas";

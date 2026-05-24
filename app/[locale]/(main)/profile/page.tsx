@@ -2,8 +2,8 @@ import packageJson from "@/package.json";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 
-import ProfileDetailsForm from "@/app/(main)/profile/ProfileDetailsForm";
-import ProfileSettingsView from "@/app/(main)/profile/ProfileSettingsView";
+import ProfileDetailsForm from "@/app/[locale]/(main)/profile/ProfileDetailsForm";
+import ProfileSettingsView from "@/app/[locale]/(main)/profile/ProfileSettingsView";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ShopModel } from "@/db/schemas";

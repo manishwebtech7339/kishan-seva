@@ -7,14 +7,24 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/marketplace", "/marketplace/*"],
+        allow: ["/", "/hi", "/en", "/hi/marketplace", "/en/marketplace", "/hi/marketplace/*", "/en/marketplace/*"],
         disallow: [
           "/api/",
           "/auth/",
+          "/hi/auth/",
+          "/en/auth/",
           "/home",
+          "/hi/home",
+          "/en/home",
           "/my-shops/",
+          "/hi/my-shops/",
+          "/en/my-shops/",
           "/profile/",
+          "/hi/profile/",
+          "/en/profile/",
           "/transactions/",
+          "/hi/transactions/",
+          "/en/transactions/",
         ],
       },
     ],
@@ -22,4 +32,3 @@ export default function robots(): MetadataRoute.Robots {
     host: getSiteUrl(),
   };
 }
-

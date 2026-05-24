@@ -26,10 +26,13 @@ import { getPostAuthRedirectPath } from "@/lib/common/auth";
 import {
   absoluteUrl,
   buildKeywords,
+  getLocalizedAlternates,
   getOpenGraphImage,
   getOpenGraphLocale,
+  localizedUrl,
   publicRobots,
 } from "@/lib/seo";
+import { localizePathname, type AppLocale } from "@/lib/i18n/config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -46,13 +49,13 @@ export async function generateMetadata(): Promise<Metadata> {
       t.raw("landingKeywords") as string[],
     ),
     alternates: {
-      canonical: "/",
+      ...getLocalizedAlternates("/", locale),
     },
     robots: publicRobots,
     openGraph: {
       type: "website",
       locale: getOpenGraphLocale(locale),
-      url: absoluteUrl("/"),
+      url: localizedUrl("/", locale as AppLocale),
       siteName: t("siteName"),
       title,
       description,
@@ -80,8 +83,9 @@ export default async function Home() {
   const whatsappHref = `https://wa.me/917339928167?text=${encodeURIComponent(
     t("contact.prefilledMessage"),
   )}`;
-  const websiteUrl = absoluteUrl("/");
-  const marketplaceUrl = absoluteUrl("/marketplace");
+  const appLocale = locale as AppLocale;
+  const websiteUrl = localizedUrl("/", appLocale);
+  const marketplaceUrl = localizedUrl("/marketplace", appLocale);
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -191,7 +195,7 @@ export default async function Home() {
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link
-            href="/"
+            href={localizePathname("/", appLocale)}
             aria-label="Kisan Kalyan"
             className="flex min-w-0 items-center gap-3"
           >
@@ -231,11 +235,11 @@ export default async function Home() {
             <HeaderSettingsMenu showSettingsLink={false} />
 
             <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
-              <Link href="/auth/phone?intent=login">{t("hero.secondaryCta")}</Link>
+              <Link href={`${localizePathname("/auth/phone", appLocale)}?intent=login`}>{t("hero.secondaryCta")}</Link>
             </Button>
 
             <Button asChild size="sm">
-              <Link href="/auth/phone">{t("nav.start")}</Link>
+              <Link href={localizePathname("/auth/phone", appLocale)}>{t("nav.start")}</Link>
             </Button>
           </div>
         </div>
@@ -265,7 +269,7 @@ export default async function Home() {
 
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button asChild className="h-12 px-6 text-sm font-semibold">
-                <Link href="/auth/phone">
+                <Link href={localizePathname("/auth/phone", appLocale)}>
                   {t("hero.primaryCta")}
                   <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
                 </Link>
@@ -276,7 +280,7 @@ export default async function Home() {
                 variant="outline"
                 className="h-12 px-6 text-sm font-semibold"
               >
-                <Link href="/auth/phone?intent=login">{t("hero.secondaryCta")}</Link>
+                <Link href={`${localizePathname("/auth/phone", appLocale)}?intent=login`}>{t("hero.secondaryCta")}</Link>
               </Button>
             </div>
 

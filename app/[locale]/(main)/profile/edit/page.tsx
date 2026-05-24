@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import ProfileDetailsForm from "@/app/(main)/profile/ProfileDetailsForm";
+import ProfileDetailsForm from "@/app/[locale]/(main)/profile/ProfileDetailsForm";
 import { checkSession } from "@/db/helper";
 import { isUserProfileComplete } from "@/lib/common/auth";
 

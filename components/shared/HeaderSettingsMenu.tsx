@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Globe02Icon, Settings02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
 
-import { saveLocalePreference } from "@/app/(main)/profile/actions";
+import { saveLocalePreference } from "@/app/[locale]/(main)/profile/actions";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,7 +20,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
+import {
+  isAppLocale,
+  localizePathname,
+  type AppLocale,
+} from "@/lib/i18n/config";
 
 const languageOptions: AppLocale[] = ["hi", "en"];
 
@@ -32,6 +36,7 @@ export default function HeaderSettingsMenu({
   showSettingsLink = true,
 }: HeaderSettingsMenuProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const locale = useLocale() as AppLocale;
   const t = useTranslations("AppShell.header");
   const profileT = useTranslations("Profile");
@@ -46,6 +51,7 @@ export default function HeaderSettingsMenu({
       try {
         await saveLocalePreference(nextLocale);
         toast.success(profileT("language.updated"));
+        router.replace(localizePathname(pathname, nextLocale));
         router.refresh();
       } catch {
         toast.error(profileT("language.updateFailed"));
@@ -104,7 +110,7 @@ export default function HeaderSettingsMenu({
             <DropdownMenuSeparator />
 
             <DropdownMenuItem asChild>
-              <Link href="/profile">
+              <Link href={localizePathname("/profile", locale)}>
                 <HugeiconsIcon icon={Settings02Icon} size={16} />
                 {t("settings")}
               </Link>

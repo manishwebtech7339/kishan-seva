@@ -18,7 +18,7 @@ import {
 } from "firebase/auth";
 import { toast } from "sonner";
 
-import OtpVerifyDialog from "@/app/(main)/auth/OtpVerifyDialog";
+import OtpVerifyDialog from "@/app/[locale]/(main)/auth/OtpVerifyDialog";
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

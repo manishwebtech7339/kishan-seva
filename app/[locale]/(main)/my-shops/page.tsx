@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import MyShops from "@/app/(main)/my-shops/MyShops";
+import MyShops from "@/app/[locale]/(main)/my-shops/MyShops";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ShopModel } from "@/db/schemas";
