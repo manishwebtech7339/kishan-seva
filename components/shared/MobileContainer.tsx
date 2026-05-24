@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
 
 import HeaderSettingsMenu from "@/components/shared/HeaderSettingsMenu";
 import {
@@ -11,6 +12,11 @@ import {
   InstallAppButton,
 } from "@/components/shared/PwaInstall";
 import MobileBottomNavbar from "@/components/shared/MobileBottomNavbar";
+import {
+  localizePathname,
+  stripLocalePrefix,
+  type AppLocale,
+} from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 
 type MobileContainerProps = {
@@ -33,8 +39,12 @@ export default function MobileContainer({
   contentClassName,
 }: MobileContainerProps) {
   const pathname = usePathname();
+  const locale = useLocale() as AppLocale;
+  const pathnameWithoutLocale = stripLocalePrefix(pathname);
   const showAppShell = shellRoutePrefixes.some(
-    (route) => pathname === route || pathname.startsWith(`${route}/`),
+    (route) =>
+      pathnameWithoutLocale === route ||
+      pathnameWithoutLocale.startsWith(`${route}/`),
   );
 
   return (
@@ -48,7 +58,7 @@ export default function MobileContainer({
         <header className="overflow-hidden bg-background shadow-sm">
           <div className="flex items-center gap-2 px-2 py-2 pr-4">
             <Link
-              href="/home"
+              href={localizePathname("/home", locale)}
               aria-label="Kisan Kalyan"
               className="flex min-w-0 flex-1 items-center gap-3"
             >

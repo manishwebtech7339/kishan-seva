@@ -16,13 +16,16 @@ import {
   readNotificationPermissionStatus,
   subscribeToNotificationPermissionStatus,
 } from "@/lib/notificationPermission";
+import { stripLocalePrefix } from "@/lib/i18n/config";
 
 type NotificationBootstrapProps = {
   webPushKey: string;
 };
 
 function isPublicRoute(pathname: string) {
-  return pathname === "/" || pathname.startsWith("/auth");
+  const pathnameWithoutLocale = stripLocalePrefix(pathname);
+
+  return pathnameWithoutLocale === "/" || pathnameWithoutLocale.startsWith("/auth");
 }
 
 export default function NotificationBootstrap({
