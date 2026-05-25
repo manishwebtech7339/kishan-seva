@@ -368,6 +368,16 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
                   )}
                 />
 
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-base font-semibold">
+                    {t("reference.title")}
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    {t("reference.description")}
+                  </p>
+                </div>
+
                 <Controller
                   name="referenceName"
                   control={control}
@@ -386,31 +396,31 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
                     </Field>
                   )}
                 />
-          
 
-              <Controller
-                name="referencePhone"
-                control={control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel>{t("fields.referencePhone")}</FieldLabel>
-                    <FieldContent>
-                      <InputGroup>
-                        <InputGroupAddon>+91</InputGroupAddon>
-                        <InputGroupInput
-                          {...field}
-                          inputMode="numeric"
-                          maxLength={10}
-                          placeholder={t("placeholders.referencePhone")}
-                        />
-                      </InputGroup>
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </FieldContent>
-                  </Field>
-                )}
-              />
+                <Controller
+                  name="referencePhone"
+                  control={control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel>{t("fields.referencePhone")}</FieldLabel>
+                      <FieldContent>
+                        <InputGroup>
+                          <InputGroupAddon>+91</InputGroupAddon>
+                          <InputGroupInput
+                            {...field}
+                            inputMode="numeric"
+                            maxLength={10}
+                            placeholder={t("placeholders.referencePhone")}
+                          />
+                        </InputGroup>
+                        {fieldState.invalid && (
+                          <FieldError errors={[fieldState.error]} />
+                        )}
+                      </FieldContent>
+                    </Field>
+                  )}
+                />
+              </section>
 
               <Button type="submit" disabled={isSubmitting} className="w-full">
                 <HugeiconsIcon icon={CheckCircle} className="ml-2" />

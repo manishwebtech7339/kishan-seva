@@ -730,6 +730,10 @@
       "referencePhone": "9100000000",
       "note": "Describe what this transaction was for..."
     },
+    "reference": {
+      "title": "Supplier or customer details",
+      "description": "Add who this transaction was with and their phone number if needed."
+    },
     "emptyShop": {
       "title": "Add a shop first",
       "description": "Shop transactions need one saved shop under your account.",
