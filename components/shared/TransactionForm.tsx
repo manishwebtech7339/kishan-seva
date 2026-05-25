@@ -40,7 +40,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
 import {
   createTransactionSchema,
   type TransactionFormValues,
@@ -304,6 +303,22 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
               />
 
               <Controller
+                name="note"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel>{t("fields.note")}</FieldLabel>
+                    <FieldContent>
+                      <Input {...field} placeholder={t("placeholders.note")} />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </FieldContent>
+                  </Field>
+                )}
+              />
+
+              <Controller
                 name="category"
                 control={control}
                 render={({ field, fieldState }) => (
@@ -389,22 +404,6 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
                           placeholder={t("placeholders.referencePhone")}
                         />
                       </InputGroup>
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </FieldContent>
-                  </Field>
-                )}
-              />
-
-              <Controller
-                name="note"
-                control={control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel>{t("fields.note")}</FieldLabel>
-                    <FieldContent>
-                      <Textarea {...field} placeholder={t("placeholders.note")} />
                       {fieldState.invalid && (
                         <FieldError errors={[fieldState.error]} />
                       )}

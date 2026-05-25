@@ -728,7 +728,7 @@
       "amount": "0.00",
       "referenceName": "Supplier or customer name",
       "referencePhone": "9100000000",
-      "note": "Describe the transaction..."
+      "note": "Describe what this transaction was for..."
     },
     "emptyShop": {
       "title": "Add a shop first",
