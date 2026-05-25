@@ -1,9 +1,14 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 
-import Transactions from "@/app/[locale]/(main)/transactions/Transactions";
-import { dbConnect } from "@/db";
+import TransactionsHistorySection from "@/app/[locale]/(main)/transactions/components/TransactionsHistorySection";
+import {
+  TransactionsHistorySkeleton,
+  TransactionsSummarySkeleton,
+} from "@/app/[locale]/(main)/transactions/components/TransactionsSectionSkeletons";
+import TransactionsShell from "@/app/[locale]/(main)/transactions/components/TransactionsShell";
+import TransactionsSummarySection from "@/app/[locale]/(main)/transactions/components/TransactionsSummarySection";
 import { checkSession } from "@/db/helper";
-import { ShopModel, TransactionModel } from "@/db/schemas";
 
 export default async function TransactionsPage() {
   const session = await checkSession();
@@ -16,47 +21,15 @@ export default async function TransactionsPage() {
 }
 
 async function TransactionsPageContent({ userId }: { userId: string }) {
-  await dbConnect();
-
-  const [shops, transactions] = await Promise.all([
-    ShopModel.find({
-      ownerId: userId,
-    })
-      .sort({ name: 1, createdAt: -1 })
-      .select({ name: 1 })
-      .lean(),
-    TransactionModel.find({
-      userId,
-    })
-      .sort({ date: -1, createdAt: -1 })
-      .lean(),
-  ]);
-
-  const shopNameById = new Map(
-    shops.map((shop) => [String(shop._id), shop.name] as const),
-  );
-
   return (
-    <Transactions
-      shops={shops.map((shop) => ({
-        id: String(shop._id),
-        name: shop.name,
-      }))}
-      transactions={transactions.map((transaction) => ({
-        id: String(transaction._id),
-        amount: transaction.amount,
-        category: transaction.category,
-        type: transaction.type,
-        scope: transaction.scope,
-        date: transaction.date.toISOString(),
-        note: transaction.note ?? null,
-        shopId: transaction.shopId ?? null,
-        shopName: transaction.shopId
-          ? (shopNameById.get(transaction.shopId) ?? null)
-          : null,
-        referenceName: transaction.reference?.name ?? null,
-        referencePhone: transaction.reference?.phone ?? null,
-      }))}
-    />
+    <TransactionsShell>
+      <Suspense fallback={<TransactionsSummarySkeleton />}>
+        <TransactionsSummarySection userId={userId} />
+      </Suspense>
+
+      <Suspense fallback={<TransactionsHistorySkeleton />}>
+        <TransactionsHistorySection userId={userId} />
+      </Suspense>
+    </TransactionsShell>
   );
 }

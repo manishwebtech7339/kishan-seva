@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
-import { format, isSameDay, isSameMonth, startOfDay, subDays } from "date-fns";
+import { format, isSameDay, startOfDay, subDays } from "date-fns";
 import type { DateRange } from "react-day-picker";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -20,7 +20,6 @@ import {
   UserIcon,
 } from "@hugeicons/core-free-icons";
 
-import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -232,26 +231,6 @@ export default function TransactionsHistoryView({
     });
   }, [t, transactions]);
 
-  const monthlySummary = useMemo(() => {
-    const now = new Date();
-    let income = 0;
-    let expense = 0;
-
-    decoratedTransactions.forEach((transaction) => {
-      if (!isSameMonth(transaction.parsedDate, now)) {
-        return;
-      }
-
-      if (transaction.type === "income") {
-        income += transaction.amount;
-      } else {
-        expense += transaction.amount;
-      }
-    });
-
-    return { income, expense };
-  }, [decoratedTransactions]);
-
   const filteredTransactions = useMemo(() => {
     const normalizedQuery = normalizeSearchValue(deferredSearch);
 
@@ -336,8 +315,8 @@ export default function TransactionsHistoryView({
   }
 
   return (
-    <MobileContainer>
-      <div className="flex flex-1 flex-col gap-4">
+    <>
+      <div className="flex flex-col gap-4">
          
 
   <InputGroup>
@@ -354,27 +333,6 @@ export default function TransactionsHistoryView({
           />
       </InputGroupAddon> 
     </InputGroup>
-
-
-        <div className="grid grid-cols-2 gap-3">
-          <section className="rounded-[1.15rem] bg-primary px-4 py-4 text-primary-foreground">
-            <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-primary-foreground/70">
-              {t("history.monthlyIncome")}
-            </p>
-            <p className="mt-2 text-2xl leading-none font-bold">
-              {formatCurrency({ amount: monthlySummary.income })}
-            </p>
-          </section>
-
-          <section className="rounded-[1.15rem] bg-secondary px-4 py-4 text-secondary-foreground">
-            <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-secondary-foreground/75">
-              {t("history.monthlyExpense")}
-            </p>
-            <p className="mt-2 text-2xl leading-none font-bold">
-              {formatCurrency({ amount: monthlySummary.expense })}
-            </p>
-          </section>
-        </div>
 
         <div className="flex overflow-auto gap-2 px-2">
           <Popover>
@@ -623,7 +581,7 @@ export default function TransactionsHistoryView({
         transaction={selectedTransaction}
         onOpenChange={handleDetailsOpenChange}
       />
-    </MobileContainer>
+    </>
   );
 }
 
