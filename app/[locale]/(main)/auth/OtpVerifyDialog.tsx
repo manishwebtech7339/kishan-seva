@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -36,10 +36,28 @@ type OtpVerifyDialogProps = {
   onVerified: (otp: string) => Promise<void>;
 };
 
+type WebOtpCredential = Credential & {
+  code?: string;
+};
+
+type WebOtpCredentialRequestOptions = CredentialRequestOptions & {
+  otp?: {
+    transport: string[];
+  };
+};
+
 function maskPhone(phone: string) {
   if (phone.length < 4) return phone;
 
   return `${phone.slice(0, 2)}****${phone.slice(-4)}`;
+}
+
+function canRequestWebOtp() {
+  return (
+    typeof window !== "undefined" &&
+    "OTPCredential" in window &&
+    typeof navigator.credentials?.get === "function"
+  );
 }
 
 export default function OtpVerifyDialog({
@@ -70,12 +88,62 @@ export default function OtpVerifyDialog({
   });
 
   const otp = watch("otp");
+  const otpRef = useRef(otp);
+
+  useEffect(() => {
+    otpRef.current = otp;
+  }, [otp]);
 
   useEffect(() => {
     if (open) {
       reset({ otp: "" });
     }
   }, [open, reset]);
+
+  useEffect(() => {
+    if (!open || !canRequestWebOtp()) {
+      return;
+    }
+
+    const abortController = new AbortController();
+    let isActive = true;
+
+    navigator.credentials
+      .get({
+        otp: { transport: ["sms"] },
+        signal: abortController.signal,
+      } as WebOtpCredentialRequestOptions)
+      .then((credential) => {
+        const code = (credential as WebOtpCredential | null)?.code
+          ?.replace(/\D/g, "")
+          .slice(0, 6);
+
+        if (
+          !isActive ||
+          !code ||
+          code.length !== 6 ||
+          otpRef.current.length === 6
+        ) {
+          return;
+        }
+
+        setValue("otp", code, {
+          shouldDirty: true,
+          shouldTouch: true,
+          shouldValidate: true,
+        });
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return;
+        }
+      });
+
+    return () => {
+      isActive = false;
+      abortController.abort();
+    };
+  }, [open, setValue]);
 
   async function handleResend() {
     if (resendCountdown > 0 || isResending) return;
@@ -110,6 +178,10 @@ export default function OtpVerifyDialog({
             <FieldLabel>{t("otp.fieldLabel")}</FieldLabel>
             <FieldContent>
               <InputOTP
+                id="otp"
+                name="otp"
+                required
+                autoComplete="one-time-code"
                 value={otp}
                 onValueChange={(value) =>
                   setValue("otp", value, { shouldValidate: true })
@@ -143,7 +215,7 @@ export default function OtpVerifyDialog({
           </span>
           <Button
             type="button"
-            variant="ghost" 
+            variant="ghost"
             onClick={handleResend}
             disabled={resendCountdown > 0 || isResending}
           >
