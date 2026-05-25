@@ -72,12 +72,18 @@ function getTodayDateInput() {
   return new Date().toISOString().slice(0, 10);
 }
 
-function getDefaultValues() {
+function getDefaultValues(
+  settings?: Partial<
+    Pick<TransactionFormValues, "scope" | "shopId" | "type" | "category">
+  >,
+) {
+  const scope = settings?.scope ?? "personal";
+
   return {
-    scope: "personal",
-    shopId: "",
-    type: "expense",
-    category: defaultTransactionCategory,
+    scope,
+    shopId: scope === "shop" ? settings?.shopId ?? "" : "",
+    type: settings?.type ?? "expense",
+    category: settings?.category ?? defaultTransactionCategory,
     date: getTodayDateInput(),
     referenceName: "",
     referencePhone: "",
@@ -147,7 +153,14 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
     }
 
     toast.success(t("toast.saved"));
-    reset(getDefaultValues());
+    reset(
+      getDefaultValues({
+        scope: values.scope,
+        shopId: values.shopId,
+        type: values.type,
+        category: values.category,
+      }),
+    );
   }
 
   return (
