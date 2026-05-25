@@ -422,7 +422,7 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
                 />
               </section>
 
-              <div className="sticky bottom-0 -mx-2 border-t bg-background px-2 py-3">
+              <div className="sticky -bottom-4.5 -mx-2 border-t bg-background/40 px-2 py-3">
                 <Button type="submit" disabled={isSubmitting} className="w-full">
                   <HugeiconsIcon icon={CheckCircle} className="ml-2" />
                   {isSubmitting ? t("savePending") : t("save")}
