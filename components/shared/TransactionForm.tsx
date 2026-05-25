@@ -368,7 +368,7 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
                   )}
                 />
 
-              <section className="space-y-3">
+              <section className="space-y-3 border-t pt-4">
                 <div className="space-y-1">
                   <h2 className="text-base font-semibold">
                     {t("reference.title")}
