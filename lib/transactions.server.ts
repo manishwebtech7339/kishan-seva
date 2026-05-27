@@ -71,7 +71,7 @@ function summarizeTransactions(
 export async function getUserTransactionSummary(userId: string) {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   tagUserTransactions(userId);
   await dbConnect();
 
@@ -90,7 +90,7 @@ export async function getUserMonthlyTransactionSummary(
 ) {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   tagUserTransactions(userId);
   await dbConnect();
 
@@ -107,7 +107,7 @@ export async function getUserMonthlyTransactionSummary(
 export async function getHomeRecentTransactions(userId: string) {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   tagUserTransactions(userId);
   await dbConnect();
 
@@ -158,7 +158,7 @@ export async function getHomeRecentTransactions(userId: string) {
 export async function getUserTransactionHistory(userId: string) {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   tagUserTransactions(userId);
   await dbConnect();
 

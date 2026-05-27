@@ -120,7 +120,7 @@ export async function getMarketplaceShops({
 }: MarketplaceQueryParams): Promise<MarketplacePageResult<MarketplaceShopListItem>> {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   cacheTag(marketplaceCacheTags.all, marketplaceCacheTags.shops);
   await dbConnect();
 
@@ -179,7 +179,7 @@ export async function getMarketplaceProducts({
 }: MarketplaceQueryParams): Promise<MarketplacePageResult<MarketplaceProductListItem>> {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   cacheTag(marketplaceCacheTags.all, marketplaceCacheTags.products);
   await dbConnect();
 
@@ -281,7 +281,7 @@ export async function getMarketplaceProducts({
 export async function getMarketplaceShopBySlug(shopIdentifier: string) {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   cacheTag(
     marketplaceCacheTags.all,
     marketplaceCacheTags.shops,
@@ -309,7 +309,7 @@ export async function getMarketplaceShopBySlug(shopIdentifier: string) {
 export async function getMarketplaceProductsByShopSlug(shopIdentifier: string) {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   cacheTag(
     marketplaceCacheTags.all,
     marketplaceCacheTags.products,
@@ -352,7 +352,7 @@ export async function getLatestProductsByShopSlug(
 ) {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   cacheTag(
     marketplaceCacheTags.all,
     marketplaceCacheTags.products,
@@ -405,7 +405,7 @@ export async function getMarketplaceProductBySlug(
 ) {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   cacheTag(
     marketplaceCacheTags.all,
     marketplaceCacheTags.products,
@@ -452,7 +452,7 @@ export async function getMarketplaceProductDetailsBySlug(
 ) {
   "use cache";
 
-  cacheLife("minutes");
+  cacheLife("hours");
   cacheTag(
     marketplaceCacheTags.all,
     marketplaceCacheTags.products,
