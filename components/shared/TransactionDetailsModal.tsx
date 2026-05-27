@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useMemo } from "react";
 import { format } from "date-fns";
 import { useTranslations } from "next-intl";
@@ -19,7 +20,7 @@ import { Separator } from "@/components/ui/separator";
 
 import { formatCurrency } from "@/lib/formatCurrency";
 import type { TransactionScope, TransactionType } from "@/lib/types";
-import { ArrowDown01Icon, ArrowUp01Icon, Calendar03Icon, Call02Icon, FileText, Store03Icon, Tag02Icon, UserCircleIcon, Wallet } from "@hugeicons/core-free-icons";
+import { Calendar03Icon, Call02Icon, Edit01FreeIcons, FileText, Store03Icon, Tag02Icon, UserCircleIcon, Wallet } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 type TransactionDetails = {
@@ -116,8 +117,6 @@ export default function TransactionDetailsModal({
   if (!transaction) {
     return null;
   }
-
-  const isIncome = transaction.type === "income";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -227,12 +226,25 @@ export default function TransactionDetailsModal({
                 />
               </div>
 
-              <Button
-                onClick={handleShare}
-                className="mt-6 h-12 w-full rounded-2xl text-base font-medium"
-              >
-                {t("history.details.sendWhatsapp")}
-              </Button>
+              <div className="mt-6 grid gap-3">
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-12 rounded-2xl text-base font-medium"
+                >
+                  <Link href={`/transactions/${transaction.id}/edit`}>
+                    <HugeiconsIcon icon={Edit01FreeIcons} className="size-4" />
+                    {t("history.details.edit")}
+                  </Link>
+                </Button>
+
+                <Button
+                  onClick={handleShare}
+                  className="h-12 rounded-2xl text-base font-medium"
+                >
+                  {t("history.details.sendWhatsapp")}
+                </Button>
+              </div>
             </div>
           </div>
         </div>

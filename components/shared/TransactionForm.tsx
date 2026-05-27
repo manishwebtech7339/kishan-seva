@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm, useWatch } from "react-hook-form";
@@ -56,6 +57,14 @@ type ShopOption = {
   name: string;
 };
 
+type TransactionFormInitialValues = TransactionFormValues;
+
+type TransactionFormProps = {
+  shops: ShopOption[];
+  transactionId?: string;
+  initialValues?: TransactionFormInitialValues;
+};
+
 const categoryIcons: Record<TransactionCategory, typeof Plant01Icon> = {
   seeds: Plant01Icon,
   fertilizer: CornIcon,
@@ -73,7 +82,18 @@ function getTodayDateInput() {
 
 function getDefaultValues(
   settings?: Partial<
-    Pick<TransactionFormValues, "scope" | "shopId" | "type" | "category">
+    Pick<
+      TransactionFormValues,
+      | "scope"
+      | "shopId"
+      | "type"
+      | "amount"
+      | "category"
+      | "date"
+      | "referenceName"
+      | "referencePhone"
+      | "note"
+    >
   >,
 ) {
   const scope = settings?.scope ?? "personal";
@@ -82,17 +102,24 @@ function getDefaultValues(
     scope,
     shopId: scope === "shop" ? settings?.shopId ?? "" : "",
     type: settings?.type ?? "expense",
+    amount: settings?.amount,
     category: settings?.category ?? defaultTransactionCategory,
-    date: getTodayDateInput(),
-    referenceName: "",
-    referencePhone: "",
-    note: "",
-  } satisfies Omit<TransactionFormValues, "amount">;
+    date: settings?.date ?? getTodayDateInput(),
+    referenceName: settings?.referenceName ?? "",
+    referencePhone: settings?.referencePhone ?? "",
+    note: settings?.note ?? "",
+  } satisfies Partial<TransactionFormValues>;
 }
 
-export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
+export default function TransactionForm({
+  shops,
+  transactionId,
+  initialValues,
+}: TransactionFormProps) {
+  const router = useRouter();
   const t = useTranslations("Transactions");
   const v = useTranslations("Transactions.validation");
+  const isEditMode = Boolean(transactionId);
 
   const schema = useMemo(() => createTransactionSchema(v), [v]);
   const {
@@ -104,7 +131,7 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
     formState: { isSubmitting },
   } = useForm<TransactionFormValues>({
     resolver: zodResolver(schema),
-    defaultValues: getDefaultValues(),
+    defaultValues: getDefaultValues(initialValues),
     mode: "onBlur",
   });
 
@@ -118,13 +145,18 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
   }));
 
   async function onSubmit(values: TransactionFormValues) {
-    const response = await fetch("/api/users/transactions", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
+    const response = await fetch(
+      transactionId
+        ? `/api/users/transactions/${transactionId}`
+        : "/api/users/transactions",
+      {
+        method: transactionId ? "PUT" : "POST",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(values),
       },
-      body: JSON.stringify(values),
-    });
+    );
 
     const result = (await response.json().catch(() => null)) as
       | CreateTransactionApiResponse
@@ -151,7 +183,14 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
       return;
     }
 
-    toast.success(t("toast.saved"));
+    toast.success(isEditMode ? t("toast.updated") : t("toast.saved"));
+
+    if (isEditMode) {
+      router.push("/transactions");
+      router.refresh();
+      return;
+    }
+
     reset(
       getDefaultValues({
         scope: values.scope,
@@ -167,7 +206,9 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
       <div className="flex flex-1 flex-col gap-4">
         <div className="space-y-3">
           <Badge>{t("eyebrow")}</Badge>
-          <p className="text-sm text-muted-foreground">{t("description")}</p>
+          <p className="text-sm text-muted-foreground">
+            {isEditMode ? t("editDescription") : t("description")}
+          </p>
         </div>
 
         <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -425,7 +466,11 @@ export default function TransactionForm({ shops }: { shops: ShopOption[] }) {
               <div className="sticky -bottom-4.5 -mx-2 border-t bg-background/40 px-2 py-3">
                 <Button type="submit" disabled={isSubmitting} className="w-full">
                   <HugeiconsIcon icon={CheckCircle} className="ml-2" />
-                  {isSubmitting ? t("savePending") : t("save")}
+                  {isSubmitting
+                    ? t("savePending")
+                    : isEditMode
+                      ? t("update")
+                      : t("save")}
                 </Button>
               </div>
         </form>

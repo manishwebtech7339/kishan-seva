@@ -693,6 +693,7 @@
     "eyebrow": "Transaction entry",
     "title": "New Transaction",
     "description": "Capture farm or shop money movement quickly with the details you may need later.",
+    "editDescription": "Update this income or expense entry and keep your records accurate.",
     "back": "Back to transactions",
     "fields": {
       "scope": "Scope",
@@ -740,9 +741,11 @@
       "cta": "Create shop"
     },
     "save": "Save Transaction",
+    "update": "Update Transaction",
     "savePending": "Saving...",
     "toast": {
       "saved": "Transaction saved.",
+      "updated": "Transaction updated.",
       "saveFailed": "Unable to save the transaction right now."
     },
     "history": {
@@ -793,6 +796,7 @@
         "phone": "Phone",
         "note": "Note",
         "emptyNote": "No note added",
+        "edit": "Edit transaction",
         "sendWhatsapp": "Share on WhatsApp",
         "downloadReceipt": "Download receipt"
       }
