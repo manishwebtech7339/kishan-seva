@@ -1,20 +1,14 @@
-import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 import { checkSession } from "@/db/helper";
 
 import NotificationSettings from "../NotificationSettings";
 import ProfilePageShell from "../ProfilePageShell";
 
-export default function ProfileNotificationsPage() {
-  return (
-    <Suspense fallback={null}>
-      <ProfileNotificationsPageContent />
-    </Suspense>
-  );
-}
+export default async function ProfileNotificationsPage() {
+  await connection();
 
-async function ProfileNotificationsPageContent() {
   const session = await checkSession();
 
   if (!session?.user) {

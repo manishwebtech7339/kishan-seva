@@ -1,5 +1,5 @@
-import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 import MyShops from "@/app/[locale]/(main)/my-shops/MyShops";
 import { dbConnect } from "@/db";
@@ -18,15 +18,9 @@ type ShopListRecord = {
   image?: string | null;
 };
 
-export default function MyShopsPage() {
-  return (
-    <Suspense fallback={null}>
-      <MyShopsPageSession />
-    </Suspense>
-  );
-}
+export default async function MyShopsPage() {
+  await connection();
 
-async function MyShopsPageSession() {
   const session = await checkSession();
 
   if (!session?.user) {

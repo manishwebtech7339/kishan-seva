@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import { connection } from "next/server";
 
 import Marketplace from "@/app/[locale]/(main)/marketplace/Marketplace";
 import MarketplaceFilters from "@/app/[locale]/(main)/marketplace/MarketplaceFilters";
@@ -81,6 +82,8 @@ export default async function MarketplacePage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await connection();
+
   return <MarketplacePageContent searchParams={searchParams} />;
 }
 

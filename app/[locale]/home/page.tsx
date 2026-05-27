@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 import Home from "@/app/[locale]/home/Home";
 import HomeActivitySection from "@/app/[locale]/home/components/HomeActivitySection";
@@ -14,15 +15,9 @@ import HomeSummarySection from "@/app/[locale]/home/components/HomeSummarySectio
 import { checkSession } from "@/db/helper";
 import { isUserProfileComplete } from "@/lib/common/auth";
 
-export default function HomePage() {
-  return (
-    <Suspense fallback={null}>
-      <HomePageSession />
-    </Suspense>
-  );
-}
+export default async function HomePage() {
+  await connection();
 
-async function HomePageSession() {
   const session = await checkSession();
 
   if (!session?.user) {

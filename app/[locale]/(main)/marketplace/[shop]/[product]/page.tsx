@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation"; 
+import { connection } from "next/server";
 import { dbConnect } from "@/db"; 
 import {
   getLatestProductsByShopSlug,
@@ -103,6 +104,8 @@ export default async function MarketplaceProductPage({
 }: {
   params: Promise<{ shop: string; product: string }>;
 }) {
+  await connection();
+
   const locale = await getLocale();
   const appLocale = locale as AppLocale;
   const t = await getTranslations("Metadata");

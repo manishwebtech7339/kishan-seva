@@ -1,5 +1,5 @@
-import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
+import { connection } from "next/server";
 
 import ProductForm from "@/app/[locale]/(main)/my-shops/[id]/products/ProductForm";
 import { dbConnect } from "@/db";
@@ -40,17 +40,11 @@ type EditProductPageProps = {
   }>;
 };
 
-export default function EditProductPage({
+export default async function EditProductPage({
   params,
 }: EditProductPageProps) {
-  return (
-    <Suspense fallback={null}>
-      <EditProductPageContent params={params} />
-    </Suspense>
-  );
-}
+  await connection();
 
-async function EditProductPageContent({ params }: EditProductPageProps) {
   const session = await checkSession();
 
   if (!session?.user) {

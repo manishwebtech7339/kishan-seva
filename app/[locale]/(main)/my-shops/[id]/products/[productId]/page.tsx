@@ -1,5 +1,5 @@
-import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
+import { connection } from "next/server";
 
 import ProductDetails from "@/app/[locale]/(main)/my-shops/[id]/products/ProductDetails";
 import { dbConnect } from "@/db";
@@ -41,17 +41,11 @@ type ProductDetailsPageProps = {
   }>;
 };
 
-export default function ProductDetailsPage({
+export default async function ProductDetailsPage({
   params,
 }: ProductDetailsPageProps) {
-  return (
-    <Suspense fallback={null}>
-      <ProductDetailsPageContent params={params} />
-    </Suspense>
-  );
-}
+  await connection();
 
-async function ProductDetailsPageContent({ params }: ProductDetailsPageProps) {
   const session = await checkSession();
 
   if (!session?.user) {

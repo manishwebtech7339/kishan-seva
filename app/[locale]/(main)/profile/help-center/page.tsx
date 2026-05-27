@@ -1,5 +1,5 @@
-import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import {
   Add01Icon,
@@ -16,15 +16,9 @@ import ProfilePageShell from "../ProfilePageShell";
 
 const helpIcons = [UserIcon, Add01Icon, Store04Icon, TransactionHistoryIcon];
 
-export default function ProfileHelpCenterPage() {
-  return (
-    <Suspense fallback={null}>
-      <ProfileHelpCenterPageContent />
-    </Suspense>
-  );
-}
+export default async function ProfileHelpCenterPage() {
+  await connection();
 
-async function ProfileHelpCenterPageContent() {
   const session = await checkSession();
 
   if (!session?.user) {

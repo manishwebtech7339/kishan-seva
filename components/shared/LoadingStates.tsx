@@ -1,9 +1,101 @@
 import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import {
+  Home09Icon,
+  Plant01Icon,
+  Store04Icon,
+  TransactionHistoryIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
-import MobileContainer from "@/components/shared/MobileContainer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
+import { cn } from "@/lib/utils";
+
+type LoadingMobileContainerProps = {
+  children: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  showAppShell?: boolean;
+};
+
+const loadingNavItems = [
+  { href: "/home", icon: Home09Icon },
+  { href: "/transactions", icon: TransactionHistoryIcon },
+  { href: "/marketplace", icon: Plant01Icon },
+  { href: "/my-shops", icon: Store04Icon },
+];
+
+function MobileContainer({
+  children,
+  className,
+  contentClassName,
+  showAppShell = true,
+}: LoadingMobileContainerProps) {
+  return (
+    <main
+      className={cn(
+        "mx-auto flex h-svh w-full max-w-sm flex-col",
+        className,
+      )}
+    >
+      {showAppShell ? (
+        <header className="overflow-hidden bg-background shadow-sm">
+          <div className="flex items-center gap-2 px-2 py-2 pr-4">
+            <Link
+              href="/home"
+              aria-label="Kisan Kalyan"
+              className="flex min-w-0 flex-1 items-center gap-3"
+            >
+              <div className="grid size-10 shrink-0 place-content-center overflow-hidden rounded-full bg-secondary/30">
+                <Image
+                  src="/logo.webp"
+                  alt="Kisan Kalyan"
+                  width={40}
+                  height={40}
+                  priority
+                />
+              </div>
+
+              <p className="truncate text-base font-semibold tracking-tight text-primary">
+                Kisan Kalyan
+              </p>
+            </Link>
+
+            <Skeleton className="size-9 rounded-full" />
+          </div>
+        </header>
+      ) : null}
+
+      <div className={cn("flex flex-1 flex-col overflow-auto px-2 py-4", contentClassName)}>
+        {children}
+      </div>
+
+      {showAppShell ? (
+        <nav
+          aria-label="Primary"
+          className="rounded-full border border-border/70 bg-background/95 p-2 shadow-[0_-12px_30px_-20px_rgba(15,23,42,0.45)] backdrop-blur"
+        >
+          <ul className="grid grid-cols-4 gap-1">
+            {loadingNavItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-full px-1.5 text-muted-foreground"
+                >
+                  <HugeiconsIcon icon={item.icon} size={18} />
+                  <Skeleton className="h-2 w-10 rounded-full" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+    </main>
+  );
+}
 
 function PageIntroSkeleton() {
   return (
@@ -77,7 +169,7 @@ function FilterRowSkeleton() {
 
 export function LandingPageLoadingState() {
   return (
-    <MobileContainer>
+    <MobileContainer showAppShell={false}>
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="flex flex-col items-center gap-5 text-center">
           <div className="grid size-24 place-content-center rounded-[2rem] bg-background/90 shadow-lg ring-1 ring-border/70">
@@ -106,7 +198,7 @@ export function LandingPageLoadingState() {
 
 export function AuthPhoneLoadingState() {
   return (
-    <MobileContainer>
+    <MobileContainer showAppShell={false}>
       <div className="space-y-6">
         <PageIntroSkeleton />
         <Card>

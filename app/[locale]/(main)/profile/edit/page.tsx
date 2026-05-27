@@ -1,19 +1,13 @@
-import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 import ProfileDetailsForm from "@/app/[locale]/(main)/profile/ProfileDetailsForm";
 import { checkSession } from "@/db/helper";
 import { isUserProfileComplete } from "@/lib/common/auth";
 
-export default function ProfileEditPage() {
-  return (
-    <Suspense fallback={null}>
-      <ProfileEditPageContent />
-    </Suspense>
-  );
-}
+export default async function ProfileEditPage() {
+  await connection();
 
-async function ProfileEditPageContent() {
   const session = await checkSession();
 
   if (!session?.user) {

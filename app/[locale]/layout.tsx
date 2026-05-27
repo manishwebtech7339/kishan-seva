@@ -2,6 +2,7 @@ import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import NotificationBootstrap from "@/components/shared/NotificationBootstrap";
 import { PwaInstallProvider } from "@/components/shared/PwaInstall";
@@ -32,7 +33,9 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider>
       <PwaInstallProvider>
-        <NotificationBootstrap webPushKey={firebaseCloudMessagingWebPushKey} />
+        <Suspense>
+          <NotificationBootstrap webPushKey={firebaseCloudMessagingWebPushKey} />
+        </Suspense>
         {children}
       </PwaInstallProvider>
     </NextIntlClientProvider>
