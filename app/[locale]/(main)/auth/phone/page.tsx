@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 
 import AuthPhoneFlow from "@/components/shared/AuthPhoneFlow";
@@ -10,9 +11,17 @@ type AuthPhonePageProps = {
   }>;
 };
 
-export default async function AuthPhonePage({
+export default function AuthPhonePage({
   searchParams,
 }: AuthPhonePageProps) {
+  return (
+    <Suspense fallback={null}>
+      <AuthPhonePageContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function AuthPhonePageContent({ searchParams }: AuthPhonePageProps) {
  
 
   const  session = await checkSession();

@@ -1,7 +1,11 @@
 import "server-only";
 
+import { cacheLife, cacheTag } from "next/cache";
+
+import { dbConnect } from "@/db";
 import { BetterAuthUserModel, ProductModel, ShopModel } from "@/db/schemas";
 import { getFormattedAddress } from "@/lib/address";
+import { marketplaceCacheTags } from "@/lib/cache-tags";
 import type {
   MarketplacePageResult,
   MarketplaceProductDetails,
@@ -114,6 +118,12 @@ export async function getMarketplaceShops({
   limit,
   offset,
 }: MarketplaceQueryParams): Promise<MarketplacePageResult<MarketplaceShopListItem>> {
+  "use cache";
+
+  cacheLife("minutes");
+  cacheTag(marketplaceCacheTags.all, marketplaceCacheTags.shops);
+  await dbConnect();
+
   const searchRegex = createRegex(search); 
   const filters: Record<string, unknown> = {};
   const andFilters: Array<Record<string, unknown>> = [];
@@ -167,6 +177,12 @@ export async function getMarketplaceProducts({
   limit,
   offset,
 }: MarketplaceQueryParams): Promise<MarketplacePageResult<MarketplaceProductListItem>> {
+  "use cache";
+
+  cacheLife("minutes");
+  cacheTag(marketplaceCacheTags.all, marketplaceCacheTags.products);
+  await dbConnect();
+
   const searchRegex = createRegex(search); 
 
   const [searchShopIds] = await Promise.all([ 
@@ -263,6 +279,16 @@ export async function getMarketplaceProducts({
 }
 
 export async function getMarketplaceShopBySlug(shopIdentifier: string) {
+  "use cache";
+
+  cacheLife("minutes");
+  cacheTag(
+    marketplaceCacheTags.all,
+    marketplaceCacheTags.shops,
+    marketplaceCacheTags.shop(shopIdentifier),
+  );
+  await dbConnect();
+
   const shop = await findMarketplaceShopBySlug(shopIdentifier);
 
   if (!shop) {
@@ -281,6 +307,16 @@ export async function getMarketplaceShopBySlug(shopIdentifier: string) {
 }
 
 export async function getMarketplaceProductsByShopSlug(shopIdentifier: string) {
+  "use cache";
+
+  cacheLife("minutes");
+  cacheTag(
+    marketplaceCacheTags.all,
+    marketplaceCacheTags.products,
+    marketplaceCacheTags.shop(shopIdentifier),
+  );
+  await dbConnect();
+
   const shop = await findMarketplaceShopBySlug(shopIdentifier);
 
   if (!shop) {
@@ -314,6 +350,19 @@ export async function getLatestProductsByShopSlug(
   excludeProductIdentifier?: string,
   limit = 6,
 ) {
+  "use cache";
+
+  cacheLife("minutes");
+  cacheTag(
+    marketplaceCacheTags.all,
+    marketplaceCacheTags.products,
+    marketplaceCacheTags.shop(shopIdentifier),
+  );
+  if (excludeProductIdentifier) {
+    cacheTag(marketplaceCacheTags.product(excludeProductIdentifier));
+  }
+  await dbConnect();
+
   const shop = await findMarketplaceShopBySlug(shopIdentifier);
 
   if (!shop) {
@@ -354,6 +403,17 @@ export async function getMarketplaceProductBySlug(
   shopIdentifier: string,
   productIdentifier: string,
 ) {
+  "use cache";
+
+  cacheLife("minutes");
+  cacheTag(
+    marketplaceCacheTags.all,
+    marketplaceCacheTags.products,
+    marketplaceCacheTags.shop(shopIdentifier),
+    marketplaceCacheTags.product(productIdentifier),
+  );
+  await dbConnect();
+
   const shop = await findMarketplaceShopBySlug(shopIdentifier);
 
   if (!shop) {
@@ -390,6 +450,17 @@ export async function getMarketplaceProductDetailsBySlug(
   shopIdentifier: string,
   productIdentifier: string,
 ) {
+  "use cache";
+
+  cacheLife("minutes");
+  cacheTag(
+    marketplaceCacheTags.all,
+    marketplaceCacheTags.products,
+    marketplaceCacheTags.shop(shopIdentifier),
+    marketplaceCacheTags.product(productIdentifier),
+  );
+  await dbConnect();
+
   const shop = await findMarketplaceShopBySlug(shopIdentifier);
 
   if (!shop) {

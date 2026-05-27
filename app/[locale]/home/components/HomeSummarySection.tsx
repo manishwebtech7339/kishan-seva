@@ -1,10 +1,9 @@
 import { getTranslations } from "next-intl/server";
 
-import { dbConnect } from "@/db";
-import { TransactionModel } from "@/db/schemas";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/formatCurrency";
+import { getUserTransactionSummary } from "@/lib/transactions.server";
 import { cn } from "@/lib/utils";
 
 type HomeSummarySectionProps = {
@@ -15,30 +14,7 @@ export default async function HomeSummarySection({
   userId,
 }: HomeSummarySectionProps) {
   const t = await getTranslations("Home");
-
-  await dbConnect();
-
-  const transactions = await TransactionModel.find({
-    userId,
-  })
-    .select({ type: 1, amount: 1 })
-    .lean();
-
-  const totalSummary = transactions.reduce(
-    (summary, transaction) => {
-      if (transaction.type === "income") {
-        summary.income += transaction.amount;
-      } else {
-        summary.expense += transaction.amount;
-      }
-
-      return summary;
-    },
-    {
-      income: 0,
-      expense: 0,
-    },
-  );
+  const totalSummary = await getUserTransactionSummary(userId);
 
   const netBalance = totalSummary.income - totalSummary.expense;
 

@@ -10,7 +10,15 @@ import TransactionsShell from "@/app/[locale]/(main)/transactions/components/Tra
 import TransactionsSummarySection from "@/app/[locale]/(main)/transactions/components/TransactionsSummarySection";
 import { checkSession } from "@/db/helper";
 
-export default async function TransactionsPage() {
+export default function TransactionsPage() {
+  return (
+    <Suspense fallback={null}>
+      <TransactionsPageSession />
+    </Suspense>
+  );
+}
+
+async function TransactionsPageSession() {
   const session = await checkSession();
 
   if (!session?.user) {

@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ProductModel, ShopModel } from "@/db/schemas";
+import { revalidateProductMarketplaceCache } from "@/lib/cache-tags";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
 import {
   createProductSchema,
@@ -197,6 +198,8 @@ export async function POST(
     if (!product) {
       throw new Error("Unable to generate a unique slug for this product.");
     }
+
+    revalidateProductMarketplaceCache(id, String(product._id), product.slug);
 
     return successResponse<ProductResponseData>(
       {

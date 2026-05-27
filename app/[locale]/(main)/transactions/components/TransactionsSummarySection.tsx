@@ -1,9 +1,8 @@
 import { startOfMonth } from "date-fns";
 import { getTranslations } from "next-intl/server";
 
-import { dbConnect } from "@/db";
-import { TransactionModel } from "@/db/schemas";
 import { formatCurrency } from "@/lib/formatCurrency";
+import { getUserMonthlyTransactionSummary } from "@/lib/transactions.server";
 
 type TransactionsSummarySectionProps = {
   userId: string;
@@ -13,30 +12,9 @@ export default async function TransactionsSummarySection({
   userId,
 }: TransactionsSummarySectionProps) {
   const t = await getTranslations("Transactions");
-
-  await dbConnect();
-
-  const transactions = await TransactionModel.find({
+  const monthlySummary = await getUserMonthlyTransactionSummary(
     userId,
-    date: { $gte: startOfMonth(new Date()) },
-  })
-    .select({ type: 1, amount: 1 })
-    .lean();
-
-  const monthlySummary = transactions.reduce(
-    (summary, transaction) => {
-      if (transaction.type === "income") {
-        summary.income += transaction.amount;
-      } else {
-        summary.expense += transaction.amount;
-      }
-
-      return summary;
-    },
-    {
-      income: 0,
-      expense: 0,
-    },
+    startOfMonth(new Date()).toISOString(),
   );
 
   return (

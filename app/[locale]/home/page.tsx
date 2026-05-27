@@ -14,7 +14,15 @@ import HomeSummarySection from "@/app/[locale]/home/components/HomeSummarySectio
 import { checkSession } from "@/db/helper";
 import { isUserProfileComplete } from "@/lib/common/auth";
 
-export default async function HomePage() {
+export default function HomePage() {
+  return (
+    <Suspense fallback={null}>
+      <HomePageSession />
+    </Suspense>
+  );
+}
+
+async function HomePageSession() {
   const session = await checkSession();
 
   if (!session?.user) {

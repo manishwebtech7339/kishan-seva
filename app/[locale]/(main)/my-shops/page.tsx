@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 
 import MyShops from "@/app/[locale]/(main)/my-shops/MyShops";
@@ -17,7 +18,15 @@ type ShopListRecord = {
   image?: string | null;
 };
 
-export default async function MyShopsPage() {
+export default function MyShopsPage() {
+  return (
+    <Suspense fallback={null}>
+      <MyShopsPageSession />
+    </Suspense>
+  );
+}
+
+async function MyShopsPageSession() {
   const session = await checkSession();
 
   if (!session?.user) {

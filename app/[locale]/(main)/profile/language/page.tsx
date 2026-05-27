@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 
 import { checkSession } from "@/db/helper";
@@ -5,7 +6,15 @@ import { checkSession } from "@/db/helper";
 import LanguageSettings from "../LanguageSettings";
 import ProfilePageShell from "../ProfilePageShell";
 
-export default async function ProfileLanguagePage() {
+export default function ProfileLanguagePage() {
+  return (
+    <Suspense fallback={null}>
+      <ProfileLanguagePageContent />
+    </Suspense>
+  );
+}
+
+async function ProfileLanguagePageContent() {
   const session = await checkSession();
 
   if (!session?.user) {

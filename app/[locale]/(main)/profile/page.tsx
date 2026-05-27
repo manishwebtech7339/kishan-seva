@@ -1,4 +1,5 @@
 import packageJson from "@/package.json";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 
@@ -16,7 +17,15 @@ type ProfilePageProps = {
   }>;
 };
 
-export default async function ProfilePage({ searchParams }: ProfilePageProps) {
+export default function ProfilePage({ searchParams }: ProfilePageProps) {
+  return (
+    <Suspense fallback={null}>
+      <ProfilePageSession searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function ProfilePageSession({ searchParams }: ProfilePageProps) {
   const session = await checkSession();
 
   if (!session?.user) {

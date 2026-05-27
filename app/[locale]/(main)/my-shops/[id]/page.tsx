@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 
 import ShopForm from "@/components/shared/ShopForm";
@@ -9,7 +10,15 @@ type EditShopPageProps = {
   }>;
 };
 
-export default async function EditShopPage({ params }: EditShopPageProps) {
+export default function EditShopPage({ params }: EditShopPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <EditShopPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function EditShopPageContent({ params }: EditShopPageProps) {
   
   const session = await checkSession();
    

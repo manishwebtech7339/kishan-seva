@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 
 import ProductDetails from "@/app/[locale]/(main)/my-shops/[id]/products/ProductDetails";
@@ -40,9 +41,17 @@ type ProductDetailsPageProps = {
   }>;
 };
 
-export default async function ProductDetailsPage({
+export default function ProductDetailsPage({
   params,
 }: ProductDetailsPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <ProductDetailsPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductDetailsPageContent({ params }: ProductDetailsPageProps) {
   const session = await checkSession();
 
   if (!session?.user) {

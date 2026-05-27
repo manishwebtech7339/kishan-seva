@@ -1,7 +1,10 @@
 import { hasLocale } from "next-intl";
+import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import NotificationBootstrap from "@/components/shared/NotificationBootstrap";
+import { PwaInstallProvider } from "@/components/shared/PwaInstall";
 import { routing } from "@/lib/i18n/config";
 
 export function generateStaticParams() {
@@ -23,5 +26,15 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  return children;
+  const firebaseCloudMessagingWebPushKey =
+    process.env.FIREBASE_CLOUD_MESSAGING_WEB_PUSH_KEY ?? "";
+
+  return (
+    <NextIntlClientProvider>
+      <PwaInstallProvider>
+        <NotificationBootstrap webPushKey={firebaseCloudMessagingWebPushKey} />
+        {children}
+      </PwaInstallProvider>
+    </NextIntlClientProvider>
+  );
 }

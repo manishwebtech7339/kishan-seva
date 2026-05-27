@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ProductModel } from "@/db/schemas";
+import { revalidateProductMarketplaceCache } from "@/lib/cache-tags";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
 import {
   createProductSchema,
@@ -149,6 +150,7 @@ export async function PUT(
     const imageUrls = validation.data.imageUrls.map((imageUrl) => imageUrl.trim());
 
     const previousName = product.name;
+    const previousSlug = product.slug;
     product.name = validation.data.name.trim();
     if (!product.slug || previousName !== product.name) {
       product.slug = await generateUniqueProductSlug(product.name, id, productId);
@@ -197,6 +199,8 @@ export async function PUT(
       throw new Error("Unable to generate a unique slug for this product.");
     }
 
+    revalidateProductMarketplaceCache(id, productId, previousSlug, product.slug);
+
     return successResponse<ProductResponseData>(
       {
         product: mapProduct(product.toObject()),
@@ -234,6 +238,8 @@ export async function DELETE(
   if (!deletedProduct) {
     return errorResponse("Product not found", 404);
   }
+
+  revalidateProductMarketplaceCache(id, productId, deletedProduct.slug);
 
   return successResponse(null, "Product deleted successfully.");
 }

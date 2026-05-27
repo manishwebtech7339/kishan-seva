@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
-import NotificationBootstrap from "@/components/shared/NotificationBootstrap";
-import { PwaInstallProvider } from "@/components/shared/PwaInstall";
-import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
@@ -17,6 +14,8 @@ import {
   getSiteUrl,
   publicRobots,
 } from "@/lib/seo";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import enMessages from "@/messages/en.json";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -37,12 +36,12 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const t = await getTranslations("Metadata");
-  const defaultTitle = t("defaultTitle");
-  const defaultDescription = t("defaultDescription");
-  const siteName = t("siteName");
+export function generateMetadata(): Metadata {
+  const locale = DEFAULT_LOCALE;
+  const metadataMessages = enMessages.Metadata;
+  const defaultTitle = metadataMessages.defaultTitle;
+  const defaultDescription = metadataMessages.defaultDescription;
+  const siteName = metadataMessages.siteName;
   const ogImage = getOpenGraphImage(locale, defaultTitle);
 
   return {
@@ -53,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${siteName}`,
     },
     description: defaultDescription,
-    keywords: buildKeywords(t.raw("defaultKeywords") as string[]),
+    keywords: buildKeywords(metadataMessages.defaultKeywords),
     robots: publicRobots,
     openGraph: {
       type: "website",
@@ -100,14 +99,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ locale?: string }>;
 }>) {
-  const locale = await getLocale();
-  const firebaseCloudMessagingWebPushKey =
-    process.env.FIREBASE_CLOUD_MESSAGING_WEB_PUSH_KEY ??
-    "";
-
+  const { locale = DEFAULT_LOCALE } = await params;
   return (
     <html
       lang={locale}
@@ -121,28 +118,23 @@ export default async function RootLayout({
       )}
     >
       <body>
-        <NextTopLoader
-          color="#22c55e"
-          initialPosition={0.08}
-          crawlSpeed={200}
-          height={3}
-          crawl={true}
-          showSpinner={false}
-          easing="ease"
-          speed={300}
-          shadow="0 0 10px #22c55e, 0 0 5px #22c55e"
-        />
-        <NextIntlClientProvider>
-          <PwaInstallProvider>
-            <NotificationBootstrap
-              webPushKey={firebaseCloudMessagingWebPushKey}
-            />
-            <FirebaseProvider />
-            {children}
-          </PwaInstallProvider>
-        </NextIntlClientProvider>
-        <Toaster />
-        <Analytics />
+        <Suspense fallback={null}>
+          <NextTopLoader
+            color="#22c55e"
+            initialPosition={0.08}
+            crawlSpeed={200}
+            height={3}
+            crawl={true}
+            showSpinner={false}
+            easing="ease"
+            speed={300}
+            shadow="0 0 10px #22c55e, 0 0 5px #22c55e"
+          />
+          <FirebaseProvider />
+          {children}
+          <Toaster />
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );

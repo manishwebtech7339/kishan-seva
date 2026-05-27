@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 
 import TransactionForm from "@/components/shared/TransactionForm";
@@ -5,7 +6,15 @@ import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ShopModel } from "@/db/schemas";
 
-export default async function NewTransactionPage() {
+export default function NewTransactionPage() {
+  return (
+    <Suspense fallback={null}>
+      <NewTransactionPageContent />
+    </Suspense>
+  );
+}
+
+async function NewTransactionPageContent() {
   const session = await checkSession();
 
   if (!session?.user) {

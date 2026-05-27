@@ -11,8 +11,6 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import { dbConnect } from "@/db";
-import { ShopModel, TransactionModel } from "@/db/schemas";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -24,20 +22,12 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { formatCurrency } from "@/lib/formatCurrency";
+import {
+  getHomeRecentTransactions,
+  type HomeTransactionItem,
+} from "@/lib/transactions.server";
 import type { TransactionCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-type HomeTransactionItem = {
-  id: string;
-  category: TransactionCategory;
-  type: "income" | "expense";
-  scope: "personal" | "shop";
-  amount: number;
-  date: string;
-  note: string | null;
-  referenceName: string | null;
-  shopName: string | null;
-};
 
 type HomeActivitySectionProps = {
   userId: string;
@@ -83,53 +73,7 @@ export default async function HomeActivitySection({
     getTranslations("Home"),
     getTranslations("Transactions"),
   ]);
-
-  await dbConnect();
-
-  const recentTransactions = await TransactionModel.find({
-    userId,
-  })
-    .sort({ date: -1, createdAt: -1 })
-    .limit(4)
-    .lean();
-
-  const shopIds = Array.from(
-    new Set(
-      recentTransactions
-        .map((transaction) => transaction.shopId)
-        .filter(Boolean)
-        .map((shopId) => String(shopId)),
-    ),
-  );
-  const shops =
-    shopIds.length > 0
-      ? await ShopModel.find({
-          ownerId: userId,
-          _id: { $in: shopIds },
-        })
-          .select({ name: 1 })
-          .lean()
-      : [];
-
-  const shopNameById = new Map(
-    shops.map((shop) => [String(shop._id), shop.name] as const),
-  );
-
-  const activityItems: HomeTransactionItem[] = recentTransactions.map(
-    (transaction) => ({
-      id: String(transaction._id),
-      category: transaction.category,
-      type: transaction.type,
-      scope: transaction.scope,
-      amount: transaction.amount,
-      date: transaction.date.toISOString(),
-      note: transaction.note ?? null,
-      referenceName: transaction.reference?.name ?? null,
-      shopName: transaction.shopId
-        ? (shopNameById.get(String(transaction.shopId)) ?? null)
-        : null,
-    }),
-  );
+  const activityItems = await getHomeRecentTransactions(userId);
 
   return (
     <section className="flex flex-1 flex-col gap-3 px-1">

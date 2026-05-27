@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 
 import ProductForm from "@/app/[locale]/(main)/my-shops/[id]/products/ProductForm";
@@ -21,7 +22,15 @@ type NewProductPageProps = {
   }>;
 };
 
-export default async function NewProductPage({ params }: NewProductPageProps) {
+export default function NewProductPage({ params }: NewProductPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <NewProductPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function NewProductPageContent({ params }: NewProductPageProps) {
   const session = await checkSession();
 
   if (!session?.user) {

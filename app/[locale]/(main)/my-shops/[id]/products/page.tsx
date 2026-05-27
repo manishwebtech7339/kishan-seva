@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 
 import ProductsInventory from "@/app/[locale]/(main)/my-shops/[id]/products/ProductsInventory";
@@ -39,7 +40,15 @@ type ProductsPageProps = {
   }>;
 };
 
-export default async function ProductsPage({ params }: ProductsPageProps) {
+export default function ProductsPage({ params }: ProductsPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <ProductsPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductsPageContent({ params }: ProductsPageProps) {
   const session = await checkSession();
 
   if (!session?.user) {

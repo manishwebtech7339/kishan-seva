@@ -8,6 +8,10 @@ import {
   buildAddressDetails,
   toAddressLocationValue,
 } from "@/lib/address";
+import {
+  revalidateShopMarketplaceCache,
+  revalidateUserTransactionsCache,
+} from "@/lib/cache-tags";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
 import { generateUniqueShopSlug } from "@/lib/slugs";
 import {
@@ -150,6 +154,7 @@ export async function PUT(
     }
 
     const previousName = updatedShop.name;
+    const previousSlug = updatedShop.slug;
     updatedShop.name = body.shopName;
     if (!updatedShop.slug || previousName !== updatedShop.name) {
       updatedShop.slug = await generateUniqueShopSlug(body.shopName, id);
@@ -198,6 +203,9 @@ export async function PUT(
       throw new Error("Unable to generate a unique slug for this shop.");
     }
 
+    revalidateShopMarketplaceCache(id, previousSlug, updatedShop.slug);
+    revalidateUserTransactionsCache(session.user.id);
+
     return successResponse<ShopResponseData>({
       shop: mapShop(updatedShop.toObject()),
     });
@@ -237,7 +245,11 @@ export async function DELETE(
       shopId: id,
       ownerId: session.user.id,
     });
+    const previousSlug = shop.slug;
     await shop.deleteOne();
+
+    revalidateShopMarketplaceCache(id, previousSlug);
+    revalidateUserTransactionsCache(session.user.id);
 
     return successResponse(null, "Shop deleted successfully.");
   } catch (error) {

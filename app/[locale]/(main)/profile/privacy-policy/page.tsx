@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -6,7 +7,15 @@ import { checkSession } from "@/db/helper";
 
 import ProfilePageShell from "../ProfilePageShell";
 
-export default async function ProfilePrivacyPolicyPage() {
+export default function ProfilePrivacyPolicyPage() {
+  return (
+    <Suspense fallback={null}>
+      <ProfilePrivacyPolicyPageContent />
+    </Suspense>
+  );
+}
+
+async function ProfilePrivacyPolicyPageContent() {
   const session = await checkSession();
 
   if (!session?.user) {

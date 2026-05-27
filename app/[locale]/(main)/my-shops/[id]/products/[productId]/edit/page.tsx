@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 
 import ProductForm from "@/app/[locale]/(main)/my-shops/[id]/products/ProductForm";
@@ -39,9 +40,17 @@ type EditProductPageProps = {
   }>;
 };
 
-export default async function EditProductPage({
+export default function EditProductPage({
   params,
 }: EditProductPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <EditProductPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function EditProductPageContent({ params }: EditProductPageProps) {
   const session = await checkSession();
 
   if (!session?.user) {

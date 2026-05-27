@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ShopModel, TransactionModel } from "@/db/schemas";
+import { revalidateUserTransactionsCache } from "@/lib/cache-tags";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
 import {
   createTransactionSchema,
@@ -91,6 +92,8 @@ export async function POST(request: NextRequest) {
           }
         : undefined,
     });
+
+    revalidateUserTransactionsCache(session.user.id);
 
     return successResponse<CreateTransactionResponseData>(
       {

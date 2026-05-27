@@ -8,6 +8,10 @@ import {
   buildAddressDetails,
   toAddressLocationValue,
 } from "@/lib/address";
+import {
+  revalidateShopMarketplaceCache,
+  revalidateUserTransactionsCache,
+} from "@/lib/cache-tags";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
 import { generateUniqueShopSlug } from "@/lib/slugs";
 import {
@@ -173,6 +177,9 @@ export async function POST(request: NextRequest) {
     if (!shop) {
       throw new Error("Unable to generate a unique slug for this shop.");
     }
+
+    revalidateShopMarketplaceCache(String(shop._id), shop.slug);
+    revalidateUserTransactionsCache(session.user.id);
 
     return successResponse<ShopResponseData>(
       {
