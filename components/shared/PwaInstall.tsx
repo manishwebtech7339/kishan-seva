@@ -354,8 +354,6 @@ export function InstallAppFloatingBadge() {
   );
 }
 
-
-
 type LandingInstallPrimaryButtonProps = {
   className?: string;
 };
@@ -367,10 +365,7 @@ export function LandingInstallPrimaryButton({
   const { canInstall, shouldShowBanner, isIosInstallable, beginInstall } =
     usePwaInstall();
   const [isInstalling, setIsInstalling] = useState(false);
-  const [didInstall, setDidInstall] = useState(false);
-  const [didDismiss, setDidDismiss] = useState(false);
-
-  const isDisabled = isInstalling || didInstall;
+  const isDisabled = isInstalling;
 
   async function handleInstallClick() {
     if (isDisabled) {
@@ -383,7 +378,9 @@ export function LandingInstallPrimaryButton({
       const result = await beginInstall();
 
       if (result === "accepted") {
-        setDidInstall(true);
+        toast(t("installed"), {
+          description: t("primaryCtaReady"),
+        });
         return;
       }
 
@@ -395,7 +392,9 @@ export function LandingInstallPrimaryButton({
       }
 
       if (result === "dismissed") {
-        setDidDismiss(true);
+        toast(t("dismissed"), {
+          description: t("primaryCtaReady"),
+        });
         return;
       }
 
@@ -407,15 +406,11 @@ export function LandingInstallPrimaryButton({
     }
   }
 
-  const buttonText = didInstall
-    ? t("installed")
-    : didDismiss
-      ? t("dismissed")
-      : isInstalling
-        ? t("installing")
-        : isIosInstallable
-          ? t("howToInstall")
-          : t("install");
+  const buttonText = isInstalling
+    ? t("installing")
+    : isIosInstallable
+      ? t("howToInstall")
+      : t("install");
 
   const helperText = canInstall
     ? t("primaryCtaReady")

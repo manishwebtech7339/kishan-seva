@@ -245,7 +245,7 @@ export default async function Home() {
               <Link href={`${localizePathname("/auth/phone", appLocale)}?intent=login`}>{t("hero.secondaryCta")}</Link>
             </Button>
 
-            <LandingInstallPrimaryButton className="hidden w-40 sm:block" />
+            <LandingInstallPrimaryButton className="w-36 sm:w-40" />
           </div>
         </div>
       </header>
