@@ -164,7 +164,7 @@ export default async function Marketplace({
   return (
     <section className="flex flex-1 flex-col gap-4">
       <div className="grid w-full grid-cols-2 rounded-full bg-muted p-1">
-        {(["products", "shops"] as const).map((tab) => (
+        {(["shops", "products"] as const).map((tab) => (
           <Link
             key={tab}
             href={tabHref(tab)}
@@ -175,7 +175,7 @@ export default async function Marketplace({
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
-            {tab === "products" ? t("tabs.products") : t("tabs.shops")}
+            {tab === "shops" ? t("tabs.shops") : t("tabs.products")}
           </Link>
         ))}
       </div>

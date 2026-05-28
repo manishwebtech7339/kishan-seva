@@ -36,7 +36,7 @@ export async function generateMetadata({
   const query = params.search.trim();
   const hasNonCanonicalFilters =
     Boolean(query) ||
-    params.tab !== "products" ||
+    params.tab !== "shops" ||
     params.productsLimit !== marketplacePageSize ||
     params.shopsLimit !== marketplacePageSize;
   const title = query
@@ -99,7 +99,7 @@ async function MarketplacePageContent({
   const seoT = await getTranslations("Metadata");
   const isCanonicalMarketplacePage =
     !params.search.trim() &&
-    params.tab === "products" &&
+    params.tab === "shops" &&
     params.productsLimit === marketplacePageSize &&
     params.shopsLimit === marketplacePageSize;
 

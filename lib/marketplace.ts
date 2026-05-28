@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { ProductUnit, ShopCategory } from "@/lib/types";
 
 export const marketplacePageSize = 50;
-export const marketplaceTabValues = ["products", "shops"] as const;
+export const marketplaceTabValues = ["shops", "products"] as const;
 export type MarketplaceTab = (typeof marketplaceTabValues)[number];
 
 export type MarketplaceQueryParams = {
@@ -77,7 +77,7 @@ const marketplaceQuerySchema = z.object({
 });
 
 const marketplacePageSearchParamsSchema = z.object({
-  tab: z.enum(marketplaceTabValues).catch("products").optional(),
+  tab: z.enum(marketplaceTabValues).catch("shops").optional(),
   search: z.string().trim().max(100).catch("").optional(), 
   productsLimit: z.coerce.number().int().min(marketplacePageSize).max(500).catch(marketplacePageSize),
   shopsLimit: z.coerce.number().int().min(marketplacePageSize).max(500).catch(marketplacePageSize),
@@ -116,7 +116,7 @@ export function parseMarketplacePageSearchParams(
   });
 
   return {
-    tab: parsed.tab ?? "products",
+    tab: parsed.tab ?? "shops",
     search: parsed.search ?? "", 
     productsLimit: parsed.productsLimit,
     shopsLimit: parsed.shopsLimit,
