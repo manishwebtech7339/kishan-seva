@@ -427,7 +427,7 @@ export function LandingInstallPrimaryButton({
         <HugeiconsIcon icon={Download04Icon} size={18} />
         {buttonText}
       </Button>
-      <p className="mt-2 text-center text-xs text-muted-foreground">
+      <p className="mt-2 text-center text-xs text-muted-foreground sr-only">
         {shouldShowBanner ? t("primaryCtaBannerHint") : helperText}
       </p>
     </div>
