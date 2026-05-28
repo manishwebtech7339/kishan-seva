@@ -132,7 +132,12 @@ export default async function RootLayout({
           />
           <FirebaseProvider />
           {children}
-          <Toaster />
+           <Toaster
+      position="top-center"
+      richColors
+      closeButton
+      duration={10000}
+    />
           <Analytics />
         </Suspense>
       </body>
