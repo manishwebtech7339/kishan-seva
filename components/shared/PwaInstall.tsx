@@ -420,7 +420,7 @@ export function LandingInstallPrimaryButton({
     <div className={className}>
       <Button
         type="button"
-        className="h-12 w-full px-6 text-sm font-semibold"
+        className="h-12 w-full px-4 text-sm font-semibold"
         onClick={handleInstallClick}
         disabled={isDisabled}
       >
