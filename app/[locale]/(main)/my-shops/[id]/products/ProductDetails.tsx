@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -15,6 +14,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import MobileContainer from "@/components/shared/MobileContainer";
+import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 import PublicShareButton from "@/components/shared/PublicShareButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -157,11 +157,10 @@ export default function ProductDetails({
 
             <div className="relative aspect-[4/3] bg-muted">
               {activeImageUrl ? (
-                <Image
+                <ImageKitIoTag
                   src={activeImageUrl}
                   alt={product.name}
                   fill
-                  unoptimized
                   className="object-cover"
                 />
               ) : (
@@ -192,11 +191,10 @@ export default function ProductDetails({
                   )}
                   aria-label={t("detail.previewImage")}
                 >
-                  <Image
+                  <ImageKitIoTag
                     src={imageUrl}
                     alt={product.name}
                     fill
-                    unoptimized
                     className="object-cover"
                   />
                 </button>

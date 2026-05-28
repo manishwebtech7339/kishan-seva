@@ -17,6 +17,7 @@ import {
 import { toast } from "sonner";
 
 import AddressField from "@/components/shared/AddressField";
+import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 import MobileContainer from "@/components/shared/MobileContainer";
 import PublicShareButton from "@/components/shared/PublicShareButton";
 import { Badge } from "@/components/ui/badge";
@@ -605,14 +606,24 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
                       {previewUrl && (
                         <div className="mt-3 space-y-2">
                           <div className="relative overflow-hidden rounded-md bg-background">
-                            <Image
-                              src={previewUrl}
-                              alt={t("shop.upload.title")}
-                              width={300}
-                              height={300}
-                              unoptimized
-                              className="aspect-square w-full object-cover"
-                            />
+                            {objectPreviewUrl ? (
+                              <Image
+                                src={objectPreviewUrl}
+                                alt={t("shop.upload.title")}
+                                width={300}
+                                height={300}
+                                unoptimized
+                                className="aspect-square w-full object-cover"
+                              />
+                            ) : (
+                              <ImageKitIoTag
+                                src={previewUrl}
+                                alt={t("shop.upload.title")}
+                                width={300}
+                                height={300}
+                                className="aspect-square w-full object-cover"
+                              />
+                            )}
                           </div>
 
                           <Button

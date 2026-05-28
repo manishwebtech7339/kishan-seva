@@ -1,6 +1,7 @@
 import { Plant01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Image from "next/image";
+
+import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 
 export default function ProductImage({
   src,
@@ -21,7 +22,7 @@ export default function ProductImage({
 
   return (
     <div className={`relative overflow-hidden bg-muted ${className ?? ""}`}>
-      <Image src={src} alt={alt} fill  className="object-cover" />
+      <ImageKitIoTag src={src} alt={alt} fill className="object-cover" />
     </div>
   );
 }

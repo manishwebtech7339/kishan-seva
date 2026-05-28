@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -30,6 +29,7 @@ import type {
   MarketplaceShopListItem,
 } from "@/lib/marketplace";
 import { type ProductUnit } from "@/lib/types";
+import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 import ProductImage from "@/components/shared/ProductImage";
 import MarketplaceContactActions from "../MarketplaceContactActions";
 import PublicShareButton from "@/components/shared/PublicShareButton";
@@ -97,11 +97,10 @@ export default function MarketplaceShopView({
           <div className="relative overflow-hidden rounded-[2rem] border border-border/60 bg-card shadow-md">
             <div className="relative aspect-[1.22/1]">
               {shop.image ? (
-                <Image
+                <ImageKitIoTag
                   src={shop.image}
                   alt={shop.name}
                   fill
-                  unoptimized
                   className="object-cover"
                 />
               ) : (

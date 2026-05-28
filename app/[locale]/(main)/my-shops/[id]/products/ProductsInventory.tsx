@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -15,6 +14,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import MobileContainer from "@/components/shared/MobileContainer";
+import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 import PublicShareButton from "@/components/shared/PublicShareButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -251,11 +251,10 @@ export default function ProductsInventory({
                       >
                         <div className="relative size-20 overflow-hidden rounded-2xl bg-muted">
                           {previewImageUrl ? (
-                            <Image
+                            <ImageKitIoTag
                               src={previewImageUrl}
                               alt={product.name}
                               fill
-                              unoptimized
                               className="object-cover"
                             />
                           ) : (

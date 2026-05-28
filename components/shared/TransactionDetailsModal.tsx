@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useMemo } from "react";
 import { format } from "date-fns";
@@ -23,6 +22,7 @@ import { formatCurrency } from "@/lib/formatCurrency";
 import type { TransactionScope, TransactionType } from "@/lib/types";
 import { Calendar03Icon, Call02Icon, Edit01FreeIcons, FileText, Store03Icon, Tag02Icon, UserCircleIcon, Wallet } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 
 type TransactionDetails = {
   id: string;
@@ -238,11 +238,10 @@ export default function TransactionDetailsModal({
                       rel="noreferrer"
                       className="relative block aspect-video overflow-hidden rounded-xl border bg-muted"
                     >
-                      <Image
+                      <ImageKitIoTag
                         src={transaction.billImageUrl}
                         alt={t("history.details.billImage")}
                         fill
-                        unoptimized
                         className="object-cover"
                       />
                     </a>

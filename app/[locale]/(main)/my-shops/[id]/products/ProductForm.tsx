@@ -17,6 +17,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
 
+import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -384,11 +385,10 @@ export default function ProductForm({ shop, product }: ProductFormProps) {
                                 className="space-y-1"
                               >
                                 <div className="relative aspect-square overflow-hidden rounded-md bg-background">
-                                  <Image
+                                  <ImageKitIoTag
                                     src={imageUrl}
                                     alt={product?.name ?? t("form.imageAlt")}
                                     fill
-                                    unoptimized
                                     className="object-cover"
                                   />
 

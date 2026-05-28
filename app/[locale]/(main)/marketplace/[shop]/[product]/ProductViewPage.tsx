@@ -2,8 +2,8 @@
 import Link from "next/link"; 
 import { Eye } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Image from "next/image";
 
+import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 import MobileContainer from "@/components/shared/MobileContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -39,7 +39,7 @@ const unitT =   useTranslations("Products.units");
     
     {/* Primary Image */}
     <div className="aspect-video relative rounded-xl overflow-hidden">
-      <Image
+      <ImageKitIoTag
         src={primaryImage}
         alt={product.name}
         fill
@@ -59,7 +59,7 @@ const unitT =   useTranslations("Products.units");
               : "border-transparent"
           }`}
         >
-          <Image
+          <ImageKitIoTag
             src={image}
             alt={`${product.name} ${index + 1}`}
             fill

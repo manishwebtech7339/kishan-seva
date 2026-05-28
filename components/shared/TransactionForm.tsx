@@ -55,6 +55,7 @@ import {
 } from "@/lib/types";
 import { compressImage } from "@/lib/compressImage";
 import { uploadImageFile } from "@/lib/uploadImageFiles";
+import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 
 type ShopOption = {
   id: string;
@@ -560,16 +561,22 @@ export default function TransactionForm({
 
                         {pendingBillImage || savedBillImageUrl ? (
                           <div className="relative aspect-video overflow-hidden rounded-md border bg-background">
-                            <Image
-                              src={
-                                pendingBillImage?.previewUrl ||
-                                savedBillImageUrl
-                              }
-                              alt={t("fields.billImage")}
-                              fill
-                              unoptimized
-                              className="object-cover"
-                            />
+                            {pendingBillImage ? (
+                              <Image
+                                src={pendingBillImage.previewUrl}
+                                alt={t("fields.billImage")}
+                                fill
+                                unoptimized
+                                className="object-cover"
+                              />
+                            ) : (
+                              <ImageKitIoTag
+                                src={savedBillImageUrl}
+                                alt={t("fields.billImage")}
+                                fill
+                                className="object-cover"
+                              />
+                            )}
 
                             <Button
                               type="button"
