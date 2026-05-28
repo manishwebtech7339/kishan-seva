@@ -122,7 +122,7 @@ export default function TransactionDetailsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="overflow-hidden border-0 p-0 sm:max-w-lg">
+      <DialogContent className="overflow-x-hidden border-0 p-0 sm:max-w-lg">
         <div className="relative">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-background to-background" />
 
