@@ -19,6 +19,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import HeaderSettingsMenu from "@/components/shared/HeaderSettingsMenu";
+import { InstallAppFloatingBadge } from "@/components/shared/PwaInstall";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -447,6 +448,7 @@ export default async function Home() {
           </div>
         </section>
       </div>
+      <InstallAppFloatingBadge />
     </main>
   );
 }
