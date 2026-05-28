@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useMemo } from "react";
 import { format } from "date-fns";
@@ -35,6 +36,7 @@ type TransactionDetails = {
   shopName: string | null;
   referenceName: string | null;
   referencePhone: string | null;
+  billImageUrl: string | null;
 };
 
 type TransactionDetailsModalProps = {
@@ -224,6 +226,28 @@ export default function TransactionDetailsModal({
                   }
                   multiline
                 />
+
+                {transaction.billImageUrl ? (
+                  <div className="space-y-2">
+                    <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                      {t("history.details.billImage")}
+                    </p>
+                    <a
+                      href={transaction.billImageUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="relative block aspect-video overflow-hidden rounded-xl border bg-muted"
+                    >
+                      <Image
+                        src={transaction.billImageUrl}
+                        alt={t("history.details.billImage")}
+                        fill
+                        unoptimized
+                        className="object-cover"
+                      />
+                    </a>
+                  </div>
+                ) : null}
               </div>
 
               <div className="mt-6 grid gap-3">

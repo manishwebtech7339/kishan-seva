@@ -30,6 +30,7 @@ type TransactionRecord = {
     name?: string | null;
     phone?: string | null;
   } | null;
+  billImageUrl?: string | null;
 };
 
 export default async function EditTransactionPage({
@@ -77,6 +78,7 @@ export default async function EditTransactionPage({
         referenceName: transaction.reference?.name ?? "",
         referencePhone: transaction.reference?.phone ?? "",
         note: transaction.note ?? "",
+        billImageUrl: transaction.billImageUrl ?? "",
       }}
       shops={shops.map((shop) => ({
         id: String(shop._id),

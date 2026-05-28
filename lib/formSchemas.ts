@@ -194,6 +194,13 @@ export function createTransactionSchema(t: TranslationFn) {
         maxLength: 500,
         maxMessageKey: "maxNote",
       }),
+      billImage: z.any().optional(),
+      billImageUrl: z
+        .string()
+        .trim()
+        .url({ message: t("invalidBillImageUrl") })
+        .optional()
+        .or(z.literal("")),
     })
     .superRefine((values, ctx) => {
       if (values.scope === "shop" && !values.shopId?.trim()) {

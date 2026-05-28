@@ -1,13 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { 
+import {
+  Cancel01Icon,
   CheckCircle,
   CornIcon,
   Location01Icon,
@@ -51,6 +53,8 @@ import {
   type CreateTransactionApiResponse,
   type TransactionCategory,
 } from "@/lib/types";
+import { compressImage } from "@/lib/compressImage";
+import { uploadImageFile } from "@/lib/uploadImageFiles";
 
 type ShopOption = {
   id: string;
@@ -76,6 +80,9 @@ const categoryIcons: Record<TransactionCategory, typeof Plant01Icon> = {
   other: Store04Icon,
 };
 
+const maxBillImageSizeMB = 5;
+const maxBillImageSizeBytes = maxBillImageSizeMB * 1024 * 1024;
+
 function getTodayDateInput() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -93,6 +100,7 @@ function getDefaultValues(
       | "referenceName"
       | "referencePhone"
       | "note"
+      | "billImageUrl"
     >
   >,
 ) {
@@ -108,6 +116,8 @@ function getDefaultValues(
     referenceName: settings?.referenceName ?? "",
     referencePhone: settings?.referencePhone ?? "",
     note: settings?.note ?? "",
+    billImage: undefined,
+    billImageUrl: settings?.billImageUrl ?? "",
   } satisfies Partial<TransactionFormValues>;
 }
 
@@ -119,12 +129,22 @@ export default function TransactionForm({
   const router = useRouter();
   const t = useTranslations("Transactions");
   const v = useTranslations("Transactions.validation");
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const previewUrlRef = useRef<string | null>(null);
   const isEditMode = Boolean(transactionId);
+  const [savedBillImageUrl, setSavedBillImageUrl] = useState(
+    initialValues?.billImageUrl ?? "",
+  );
+  const [pendingBillImage, setPendingBillImage] = useState<{
+    file: File;
+    previewUrl: string;
+  } | null>(null);
 
   const schema = useMemo(() => createTransactionSchema(v), [v]);
   const {
     control,
     handleSubmit,
+    clearErrors,
     setError,
     setValue,
     reset,
@@ -138,13 +158,106 @@ export default function TransactionForm({
   const scope = useWatch({ control, name: "scope" });
   const selectedCategory = useWatch({ control, name: "category" });
 
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+      }
+    };
+  }, []);
+
   const categoryOptions = transactionCategoryValues.map((value) => ({
     value,
     label: t(`categories.${value}`),
     icon: categoryIcons[value],
   }));
 
+  function clearPendingBillImage() {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
+
+    setPendingBillImage(null);
+    setValue("billImage", undefined, { shouldValidate: true });
+  }
+
+  async function handleBillImageSelection(fileList?: FileList | null) {
+    const file = fileList?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    if (file.size > maxBillImageSizeBytes) {
+      setError("billImage", {
+        type: "manual",
+        message: v("maxBillImageSize", { count: maxBillImageSizeMB }),
+      });
+      toast.error(t("toast.maxBillImageSize", { count: maxBillImageSizeMB }));
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+
+      return;
+    }
+
+    try {
+      const compressedFile = await compressImage(file, {
+        maxWidthOrHeight: 1280,
+        maxSizeMB: 1,
+        useWebWorker: true,
+      });
+      const previewUrl = URL.createObjectURL(compressedFile);
+
+      clearPendingBillImage();
+      previewUrlRef.current = previewUrl;
+      setPendingBillImage({
+        file: compressedFile,
+        previewUrl,
+      });
+      setSavedBillImageUrl("");
+      setValue("billImage", compressedFile, { shouldValidate: true });
+      setValue("billImageUrl", "", { shouldValidate: true });
+      clearErrors(["billImage", "billImageUrl"]);
+    } catch {
+      setError("billImage", {
+        type: "manual",
+        message: t("toast.imageUploadFailed"),
+      });
+      toast.error(t("toast.imageUploadFailed"));
+    } finally {
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
+  }
+
+  function removeBillImage() {
+    clearPendingBillImage();
+    setSavedBillImageUrl("");
+    setValue("billImageUrl", "", { shouldValidate: true });
+    clearErrors(["billImage", "billImageUrl"]);
+  }
+
   async function onSubmit(values: TransactionFormValues) {
+    let billImageUrl = savedBillImageUrl || values.billImageUrl || "";
+
+    try {
+      if (pendingBillImage) {
+        billImageUrl = await uploadImageFile(pendingBillImage.file, {
+          folder: "/kishan-seva/transactions/bills",
+          uploadFailedMessage: t("toast.imageUploadFailed"),
+        });
+      }
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : t("toast.imageUploadFailed"),
+      );
+      return;
+    }
+
     const response = await fetch(
       transactionId
         ? `/api/users/transactions/${transactionId}`
@@ -154,7 +267,11 @@ export default function TransactionForm({
         headers: {
           "content-type": "application/json",
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          ...values,
+          billImage: undefined,
+          billImageUrl,
+        }),
       },
     );
 
@@ -199,6 +316,8 @@ export default function TransactionForm({
         category: values.category,
       }),
     );
+    setSavedBillImageUrl("");
+    clearPendingBillImage();
   }
 
   return (
@@ -408,6 +527,71 @@ export default function TransactionForm({
                     </Field>
                   )}
                 />
+
+              <Controller
+                name="billImage"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel>{t("fields.billImage")}</FieldLabel>
+                    <FieldContent>
+                      <div className="space-y-3 rounded-md border border-dashed bg-muted/40 p-3">
+                        <Input
+                          ref={(node) => {
+                            fileInputRef.current = node;
+                            field.ref(node);
+                          }}
+                          type="file"
+                          accept="image/*"
+                          name={field.name}
+                          onBlur={field.onBlur}
+                          onChange={(event) =>
+                            handleBillImageSelection(event.target.files)
+                          }
+                          disabled={isSubmitting}
+                          aria-label={t("fields.billImage")}
+                        />
+
+                        <small className="block text-muted-foreground">
+                          {t("fields.billImageHelper", {
+                            count: maxBillImageSizeMB,
+                          })}
+                        </small>
+
+                        {pendingBillImage || savedBillImageUrl ? (
+                          <div className="relative aspect-video overflow-hidden rounded-md border bg-background">
+                            <Image
+                              src={
+                                pendingBillImage?.previewUrl ||
+                                savedBillImageUrl
+                              }
+                              alt={t("fields.billImage")}
+                              fill
+                              unoptimized
+                              className="object-cover"
+                            />
+
+                            <Button
+                              type="button"
+                              variant="secondary"
+                              size="icon-sm"
+                              className="absolute right-2 top-2 size-7 rounded-full"
+                              onClick={removeBillImage}
+                              aria-label={t("fields.removeBillImage")}
+                            >
+                              <HugeiconsIcon icon={Cancel01Icon} size={14} />
+                            </Button>
+                          </div>
+                        ) : null}
+
+                        {fieldState.invalid && (
+                          <FieldError errors={[fieldState.error]} />
+                        )}
+                      </div>
+                    </FieldContent>
+                  </Field>
+                )}
+              />
 
               <section className="space-y-3 border-t pt-4">
                 <div className="space-y-1">

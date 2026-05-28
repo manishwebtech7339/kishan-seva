@@ -66,6 +66,7 @@ type TransactionHistoryItem = {
   shopName: string | null;
   referenceName: string | null;
   referencePhone: string | null;
+  billImageUrl: string | null;
 };
 
 type ShopFilterItem = {

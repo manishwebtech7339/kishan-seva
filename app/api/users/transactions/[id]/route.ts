@@ -22,6 +22,7 @@ const transactionServerMessages: Record<string, string> = {
   requiredReferenceName: "Add a name when a phone number is provided.",
   maxReferenceName: "Name is too long.",
   maxNote: "Notes are too long.",
+  invalidBillImageUrl: "Upload a valid bill image.",
 };
 
 const transactionSchema = createTransactionSchema(
@@ -86,6 +87,7 @@ export async function PUT(
     const referenceName = validation.data.referenceName?.trim();
     const referencePhone = validation.data.referencePhone?.trim();
     const note = validation.data.note?.trim();
+    const billImageUrl = validation.data.billImageUrl?.trim();
 
     transaction.shopId =
       validation.data.scope === "shop" ? validation.data.shopId?.trim() : null;
@@ -95,6 +97,7 @@ export async function PUT(
     transaction.amount = validation.data.amount;
     transaction.date = new Date(`${validation.data.date}T12:00:00`);
     transaction.note = note || null;
+    transaction.billImageUrl = billImageUrl || null;
     transaction.reference = referenceName
       ? {
           name: referenceName,

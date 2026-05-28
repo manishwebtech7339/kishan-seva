@@ -712,7 +712,10 @@
       "date": "Date",
       "referenceName": "Name",
       "referencePhone": "Phone number",
-      "note": "Notes"
+      "note": "Notes",
+      "billImage": "Bill image",
+      "billImageHelper": "Optional. Choose an image up to {count} MB. It is compressed before saving.",
+      "removeBillImage": "Remove bill image"
     },
     "scope": {
       "personal": "Personal",
@@ -754,7 +757,9 @@
     "toast": {
       "saved": "Transaction saved.",
       "updated": "Transaction updated.",
-      "saveFailed": "Unable to save the transaction right now."
+      "saveFailed": "Unable to save the transaction right now.",
+      "imageUploadFailed": "Unable to upload the bill image.",
+      "maxBillImageSize": "Choose an image up to {count} MB."
     },
     "history": {
       "eyebrow": "Transactions overview",
@@ -803,6 +808,7 @@
         "reference": "Reference",
         "phone": "Phone",
         "note": "Note",
+        "billImage": "Bill image",
         "emptyNote": "No note added",
         "edit": "Edit transaction",
         "sendWhatsapp": "Share on WhatsApp",
@@ -820,7 +826,9 @@
       "requiredShop": "Choose a shop for shop transactions.",
       "requiredReferenceName": "Add a name when a phone number is provided.",
       "maxReferenceName": "Name is too long.",
-      "maxNote": "Notes are too long."
+      "maxNote": "Notes are too long.",
+      "invalidBillImageUrl": "Upload a valid bill image.",
+      "maxBillImageSize": "Choose an image up to {count} MB."
     }
   },
   "Profile": {

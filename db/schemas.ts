@@ -392,6 +392,11 @@ const transactionSchema = new Schema(
       type: transactionReferenceSchema,
       default: undefined,
     },
+    billImageUrl: {
+      type: String,
+      trim: true,
+      default: null,
+    },
   },
   {
     timestamps: true,

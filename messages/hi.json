@@ -727,7 +727,10 @@
       "date": "तारीख",
       "referenceName": "नाम",
       "referencePhone": "फोन नंबर",
-      "note": "नोट्स"
+      "note": "नोट्स",
+      "billImage": "बिल की फोटो",
+      "billImageHelper": "वैकल्पिक। {count} MB तक की फोटो चुनें। सेव करने से पहले यह कंप्रेस होगी।",
+      "removeBillImage": "बिल की फोटो हटाएं"
     },
     "scope": {
       "personal": "निजी",
@@ -769,7 +772,9 @@
     "toast": {
       "saved": "लेन-देन सेव हो गया।",
       "updated": "लेन-देन अपडेट हो गया।",
-      "saveFailed": "अभी लेन-देन सेव नहीं हो पा रहा है।"
+      "saveFailed": "अभी लेन-देन सेव नहीं हो पा रहा है।",
+      "imageUploadFailed": "बिल की फोटो अपलोड नहीं हो पा रही है।",
+      "maxBillImageSize": "{count} MB तक की फोटो चुनें।"
     },
     "history": {
       "eyebrow": "लेन-देन ओवरव्यू",
@@ -818,6 +823,7 @@
         "reference": "रेफरेंस",
         "phone": "फोन",
         "note": "नोट",
+        "billImage": "बिल की फोटो",
         "emptyNote": "कोई नोट नहीं जोड़ा गया",
         "edit": "लेन-देन बदलें",
         "sendWhatsapp": "WhatsApp पर शेयर करें",
@@ -835,7 +841,9 @@
       "requiredShop": "दुकान के लेन-देन के लिए दुकान चुनें।",
       "requiredReferenceName": "फोन नंबर देने पर नाम भी जोड़ें।",
       "maxReferenceName": "नाम बहुत लंबा है।",
-      "maxNote": "नोट्स बहुत लंबे हैं।"
+      "maxNote": "नोट्स बहुत लंबे हैं।",
+      "invalidBillImageUrl": "सही बिल फोटो अपलोड करें।",
+      "maxBillImageSize": "{count} MB तक की फोटो चुनें।"
     }
   },
   "Profile": {

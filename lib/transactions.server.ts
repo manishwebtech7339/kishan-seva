@@ -41,6 +41,7 @@ export type TransactionHistoryData = {
     shopName: string | null;
     referenceName: string | null;
     referencePhone: string | null;
+    billImageUrl: string | null;
   }>;
 };
 
@@ -199,6 +200,7 @@ export async function getUserTransactionHistory(userId: string) {
         : null,
       referenceName: transaction.reference?.name ?? null,
       referencePhone: transaction.reference?.phone ?? null,
+      billImageUrl: transaction.billImageUrl ?? null,
     })),
   } satisfies TransactionHistoryData;
 }
