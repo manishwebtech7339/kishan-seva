@@ -299,3 +299,137 @@ export function InstallAppBanner() {
     </div>
   );
 }
+
+export function InstallAppFloatingBadge() {
+  const t = useTranslations("AppShell.installPrompt");
+  const { shouldShowBanner, isIosInstallable, beginInstall, dismissBanner } =
+    usePwaInstall();
+
+  if (!shouldShowBanner) {
+    return null;
+  }
+
+  async function handleInstall() {
+    const result = await beginInstall();
+
+    if (result === "instructions") {
+      toast(t("iosToastTitle"), {
+        description: t("iosToastDescription"),
+      });
+    }
+  }
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-3">
+      <div className="pointer-events-auto w-full max-w-sm animate-in slide-in-from-bottom-4 fade-in duration-300 rounded-3xl border border-border/60 bg-background/95 p-3 shadow-lg backdrop-blur">
+        <div className="flex items-start gap-3">
+          <div className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+            <HugeiconsIcon icon={Download04Icon} size={18} />
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-foreground">{t("title")}</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              {isIosInstallable ? t("iosDescription") : t("description")}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-3 flex gap-2">
+          <Button type="button" size="sm" className="flex-1" onClick={handleInstall}>
+            {isIosInstallable ? t("howToInstall") : t("install")}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="flex-1"
+            onClick={dismissBanner}
+          >
+            {t("later")}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type LandingInstallPrimaryButtonProps = {
+  className?: string;
+};
+
+export function LandingInstallPrimaryButton({
+  className,
+}: LandingInstallPrimaryButtonProps) {
+  const t = useTranslations("AppShell.installPrompt");
+  const { canInstall, shouldShowBanner, isIosInstallable, beginInstall } =
+    usePwaInstall();
+  const [isInstalling, setIsInstalling] = useState(false);
+  const isDisabled = isInstalling;
+
+  async function handleInstallClick() {
+    if (isDisabled) {
+      return;
+    }
+
+    setIsInstalling(true);
+
+    try {
+      const result = await beginInstall();
+
+      if (result === "accepted") {
+        toast(t("installed"), {
+          description: t("primaryCtaReady"),
+        });
+        return;
+      }
+
+      if (result === "instructions") {
+        toast(t("iosToastTitle"), {
+          description: t("iosToastDescription"),
+        });
+        return;
+      }
+
+      if (result === "dismissed") {
+        toast(t("dismissed"), {
+          description: t("primaryCtaReady"),
+        });
+        return;
+      }
+
+      toast(t("unavailableTitle"), {
+        description: t("unavailableDescription"),
+      });
+    } finally {
+      setIsInstalling(false);
+    }
+  }
+
+  const buttonText = isInstalling
+    ? t("installing")
+    : isIosInstallable
+      ? t("howToInstall")
+      : t("install");
+
+  const helperText = canInstall
+    ? t("primaryCtaReady")
+    : t("primaryCtaUnavailable");
+
+  return (
+    <div className={className}>
+      <Button
+        type="button"
+        className="h-12 w-full px-6 text-sm font-semibold"
+        onClick={handleInstallClick}
+        disabled={isDisabled}
+      >
+        <HugeiconsIcon icon={Download04Icon} size={18} />
+        {buttonText}
+      </Button>
+      <p className="mt-2 text-center text-xs text-muted-foreground">
+        {shouldShowBanner ? t("primaryCtaBannerHint") : helperText}
+      </p>
+    </div>
+  );
+}

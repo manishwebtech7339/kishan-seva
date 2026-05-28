@@ -19,6 +19,10 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import HeaderSettingsMenu from "@/components/shared/HeaderSettingsMenu";
+import {
+  InstallAppFloatingBadge,
+  LandingInstallPrimaryButton,
+} from "@/components/shared/PwaInstall";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -241,9 +245,7 @@ export default async function Home() {
               <Link href={`${localizePathname("/auth/phone", appLocale)}?intent=login`}>{t("hero.secondaryCta")}</Link>
             </Button>
 
-            <Button asChild size="sm">
-              <Link href={localizePathname("/auth/phone", appLocale)}>{t("nav.start")}</Link>
-            </Button>
+            <LandingInstallPrimaryButton className="w-36 sm:w-40" />
           </div>
         </div>
       </header>
@@ -447,6 +449,7 @@ export default async function Home() {
           </div>
         </section>
       </div>
+      <InstallAppFloatingBadge />
     </main>
   );
 }
