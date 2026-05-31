@@ -254,6 +254,9 @@ export default function KhatabookImportClient() {
 
   return (
     <div className="space-y-4">
+
+      {hasRecords ?
+     null :
       <Card className="py-0">
         <CardContent className="space-y-4 p-4">
           <div
@@ -296,6 +299,7 @@ export default function KhatabookImportClient() {
           </div>
         </CardContent>
       </Card>
+      }
 
       {hasRecords ? (
         <div className="relative space-y-4">
