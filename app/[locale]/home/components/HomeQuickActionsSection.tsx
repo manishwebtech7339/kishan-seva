@@ -48,7 +48,7 @@ export default async function HomeQuickActionsSection({
     {
       href: "/transactions/import/khatabook",
       label: t("dashboard.quickActions.importKhatabook"),
-      description: t("dashboard.quickActions.importKhatabookDescription"),
+      // description: t("dashboard.quickActions.importKhatabookDescription"),
       icon: DatabaseImportIcon,
       variant: "outline" as const,
     },
@@ -89,11 +89,11 @@ export default async function HomeQuickActionsSection({
                 <HugeiconsIcon icon={action.icon} size={18} />
                 <span className="flex flex-col items-start gap-0.5 text-left">
                   <span>{action.label}</span>
-                  {"description" in action ? (
+                  {/* {"description" in action ? (
                     <span className="whitespace-normal text-xs font-normal leading-snug text-muted-foreground">
                       {action.description}
                     </span>
-                  ) : null}
+                  ) : null} */}
                 </span>
               </Link>
             </Button>
