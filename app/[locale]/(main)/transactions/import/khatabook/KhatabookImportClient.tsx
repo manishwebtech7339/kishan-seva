@@ -254,7 +254,7 @@ export default function KhatabookImportClient() {
 
   return (
     <div className="space-y-4">
-      <Card>
+      <Card className="py-0">
         <CardContent className="space-y-4 p-4">
           <div
             className={cn(
@@ -298,8 +298,8 @@ export default function KhatabookImportClient() {
       </Card>
 
       {hasRecords ? (
-        <>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="relative space-y-4">
+          <div className="grid gap-3 grid-cols-1">
             <SummaryCard label={t("summary.totalRecords")} value={summary.found} />
             <SummaryCard
               label={t("summary.totalGiven")}
@@ -311,7 +311,7 @@ export default function KhatabookImportClient() {
             />
           </div>
 
-          <Card>
+          <Card className="py-0">
             <CardContent className="space-y-4 p-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
@@ -438,9 +438,12 @@ export default function KhatabookImportClient() {
                 ))}
               </div>
 
-              <Button
+             
+            </CardContent>
+          </Card>
+           <Button
                 type="button"
-                className="w-full"
+                className="w-full sticky bottom-4"
                 disabled={isImporting || selectedRecords.length === 0}
                 onClick={() => void importTransactions()}
               >
@@ -451,9 +454,7 @@ export default function KhatabookImportClient() {
                 )}
                 {isImporting ? t("importing") : t("import")}
               </Button>
-            </CardContent>
-          </Card>
-        </>
+        </div>
       ) : null}
     </div>
   );
@@ -467,7 +468,7 @@ function SummaryCard({
   value: string | number;
 }) {
   return (
-    <Card>
+    <Card className="py-0">
       <CardContent className="p-4">
         <p className="text-sm text-muted-foreground">{label}</p>
         <p className="mt-1 text-xl font-semibold">{value}</p>
