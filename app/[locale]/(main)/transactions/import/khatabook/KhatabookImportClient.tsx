@@ -441,9 +441,11 @@ export default function KhatabookImportClient() {
              
             </CardContent>
           </Card>
+          <div className="sticky bottom-0 bg-accent/50 -mx-4 px-4 py-2">
+
            <Button
                 type="button"
-                className="w-full sticky bottom-4"
+                className="w-full"
                 disabled={isImporting || selectedRecords.length === 0}
                 onClick={() => void importTransactions()}
               >
@@ -454,6 +456,7 @@ export default function KhatabookImportClient() {
                 )}
                 {isImporting ? t("importing") : t("import")}
               </Button>
+                </div>
         </div>
       ) : null}
     </div>
