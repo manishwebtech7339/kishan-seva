@@ -184,6 +184,8 @@
         "title": "Quick Actions",
         "addTransaction": "Add Transaction",
         "viewLedger": "View Ledger",
+        "importKhatabook": "Import Khatabook",
+        "importKhatabookDescription": "Import your existing Khatabook transactions",
         "manageShops": "My Shops",
         "editProfile": "Edit Profile",
         "helperWithShops": "{count} shops ready for entries",
@@ -230,6 +232,51 @@
         "description": "Save personal or shop income and expenses with category, date, and contact details.",
         "cta": "Add transaction"
       }
+    }
+  },
+  "KhatabookImport": {
+    "eyebrow": "PDF import",
+    "title": "Import Khatabook",
+    "description": "Upload a Khatabook PDF, review the detected entries, and import only the records you choose.",
+    "upload": {
+      "title": "Upload Khatabook PDF",
+      "description": "Drop your PDF here or choose a file from your device.",
+      "chooseFile": "Choose PDF",
+      "extracting": "Extracting..."
+    },
+    "summary": {
+      "totalRecords": "Total Records Found",
+      "totalGiven": "Total Amount Given",
+      "totalReceived": "Total Amount Received"
+    },
+    "preview": {
+      "title": "Preview records",
+      "selected": "{count} of {total} selected",
+      "selectAll": "Select all",
+      "deselectAll": "Deselect all",
+      "record": "Record {number}",
+      "remove": "Remove record"
+    },
+    "columns": {
+      "name": "Name",
+      "date": "Date",
+      "amount": "Amount",
+      "type": "Type",
+      "note": "Note"
+    },
+    "types": {
+      "youGave": "You Gave",
+      "youGot": "You Got"
+    },
+    "import": "Import Transactions",
+    "importing": "Importing...",
+    "toast": {
+      "onlyPdf": "Only PDF files are supported.",
+      "maxSize": "Upload a PDF up to 8 MB.",
+      "extractFailed": "Unable to extract transactions.",
+      "extracted": "{count} records found.",
+      "selectRecords": "Select at least one valid record.",
+      "importFailed": "Unable to import transactions."
     }
   },
   "AuthStart": {

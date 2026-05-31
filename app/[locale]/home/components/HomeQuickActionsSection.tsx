@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import {
   Add01Icon,
+  DatabaseImportIcon,
   Store04Icon,
   TransactionHistoryIcon,
   UserIcon,
@@ -45,6 +46,13 @@ export default async function HomeQuickActionsSection({
       variant: "outline" as const,
     },
     {
+      href: "/transactions/import/khatabook",
+      label: t("dashboard.quickActions.importKhatabook"),
+      description: t("dashboard.quickActions.importKhatabookDescription"),
+      icon: DatabaseImportIcon,
+      variant: "outline" as const,
+    },
+    {
       href: "/my-shops",
       label: t("dashboard.quickActions.manageShops"),
       icon: Store04Icon,
@@ -70,10 +78,23 @@ export default async function HomeQuickActionsSection({
       <div className="-mx-1 overflow-x-auto pb-2">
         <div className="flex min-w-max gap-3 px-1">
           {quickActions.map((action) => (
-            <Button key={action.href} asChild variant={action.variant} size="sm">
-              <Link href={action.href}>
+            <Button
+              key={action.href}
+              asChild
+              variant={action.variant}
+              size="sm"
+              className="h-auto min-h-9 justify-start py-2"
+            >
+              <Link href={action.href} className="max-w-52">
                 <HugeiconsIcon icon={action.icon} size={18} />
-                {action.label}
+                <span className="flex flex-col items-start gap-0.5 text-left">
+                  <span>{action.label}</span>
+                  {"description" in action ? (
+                    <span className="whitespace-normal text-xs font-normal leading-snug text-muted-foreground">
+                      {action.description}
+                    </span>
+                  ) : null}
+                </span>
               </Link>
             </Button>
           ))}

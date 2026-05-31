@@ -199,6 +199,8 @@
         "title": "जल्दी काम",
         "addTransaction": "लेन-देन जोड़ें",
         "viewLedger": "खाता देखें",
+        "importKhatabook": "Khatabook आयात करें",
+        "importKhatabookDescription": "अपने पुराने Khatabook लेन-देन आयात करें",
         "manageShops": "मेरी दुकानें",
         "editProfile": "प्रोफाइल बदलें",
         "helperWithShops": "{count} दुकानें एंट्री के लिए तैयार हैं",
@@ -245,6 +247,51 @@
         "description": "कैटेगरी, तारीख और संपर्क जानकारी के साथ अपना या दुकान का कमाई-खर्च सेव करें।",
         "cta": "लेन-देन जोड़ें"
       }
+    }
+  },
+  "KhatabookImport": {
+    "eyebrow": "PDF आयात",
+    "title": "Khatabook आयात करें",
+    "description": "Khatabook PDF अपलोड करें, मिली हुई एंट्री देखें, और केवल चुनी हुई एंट्री आयात करें।",
+    "upload": {
+      "title": "Khatabook PDF अपलोड करें",
+      "description": "अपनी PDF यहां छोड़ें या डिवाइस से फाइल चुनें।",
+      "chooseFile": "PDF चुनें",
+      "extracting": "निकाला जा रहा है..."
+    },
+    "summary": {
+      "totalRecords": "कुल रिकॉर्ड मिले",
+      "totalGiven": "कुल दी गई राशि",
+      "totalReceived": "कुल मिली राशि"
+    },
+    "preview": {
+      "title": "रिकॉर्ड देखें",
+      "selected": "{count} में से {total} चुने गए",
+      "selectAll": "सभी चुनें",
+      "deselectAll": "सभी हटाएं",
+      "record": "रिकॉर्ड {number}",
+      "remove": "रिकॉर्ड हटाएं"
+    },
+    "columns": {
+      "name": "नाम",
+      "date": "तारीख",
+      "amount": "राशि",
+      "type": "प्रकार",
+      "note": "नोट"
+    },
+    "types": {
+      "youGave": "आपने दिया",
+      "youGot": "आपको मिला"
+    },
+    "import": "लेन-देन आयात करें",
+    "importing": "आयात हो रहा है...",
+    "toast": {
+      "onlyPdf": "केवल PDF फाइल समर्थित है।",
+      "maxSize": "8 MB तक की PDF अपलोड करें।",
+      "extractFailed": "लेन-देन निकालने में समस्या हुई।",
+      "extracted": "{count} रिकॉर्ड मिले।",
+      "selectRecords": "कम से कम एक सही रिकॉर्ड चुनें।",
+      "importFailed": "लेन-देन आयात नहीं हो सके।"
     }
   },
   "AuthStart": {
