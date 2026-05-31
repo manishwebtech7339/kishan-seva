@@ -441,7 +441,7 @@ export default function KhatabookImportClient() {
              
             </CardContent>
           </Card>
-          <div className="sticky bottom-0 bg-accent/50 -mx-4 px-4 py-2">
+          <div className="sticky bottom-[-16px] bg-background p-4">
 
            <Button
                 type="button"
