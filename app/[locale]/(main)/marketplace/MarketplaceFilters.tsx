@@ -469,7 +469,7 @@ export default function MarketplaceFilters({
               </Button>
 
               <div className="space-y-2">
-                <InputGroup className="h-12 bg-background">
+                <InputGroup className="h-12 bg-background border">
                   <InputGroupAddon>
                     <HugeiconsIcon icon={MapsLocation01Icon} className="text-primary" />
                   </InputGroupAddon>
@@ -485,7 +485,7 @@ export default function MarketplaceFilters({
                     <InputGroupAddon align="inline-end">
                       <InputGroupButton
                         size="xs"
-                        variant="ghost"
+                        // variant="ghost"
                         onClick={() => applyLocation(null)}
                       >
                         {t("filters.clearLocation")}
