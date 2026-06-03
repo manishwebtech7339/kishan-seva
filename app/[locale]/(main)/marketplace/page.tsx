@@ -36,6 +36,7 @@ export async function generateMetadata({
   const query = params.search.trim();
   const hasNonCanonicalFilters =
     Boolean(query) ||
+    Boolean(params.location) ||
     params.tab !== "shops" ||
     params.productsLimit !== marketplacePageSize ||
     params.shopsLimit !== marketplacePageSize;
@@ -99,6 +100,7 @@ async function MarketplacePageContent({
   const seoT = await getTranslations("Metadata");
   const isCanonicalMarketplacePage =
     !params.search.trim() &&
+    !params.location &&
     params.tab === "shops" &&
     params.productsLimit === marketplacePageSize &&
     params.shopsLimit === marketplacePageSize;
@@ -110,11 +112,13 @@ async function MarketplacePageContent({
       search: params.search, 
       limit: params.productsLimit,
       offset: 0,
+      location: params.location,
     }),
     getMarketplaceShops({
       search: params.search, 
       limit: params.shopsLimit,
       offset: 0,
+      location: params.location,
     }),
   ]);
   const structuredData = {
@@ -131,6 +135,13 @@ async function MarketplacePageContent({
       : `${localizedUrl("/marketplace", appLocale)}?${new URLSearchParams({
           tab: params.tab,
           ...(params.search.trim() ? { search: params.search.trim() } : {}),
+          ...(params.location
+            ? {
+                lat: String(params.location.latitude),
+                lng: String(params.location.longitude),
+                radiusKm: String(params.location.radiusKm),
+              }
+            : {}),
         }).toString()}`,
     inLanguage: locale,
     mainEntity: {
@@ -182,6 +193,7 @@ async function MarketplacePageContent({
           <MarketplaceFilters
             search={params.search} 
             activeTab={params.tab}
+            location={params.location}
           />
         </section>
 

@@ -37,9 +37,11 @@ type MarketplaceProps = {
 function ProductCard({
   item,
   unitLabel,
+  distanceLabel,
 }: {
   item: MarketplaceProductListItem;
   unitLabel: string;
+  distanceLabel: string | null;
 }) {
   return (
     <Link href={`/marketplace/${item.shopSlug}/${item.slug}`} className="block">
@@ -73,9 +75,17 @@ function ProductCard({
               <Badge variant="outline">{unitLabel}</Badge>
             </div>
 
-            <p className="truncate text-xs text-muted-foreground">
-              {item.stockQuantity} {unitLabel} available
-            </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+              <span>
+                {item.stockQuantity} {unitLabel} available
+              </span>
+              {distanceLabel ? (
+                <span className="inline-flex items-center gap-1">
+                  <HugeiconsIcon icon={Location01Icon} size={12} />
+                  {distanceLabel}
+                </span>
+              ) : null}
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -86,9 +96,11 @@ function ProductCard({
 function ShopCard({
   item,
   categoryLabels,
+  distanceLabel,
 }: {
   item: MarketplaceShopListItem;
   categoryLabels: Record<ShopCategory, string>;
+  distanceLabel: string | null;
 }) {
   return (
     <Link href={`/marketplace/${item.slug}`} className="block">
@@ -112,6 +124,12 @@ function ShopCard({
                 <HugeiconsIcon icon={Location01Icon} size={14} className="mt-0.5 shrink-0" />
                 <p className="line-clamp-2">{item.address}</p>
               </div>
+              {distanceLabel ? (
+                <p className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+                  <HugeiconsIcon icon={Location01Icon} size={12} />
+                  {distanceLabel}
+                </p>
+              ) : null}
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -144,6 +162,10 @@ export default async function Marketplace({
     getTranslations("AuthProfile.shop.categories"),
   ]);
   const categoryLabels = getShopCategoryLabelMap(shopCategoryT);
+  const formatDistance = (distanceKm: number | null) =>
+    distanceKm === null
+      ? null
+      : t("distanceAway", { distance: distanceKm.toFixed(1) });
 
   const currentState = activeTab === "products" ? products : shops;
   const tabHref = (tab: MarketplaceTab) => {
@@ -206,10 +228,16 @@ export default async function Marketplace({
                   key={item.id}
                   item={item}
                   unitLabel={productUnitT(item.unit)}
+                  distanceLabel={formatDistance(item.distanceKm)}
                 />
               ))
             : shops.items.map((item) => (
-                <ShopCard key={item.id} item={item} categoryLabels={categoryLabels} />
+                <ShopCard
+                  key={item.id}
+                  item={item}
+                  categoryLabels={categoryLabels}
+                  distanceLabel={formatDistance(item.distanceKm)}
+                />
               ))}
         </div>
       )}

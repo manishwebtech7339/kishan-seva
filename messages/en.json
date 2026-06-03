@@ -993,8 +993,16 @@
       "locationDenied": "Location permission was denied. Please allow it and try again.",
       "locationFetchFailed": "We could not fetch your current location right now.",
       "locationAddressFailed": "We found your location, but could not convert it into an address.",
-      "placeDetailsFailed": "We could not load the selected address."
+      "placeDetailsFailed": "We could not load the selected address.",
+      "locationDialogTitle": "Choose location",
+      "locationDialogDescription": "Use your current location or search for a city, village, area, or address.",
+      "activeLocation": "Active location",
+      "noActiveLocation": "No location selected",
+      "currentLocationFallback": "Current location",
+      "radiusLabel": "Showing results within {radius} km",
+      "clearLocation": "Clear"
     },
+    "distanceAway": "{distance} km away",
     "tabs": {
       "products": "Products",
       "shops": "Shops"

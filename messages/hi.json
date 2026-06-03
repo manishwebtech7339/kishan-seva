@@ -1008,8 +1008,16 @@
       "locationDenied": "लोकेशन की परमिशन नहीं मिली। परमिशन दें और फिर कोशिश करें।",
       "locationFetchFailed": "अभी आपकी लोकेशन नहीं मिल पाई।",
       "locationAddressFailed": "लोकेशन मिल गई, लेकिन उसे पते में नहीं बदल पाए।",
-      "placeDetailsFailed": "चुना हुआ पता लोड नहीं हो पाया।"
+      "placeDetailsFailed": "चुना हुआ पता लोड नहीं हो पाया।",
+      "locationDialogTitle": "लोकेशन चुनें",
+      "locationDialogDescription": "अपनी मौजूदा लोकेशन लें या शहर, गांव, क्षेत्र या पता खोजें।",
+      "activeLocation": "चुनी हुई लोकेशन",
+      "noActiveLocation": "कोई लोकेशन नहीं चुनी गई",
+      "currentLocationFallback": "मौजूदा लोकेशन",
+      "radiusLabel": "{radius} किमी के अंदर परिणाम दिखाए जा रहे हैं",
+      "clearLocation": "हटाएं"
     },
+    "distanceAway": "{distance} किमी दूर",
     "tabs": {
       "products": "प्रोडक्ट",
       "shops": "दुकानें"

@@ -7,6 +7,7 @@ import { BetterAuthUserModel, ProductModel, ShopModel } from "@/db/schemas";
 import { getFormattedAddress } from "@/lib/address";
 import { marketplaceCacheTags } from "@/lib/cache-tags";
 import type {
+  MarketplaceLocationParams,
   MarketplacePageResult,
   MarketplaceProductDetails,
   MarketplaceProductListItem,
@@ -15,7 +16,7 @@ import type {
 } from "@/lib/marketplace";
 import { getDocumentSlugPath } from "@/lib/slugs";
 import type { AddressDetails, ShopCategory } from "@/lib/types";
-import { Types } from "mongoose";
+import { Types, type PipelineStage } from "mongoose";
 
 type MarketplaceShopRecord = {
   _id: unknown;
@@ -26,6 +27,7 @@ type MarketplaceShopRecord = {
   address?: string | null;
   categories?: ShopCategory[] | null;
   image?: string | null;
+  distanceMeters?: number | null;
 };
 
 type MarketplaceProductRecord = {
@@ -41,6 +43,8 @@ type MarketplaceProductRecord = {
   stockQuantity: number;
   description?: string | null;
   customFields?: MarketplaceProductDetails["customFields"] | null;
+  createdAt?: Date | null;
+  updatedAt?: Date | null;
 };
 
 type UserPhoneRecord = {
@@ -60,6 +64,62 @@ function createRegex(value: string) {
   }
 
   return new RegExp(escapeRegex(normalizedValue), "i");
+}
+
+function createShopSearchFilter(searchRegex: RegExp | null) {
+  if (!searchRegex) {
+    return null;
+  }
+
+  return {
+    $or: [
+      { name: searchRegex },
+      { "addressDetails.formattedAddress": searchRegex },
+      { "addressDetails.state": searchRegex },
+      { "addressDetails.district": searchRegex },
+      { "addressDetails.city": searchRegex },
+      { address: searchRegex },
+      { categories: searchRegex },
+    ],
+  };
+}
+
+function createLocationNearStage(location: MarketplaceLocationParams): PipelineStage.GeoNear {
+  return {
+    $geoNear: {
+      near: {
+        type: "Point",
+        coordinates: [location.longitude, location.latitude] as [number, number],
+      },
+      distanceField: "distanceMeters",
+      maxDistance: location.radiusKm * 1000,
+      spherical: true,
+    },
+  };
+}
+
+function getDistanceKm(distanceMeters?: number | null) {
+  if (!Number.isFinite(distanceMeters)) {
+    return null;
+  }
+
+  return Math.round(((distanceMeters as number) / 1000) * 10) / 10;
+}
+
+function shopMatchesSearch(shop: MarketplaceShopRecord, searchRegex: RegExp | null) {
+  if (!searchRegex) {
+    return false;
+  }
+
+  return [
+    shop.name,
+    shop.address,
+    shop.addressDetails?.formattedAddress,
+    shop.addressDetails?.state,
+    shop.addressDetails?.district,
+    shop.addressDetails?.city,
+    ...(shop.categories ?? []),
+  ].some((value) => Boolean(value && searchRegex.test(value)));
 }
 
 function normalizeProductImage(product: { images?: string[] | null; image?: string | null }) {
@@ -117,29 +177,54 @@ export async function getMarketplaceShops({
   search, 
   limit,
   offset,
+  location,
 }: MarketplaceQueryParams): Promise<MarketplacePageResult<MarketplaceShopListItem>> {
-  "use cache";
-
-  cacheLife("hours");
-  cacheTag(marketplaceCacheTags.all, marketplaceCacheTags.shops);
   await dbConnect();
 
   const searchRegex = createRegex(search); 
+  const shopSearchFilter = createShopSearchFilter(searchRegex);
+
+  if (location) {
+    const nearStage = createLocationNearStage(location);
+
+    if (shopSearchFilter) {
+      nearStage.$geoNear = {
+        ...nearStage.$geoNear,
+        query: shopSearchFilter,
+      };
+    }
+
+    const shopRecords = await ShopModel.aggregate<
+      MarketplaceShopRecord & { distanceMeters?: number }
+    >([
+      nearStage,
+      { $skip: offset },
+      { $limit: limit + 1 },
+    ]);
+
+    const hasMore = shopRecords.length > limit;
+    const items = shopRecords.slice(0, limit).map((shop) => ({
+      id: String(shop._id),
+      slug: getDocumentSlugPath(shop),
+      name: shop.name,
+      address: getFormattedAddress(shop.addressDetails, shop.address),
+      categories: shop.categories ?? [],
+      image: shop.image ?? null,
+      contactPhone: null,
+      distanceKm: getDistanceKm(shop.distanceMeters),
+    }));
+
+    return {
+      items,
+      hasMore,
+    };
+  }
+
   const filters: Record<string, unknown> = {};
   const andFilters: Array<Record<string, unknown>> = [];
 
-  if (searchRegex) {
-    andFilters.push({
-      $or: [
-        { name: searchRegex },
-        { "addressDetails.formattedAddress": searchRegex },
-        { "addressDetails.state": searchRegex },
-        { "addressDetails.district": searchRegex },
-        { "addressDetails.city": searchRegex },
-        { address: searchRegex },
-        { categories: searchRegex },
-      ],
-    });
+  if (shopSearchFilter) {
+    andFilters.push(shopSearchFilter);
   }
  
 
@@ -164,6 +249,7 @@ export async function getMarketplaceShops({
     categories: shop.categories ?? [],
     image: shop.image ?? null,
     contactPhone: null,
+    distanceKm: null,
   }));
 
   return {
@@ -176,28 +262,132 @@ export async function getMarketplaceProducts({
   search, 
   limit,
   offset,
+  location,
 }: MarketplaceQueryParams): Promise<MarketplacePageResult<MarketplaceProductListItem>> {
-  "use cache";
-
-  cacheLife("hours");
-  cacheTag(marketplaceCacheTags.all, marketplaceCacheTags.products);
   await dbConnect();
 
   const searchRegex = createRegex(search); 
+  const shopSearchFilter = createShopSearchFilter(searchRegex);
+
+  if (location) {
+    const nearbyShopRecords = await ShopModel.aggregate<
+      MarketplaceShopRecord & { distanceMeters?: number }
+    >([
+      createLocationNearStage(location),
+      { $limit: 1000 },
+      {
+        $project: {
+          ownerId: 1,
+          name: 1,
+          slug: 1,
+          addressDetails: 1,
+          address: 1,
+          distanceMeters: 1,
+          categories: 1,
+        },
+      },
+    ]);
+    const nearbyShopIds = nearbyShopRecords.map((shop) => String(shop._id));
+
+    if (nearbyShopIds.length === 0) {
+      return {
+        items: [],
+        hasMore: false,
+      };
+    }
+
+    const distanceByShopId = new Map(
+      nearbyShopRecords.map((shop) => [
+        String(shop._id),
+        getDistanceKm(shop.distanceMeters),
+      ]),
+    );
+    const shopMap = new Map(
+      nearbyShopRecords.map((shop) => [
+        String(shop._id),
+        {
+          name: shop.name,
+          slug: getDocumentSlugPath(shop),
+          address: getFormattedAddress(shop.addressDetails, shop.address),
+        },
+      ]),
+    );
+    const matchingShopIds = searchRegex
+      ? nearbyShopRecords
+          .filter((shop) => shopMatchesSearch(shop, searchRegex))
+          .map((shop) => String(shop._id))
+      : [];
+    const filters: Record<string, unknown> = {
+      shopId: {
+        $in: nearbyShopIds,
+      },
+    };
+
+    if (searchRegex) {
+      const searchFilters: Array<Record<string, unknown>> = [
+        { name: searchRegex },
+        { category: searchRegex },
+        { description: searchRegex },
+      ];
+
+      if (matchingShopIds.length > 0) {
+        searchFilters.push({
+          shopId: {
+            $in: matchingShopIds,
+          },
+        });
+      }
+
+      filters.$or = searchFilters;
+    }
+
+    const productRecords = await ProductModel.find(filters)
+      .sort({ updatedAt: -1, createdAt: -1 })
+      .lean<MarketplaceProductRecord[]>();
+    const sortedProducts = productRecords.sort((first, second) => {
+      const firstDistance = distanceByShopId.get(first.shopId) ?? Number.POSITIVE_INFINITY;
+      const secondDistance = distanceByShopId.get(second.shopId) ?? Number.POSITIVE_INFINITY;
+
+      if (firstDistance !== secondDistance) {
+        return firstDistance - secondDistance;
+      }
+
+      return (
+        (second.updatedAt?.getTime() ?? second.createdAt?.getTime() ?? 0) -
+        (first.updatedAt?.getTime() ?? first.createdAt?.getTime() ?? 0)
+      );
+    });
+    const pagedProducts = sortedProducts.slice(offset, offset + limit + 1);
+    const hasMore = pagedProducts.length > limit;
+
+    return {
+      items: pagedProducts.slice(0, limit).map((product) => {
+        const shop = shopMap.get(product.shopId);
+
+        return {
+          id: String(product._id),
+          slug: getDocumentSlugPath(product),
+          shopId: product.shopId,
+          shopSlug: shop?.slug ?? "",
+          shopName: shop?.name ?? "",
+          shopAddress: shop?.address ?? "",
+          name: product.name,
+          image: normalizeProductImage(product),
+          category: product.category,
+          price: product.price,
+          unit: product.unit,
+          stockQuantity: product.stockQuantity,
+          description: product.description ?? null,
+          distanceKm: distanceByShopId.get(product.shopId) ?? null,
+        };
+      }),
+      hasMore,
+    };
+  }
 
   const [searchShopIds] = await Promise.all([ 
     searchRegex
-      ? ShopModel.find({
-          $or: [
-            { name: searchRegex },
-            { "addressDetails.formattedAddress": searchRegex },
-            { "addressDetails.state": searchRegex },
-            { "addressDetails.district": searchRegex },
-            { "addressDetails.city": searchRegex },
-            { address: searchRegex },
-            { categories: searchRegex },
-          ],
-        })
+      ? ShopModel.find(shopSearchFilter ?? {})
           .select({ _id: 1 })
           .lean<Array<{ _id: unknown }>>()
           .then((shops) => shops.map((shop) => String(shop._id)))
@@ -272,6 +462,7 @@ export async function getMarketplaceProducts({
         unit: product.unit,
         stockQuantity: product.stockQuantity,
         description: product.description ?? null,
+        distanceKm: null,
       };
     }),
     hasMore,
@@ -303,6 +494,7 @@ export async function getMarketplaceShopBySlug(shopIdentifier: string) {
     categories: shop.categories ?? [],
     image: shop.image ?? null,
     contactPhone: (await getUserPhoneMap([shop.ownerId])).get(shop.ownerId) ?? null,
+    distanceKm: null,
   } satisfies MarketplaceShopListItem;
 }
 
@@ -342,6 +534,7 @@ export async function getMarketplaceProductsByShopSlug(shopIdentifier: string) {
     unit: product.unit,
     stockQuantity: product.stockQuantity,
     description: product.description ?? null,
+    distanceKm: null,
   })) satisfies MarketplaceProductListItem[];
 }
 
@@ -396,6 +589,7 @@ export async function getLatestProductsByShopSlug(
     unit: product.unit,
     stockQuantity: product.stockQuantity,
     description: product.description ?? null,
+    distanceKm: null,
   })) satisfies MarketplaceProductListItem[];
 }
 
@@ -443,6 +637,7 @@ export async function getMarketplaceProductBySlug(
     unit: product.unit,
     stockQuantity: product.stockQuantity,
     description: product.description ?? null,
+    distanceKm: null,
   } satisfies MarketplaceProductListItem;
 }
 
