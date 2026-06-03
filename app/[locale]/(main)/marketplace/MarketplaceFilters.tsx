@@ -469,7 +469,7 @@ export default function MarketplaceFilters({
               </Button>
 
               <div className="space-y-2">
-                <InputGroup className="h-12 bg-background border">
+                <InputGroup className="h-12 bg-background border border-border">
                   <InputGroupAddon>
                     <HugeiconsIcon icon={MapsLocation01Icon} className="text-primary" />
                   </InputGroupAddon>
