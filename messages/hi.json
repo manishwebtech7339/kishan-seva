@@ -1015,7 +1015,8 @@
       "noActiveLocation": "कोई लोकेशन नहीं चुनी गई",
       "currentLocationFallback": "मौजूदा लोकेशन",
       "radiusLabel": "{radius} किमी के अंदर परिणाम दिखाए जा रहे हैं",
-      "clearLocation": "हटाएं"
+      "clearLocation": "हटाएं",
+      "close": "बंद करें"
     },
     "distanceAway": "{distance} किमी दूर",
     "tabs": {

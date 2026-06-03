@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -35,6 +36,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Location01Icon, MapsLocation01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { Separator } from "@/components/ui/separator";
 
 type MarketplaceFiltersProps = {
   search: string;
@@ -535,6 +537,14 @@ export default function MarketplaceFilters({
                 ) : null}
               </div>
             </div>
+            <Separator/>
+            <div>
+  <DialogClose asChild>
+    <Button type="button" variant="outline" className="w-full">
+      {t("filters.close")}
+    </Button>
+  </DialogClose>
+</div>
           </DialogContent>
         </Dialog>
       </div>
