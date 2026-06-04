@@ -351,7 +351,6 @@ const transactionSchema = new Schema(
       ref: "BetterAuthUser",
       required: true,
       trim: true,
-      index: true,
     },
     shopId: {
       type: String,
