@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { connection } from "next/server";
 
 import AuthPhoneFlow from "@/components/shared/AuthPhoneFlow";
 import { checkSession } from "@/db/helper";
@@ -14,10 +13,7 @@ type AuthPhonePageProps = {
 export default async function AuthPhonePage({
   searchParams,
 }: AuthPhonePageProps) {
-  await connection();
- 
-
-  const  session = await checkSession();
+  const session = await checkSession();
  
   if (session?.user) {
     redirect(await getPostAuthRedirectPath(session.user));

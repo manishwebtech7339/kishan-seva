@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { connection } from "next/server";
 
 import TransactionsHistorySection from "@/app/[locale]/(main)/transactions/components/TransactionsHistorySection";
 import {
@@ -12,9 +11,6 @@ import TransactionsSummarySection from "@/app/[locale]/(main)/transactions/compo
 import { checkSession } from "@/db/helper";
 
 export default async function TransactionsPage() {
-   
-  await connection(); 
-   
   const session = await checkSession();
 
   if (!session?.user) {

@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import {
   Add01Icon,
@@ -17,8 +16,6 @@ import ProfilePageShell from "../ProfilePageShell";
 const helpIcons = [UserIcon, Add01Icon, Store04Icon, TransactionHistoryIcon];
 
 export default async function ProfileHelpCenterPage() {
-  await connection();
-
   const session = await checkSession();
 
   if (!session?.user) {

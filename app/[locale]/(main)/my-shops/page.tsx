@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { connection } from "next/server";
 
 import MyShops from "@/app/[locale]/(main)/my-shops/MyShops";
 import { dbConnect } from "@/db";
@@ -19,8 +18,6 @@ type ShopListRecord = {
 };
 
 export default async function MyShopsPage() {
-  await connection();
-
   const session = await checkSession();
 
   if (!session?.user) {

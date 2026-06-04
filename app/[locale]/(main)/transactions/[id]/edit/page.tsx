@@ -1,5 +1,4 @@
 import { notFound, redirect } from "next/navigation";
-import { connection } from "next/server";
 
 import TransactionForm from "@/components/shared/TransactionForm";
 import { dbConnect } from "@/db";
@@ -36,8 +35,6 @@ type TransactionRecord = {
 export default async function EditTransactionPage({
   params,
 }: EditTransactionPageProps) {
-  await connection();
-
   const session = await checkSession();
 
   if (!session?.user) {

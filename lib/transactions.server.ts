@@ -95,14 +95,44 @@ export async function getUserMonthlyTransactionSummary(
   tagUserTransactions(userId);
   await dbConnect();
 
-  const transactions = await TransactionModel.find({
-    userId,
-    date: { $gte: new Date(monthStartIso) },
-  })
-    .select({ type: 1, amount: 1 })
-    .lean<Array<{ type: "income" | "expense"; amount: number }>>();
+  const [summary] = await TransactionModel.aggregate<{
+    income?: number;
+    expense?: number;
+  }>([
+    {
+      $match: {
+        userId,
+        date: { $gte: new Date(monthStartIso) },
+      },
+    },
+    {
+      $group: {
+        _id: null,
+        income: {
+          $sum: {
+            $cond: [{ $eq: ["$type", "income"] }, "$amount", 0],
+          },
+        },
+        expense: {
+          $sum: {
+            $cond: [{ $eq: ["$type", "expense"] }, "$amount", 0],
+          },
+        },
+      },
+    },
+    {
+      $project: {
+        _id: 0,
+        income: 1,
+        expense: 1,
+      },
+    },
+  ]);
 
-  return summarizeTransactions(transactions);
+  return {
+    income: summary?.income ?? 0,
+    expense: summary?.expense ?? 0,
+  } satisfies TransactionSummary;
 }
 
 export async function getHomeRecentTransactions(userId: string) {
@@ -117,6 +147,16 @@ export async function getHomeRecentTransactions(userId: string) {
   })
     .sort({ date: -1, createdAt: -1 })
     .limit(4)
+    .select({
+      category: 1,
+      type: 1,
+      scope: 1,
+      amount: 1,
+      date: 1,
+      note: 1,
+      reference: 1,
+      shopId: 1,
+    })
     .lean();
 
   const shopIds = Array.from(
@@ -173,8 +213,19 @@ export async function getUserTransactionHistory(userId: string) {
     TransactionModel.find({
       userId,
     })
-      .sort({ date: -1, createdAt: -1 })
-      .lean(),
+    .sort({ date: -1, createdAt: -1 })
+    .select({
+      amount: 1,
+      category: 1,
+      type: 1,
+      scope: 1,
+      date: 1,
+      note: 1,
+      shopId: 1,
+      reference: 1,
+      billImageUrl: 1,
+    })
+    .lean(),
   ]);
 
   const shopNameById = new Map(

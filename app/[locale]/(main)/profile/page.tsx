@@ -1,6 +1,5 @@
 import packageJson from "@/package.json";
 import { redirect } from "next/navigation";
-import { connection } from "next/server";
 import { getLocale } from "next-intl/server";
 
 import ProfileDetailsForm from "@/app/[locale]/(main)/profile/ProfileDetailsForm";
@@ -18,8 +17,6 @@ type ProfilePageProps = {
 };
 
 export default async function ProfilePage({ searchParams }: ProfilePageProps) {
-  await connection();
-
   const session = await checkSession();
 
   if (!session?.user) {

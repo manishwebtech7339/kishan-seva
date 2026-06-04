@@ -76,7 +76,6 @@ declare global {
 }
 
 export async function getAuth(): Promise<AuthInstance> {
-    console.time("better-auth-init");
   const authPromise: Promise<unknown> =
     global._betterAuthPromise ??
     (async () => {
@@ -141,7 +140,7 @@ export async function getAuth(): Promise<AuthInstance> {
           updateAge: SESSION_UPDATE_AGE_SECONDS,
           cookieCache: {
             enabled: true,
-            maxAge: 300,
+            maxAge: 60 * 60,
           },
         },
       });
@@ -153,8 +152,8 @@ export async function getAuth(): Promise<AuthInstance> {
   // return authPromise as Promise<AuthInstance>;
 
   if (!global._betterAuthPromise) {
-  global._betterAuthPromise = authPromise;
-}
-  console.timeEnd("better-auth-init");
-return global._betterAuthPromise as Promise<AuthInstance>;
+    global._betterAuthPromise = authPromise;
+  }
+
+  return global._betterAuthPromise as Promise<AuthInstance>;
 }

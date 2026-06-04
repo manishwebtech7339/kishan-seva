@@ -1,5 +1,4 @@
 import { notFound, redirect } from "next/navigation";
-import { connection } from "next/server";
 
 import ProductDetails from "@/app/[locale]/(main)/my-shops/[id]/products/ProductDetails";
 import { dbConnect } from "@/db";
@@ -44,8 +43,6 @@ type ProductDetailsPageProps = {
 export default async function ProductDetailsPage({
   params,
 }: ProductDetailsPageProps) {
-  await connection();
-
   const session = await checkSession();
 
   if (!session?.user) {

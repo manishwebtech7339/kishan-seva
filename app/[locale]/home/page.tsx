@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { connection } from "next/server";
 
 import Home from "@/app/[locale]/home/Home";
 import HomeActivitySection from "@/app/[locale]/home/components/HomeActivitySection";
@@ -16,9 +15,6 @@ import { checkSession } from "@/db/helper";
 import { isUserProfileComplete } from "@/lib/common/auth";
 
 export default async function HomePage() {
-  console.time("checkSession");
-  await connection();
-
   const session = await checkSession();
 
   if (!session?.user) {
@@ -28,7 +24,6 @@ export default async function HomePage() {
   if (!(await isUserProfileComplete(session.user))) {
     redirect("/profile?onboarding=true");
   }
-  console.timeEnd("checkSession");
 
   return <HomePageContent user={session.user} />;
 }
