@@ -5,13 +5,22 @@ import { getAuth } from "@/lib/auth";
 
 export async function checkSession(): Promise<AuthSession | null> {
   try {
+    console.time("headers");
     const requestHeaders = await headers();
-    const auth = await getAuth();
+    console.timeEnd("headers");
 
-    return auth.api.getSession({
+    console.time("getAuth");
+    const auth = await getAuth();
+    console.timeEnd("getAuth");
+
+    console.time("getSession");
+    const session = await auth.api.getSession({
       headers: requestHeaders,
     });
-  } catch  {
-    return null
+    console.timeEnd("getSession");
+
+    return session;
+  } catch {
+    return null;
   }
 }

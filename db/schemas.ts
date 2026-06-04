@@ -251,14 +251,12 @@ const productSchema = new Schema(
       type: String,
       required: true,
       trim: true,
-      index: true,
     },
     ownerId: {
       type: String,
       ref: "BetterAuthUser",
       required: true,
       trim: true,
-      index: true,
     },
     name: {
       type: String,
@@ -380,7 +378,6 @@ const transactionSchema = new Schema(
     date: {
       type: Date,
       required: true,
-      index: true,
     },
     note: {
       type: String,
