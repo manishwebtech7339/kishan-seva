@@ -418,7 +418,6 @@ const notificationDeviceSchema = new Schema(
       ref: "BetterAuthUser",
       required: true,
       trim: true,
-      index: true,
     },
     token: {
       type: String,
