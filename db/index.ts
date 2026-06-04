@@ -14,7 +14,6 @@ if (!cached) {
 }
 
 export async function dbConnect() {
-  console.time("dbConnect");
   const uri = process.env.MONGODB_URI!;
 
   if (!uri) {
@@ -42,7 +41,6 @@ export async function dbConnect() {
     throw e;
   }
 
-  console.timeEnd("dbConnect");
   return cached.conn;
 }
 

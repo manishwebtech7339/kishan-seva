@@ -12,10 +12,12 @@ import TransactionsSummarySection from "@/app/[locale]/(main)/transactions/compo
 import { checkSession } from "@/db/helper";
 
 export default async function TransactionsPage() {
-  console.time("checkSession-trans");
-
+  
+  console.time("Connecting to DB...");
   await connection();
-
+  console.timeEnd("Connecting to DB...");
+  
+  console.time("checkSession-trans");
   const session = await checkSession();
 
   if (!session?.user) {
