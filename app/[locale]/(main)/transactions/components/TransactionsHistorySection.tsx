@@ -8,9 +8,7 @@ type TransactionsHistorySectionProps = {
 export default async function TransactionsHistorySection({
   userId,
 }: TransactionsHistorySectionProps) {
-  console.time("get-transitions-history");
   const { shops, transactions } = await getUserTransactionHistory(userId);
-  console.timeEnd("get-transitions-history");
 
   return (
     <Transactions
