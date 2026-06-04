@@ -206,7 +206,6 @@ const userAddressSchema = new Schema(
       ref: "BetterAuthUser",
       required: true,
       trim: true,
-      unique: true,
     },
     addressDetails: {
       type: addressDetailsSchema,

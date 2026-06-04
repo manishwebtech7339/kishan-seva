@@ -26,6 +26,7 @@ export async function dbConnect() {
 
   if (!cached.promise) {
     const opts = {
+      autoIndex: process.env.NODE_ENV !== "production",
       bufferCommands: false,
       dbName: process.env.MONGODB_NAME,
       serverSelectionTimeoutMS: 5000,
