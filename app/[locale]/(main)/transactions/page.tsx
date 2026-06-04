@@ -12,6 +12,8 @@ import TransactionsSummarySection from "@/app/[locale]/(main)/transactions/compo
 import { checkSession } from "@/db/helper";
 
 export default async function TransactionsPage() {
+  console.time("checkSession-trans");
+
   await connection();
 
   const session = await checkSession();
@@ -19,6 +21,7 @@ export default async function TransactionsPage() {
   if (!session?.user) {
     redirect("/");
   }
+console.timeEnd("checkSession-trans");
 
   return <TransactionsPageContent userId={session.user.id} />;
 }

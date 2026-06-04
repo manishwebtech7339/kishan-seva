@@ -16,6 +16,7 @@ import { checkSession } from "@/db/helper";
 import { isUserProfileComplete } from "@/lib/common/auth";
 
 export default async function HomePage() {
+  console.time("checkSession");
   await connection();
 
   const session = await checkSession();
@@ -27,6 +28,7 @@ export default async function HomePage() {
   if (!(await isUserProfileComplete(session.user))) {
     redirect("/profile?onboarding=true");
   }
+  console.timeEnd("checkSession");
 
   return <HomePageContent user={session.user} />;
 }
