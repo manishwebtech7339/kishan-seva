@@ -140,15 +140,19 @@ export async function getAuth(): Promise<AuthInstance> {
           updateAge: SESSION_UPDATE_AGE_SECONDS,
           cookieCache: {
             enabled: true,
-            maxAge: 5 * 60,
+            maxAge: 300,
           },
         },
       });
     })();
 
-  if (process.env.NODE_ENV === "development") {
-    global._betterAuthPromise = authPromise;
-  }
+  // if (process.env.NODE_ENV === "development") {
+  //   global._betterAuthPromise = authPromise;
+  // }
+  // return authPromise as Promise<AuthInstance>;
 
-  return authPromise as Promise<AuthInstance>;
+  if (!global._betterAuthPromise) {
+  global._betterAuthPromise = authPromise;
+}
+return global._betterAuthPromise as Promise<AuthInstance>;
 }
