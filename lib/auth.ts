@@ -76,6 +76,7 @@ declare global {
 }
 
 export async function getAuth(): Promise<AuthInstance> {
+    console.time("better-auth-init");
   const authPromise: Promise<unknown> =
     global._betterAuthPromise ??
     (async () => {
@@ -154,5 +155,6 @@ export async function getAuth(): Promise<AuthInstance> {
   if (!global._betterAuthPromise) {
   global._betterAuthPromise = authPromise;
 }
+  console.timeEnd("better-auth-init");
 return global._betterAuthPromise as Promise<AuthInstance>;
 }
