@@ -46,7 +46,7 @@ export type TransactionHistoryData = {
 };
 
 function tagUserTransactions(userId: string) {
-  cacheTag(transactionCacheTags.all, transactionCacheTags.user(userId));
+return cacheTag(transactionCacheTags.all, transactionCacheTags.user(userId));
 }
 
 function summarizeTransactions(
