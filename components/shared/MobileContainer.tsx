@@ -31,6 +31,7 @@ const shellRoutePrefixes = [
   "/transactions",
   "/my-shops",
   "/profile",
+  "/customers",
 ];
 
 export default function MobileContainer({
