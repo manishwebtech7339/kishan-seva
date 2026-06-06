@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   Add01Icon,
@@ -107,6 +107,17 @@ export default function CustomerFormDialog({
       setIsSubmitting(false);
     }
   }
+
+
+  useEffect(() => {
+    if (customer) {
+      setForm({
+        name: customer.name,
+        phone: customer.phone ?? "",
+        notes: customer.notes ?? "",
+      });
+    }
+  }, [customer]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
