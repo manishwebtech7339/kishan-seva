@@ -23,6 +23,7 @@ type BottomNavKey =
   | "home"
   | "marketplace"
   | "transactions"
+  | "customers"
   | "shops"
   | "profile";
 
@@ -40,6 +41,7 @@ type MobileBottomNavbarProps = {
 const defaultItems: BottomNavItem[] = [
   { key: "home", href: "/home" },
   { key: "transactions", href: "/transactions" },
+  { key: "customers", href: "/customers" },
   { key: "marketplace", href: "/marketplace" },
   { key: "shops", href: "/my-shops" },
   // { key: "profile", href: "/profile" },
@@ -57,6 +59,10 @@ const navMeta = {
   transactions: {
     icon: TransactionHistoryIcon,
     isActive: (pathname: string) => pathname.startsWith("/transactions"),
+  },
+  customers: {
+    icon: UserIcon,
+    isActive: (pathname: string) => pathname.startsWith("/customers"),
   },
   shops: {
     icon: Store04Icon,
@@ -91,7 +97,7 @@ export default function MobileBottomNavbar({
         className,
       )}
     >
-      <ul className="grid grid-cols-4 gap-1">
+      <ul className="grid grid-cols-5 gap-1">
         {items.map((item) => {
           const meta = navMeta[item.key];
           const href = item.href ?? "#";

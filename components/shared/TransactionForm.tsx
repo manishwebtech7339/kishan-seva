@@ -62,6 +62,12 @@ type ShopOption = {
   name: string;
 };
 
+type CustomerOption = {
+  id: string;
+  name: string;
+  phone: string | null;
+};
+
 type TransactionFormInitialValues = TransactionFormValues;
 
 type TransactionFormProps = {
@@ -98,8 +104,9 @@ function getDefaultValues(
       | "amount"
       | "category"
       | "date"
-      | "referenceName"
-      | "referencePhone"
+      | "customerId"
+      | "customerName"
+      | "customerPhone"
       | "note"
       | "billImageUrl"
     >
@@ -114,8 +121,9 @@ function getDefaultValues(
     amount: settings?.amount,
     category: settings?.category ?? defaultTransactionCategory,
     date: settings?.date ?? getTodayDateInput(),
-    referenceName: settings?.referenceName ?? "",
-    referencePhone: settings?.referencePhone ?? "",
+    customerId: settings?.customerId ?? "",
+    customerName: settings?.customerName ?? "",
+    customerPhone: settings?.customerPhone ?? "",
     note: settings?.note ?? "",
     billImage: undefined,
     billImageUrl: settings?.billImageUrl ?? "",
@@ -140,6 +148,8 @@ export default function TransactionForm({
     file: File;
     previewUrl: string;
   } | null>(null);
+  const [customerOptions, setCustomerOptions] = useState<CustomerOption[]>([]);
+  const [isCustomerSearchOpen, setIsCustomerSearchOpen] = useState(false);
 
   const schema = useMemo(() => createTransactionSchema(v), [v]);
   const {
@@ -158,6 +168,7 @@ export default function TransactionForm({
 
   const scope = useWatch({ control, name: "scope" });
   const selectedCategory = useWatch({ control, name: "category" });
+  const customerName = useWatch({ control, name: "customerName" }) ?? "";
 
   useEffect(() => {
     return () => {
@@ -166,6 +177,44 @@ export default function TransactionForm({
       }
     };
   }, []);
+
+  useEffect(() => {
+    const search = customerName.trim();
+    const abortController = new AbortController();
+
+    if (search.length < 2) {
+      setCustomerOptions([]);
+      return () => abortController.abort();
+    }
+
+    const timeout = window.setTimeout(async () => {
+      try {
+        const response = await fetch(
+          `/api/users/customers?search=${encodeURIComponent(search)}`,
+          { signal: abortController.signal },
+        );
+        const result = (await response.json().catch(() => null)) as
+          | {
+              success: true;
+              data: { customers: CustomerOption[] };
+            }
+          | null;
+
+        if (response.ok && result?.success) {
+          setCustomerOptions(result.data.customers);
+        }
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          setCustomerOptions([]);
+        }
+      }
+    }, 250);
+
+    return () => {
+      window.clearTimeout(timeout);
+      abortController.abort();
+    };
+  }, [customerName]);
 
   const categoryOptions = transactionCategoryValues.map((value) => ({
     value,
@@ -603,24 +652,91 @@ export default function TransactionForm({
               <section className="space-y-3 border-t pt-4">
                 <div className="space-y-1">
                   <h2 className="text-base font-semibold">
-                    {t("reference.title")}
+                    {t("customer.title")}
                   </h2>
                   <p className="text-sm text-muted-foreground">
-                    {t("reference.description")}
+                    {t("customer.description")}
                   </p>
                 </div>
 
                 <Controller
-                  name="referenceName"
+                  name="customerId"
+                  control={control}
+                  render={({ field }) => (
+                    <input type="hidden" name={field.name} value={field.value ?? ""} />
+                  )}
+                />
+
+                <Controller
+                  name="customerName"
                   control={control}
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel>{t("fields.referenceName")}</FieldLabel>
+                      <FieldLabel>{t("fields.customerName")}</FieldLabel>
                       <FieldContent>
-                        <Input
-                          {...field}
-                          placeholder={t("placeholders.referenceName")}
-                        />
+                        <div className="relative">
+                          <Input
+                            {...field}
+                            autoComplete="off"
+                            placeholder={t("placeholders.customerName")}
+                            onFocus={() => setIsCustomerSearchOpen(true)}
+                            onBlur={() => {
+                              window.setTimeout(
+                                () => setIsCustomerSearchOpen(false),
+                                120,
+                              );
+                              field.onBlur();
+                            }}
+                            onChange={(event) => {
+                              field.onChange(event.target.value);
+                              setValue("customerId", "", {
+                                shouldValidate: false,
+                              });
+                              setIsCustomerSearchOpen(true);
+                            }}
+                          />
+
+                          {isCustomerSearchOpen && customerOptions.length > 0 ? (
+                            <div className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg">
+                              {customerOptions.map((customer) => (
+                                <button
+                                  key={customer.id}
+                                  type="button"
+                                  className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-accent"
+                                  onMouseDown={(event) => event.preventDefault()}
+                                  onClick={() => {
+                                    setValue("customerId", customer.id, {
+                                      shouldValidate: true,
+                                    });
+                                    setValue("customerName", customer.name, {
+                                      shouldValidate: true,
+                                    });
+                                    setValue(
+                                      "customerPhone",
+                                      customer.phone ?? "",
+                                      { shouldValidate: true },
+                                    );
+                                    setIsCustomerSearchOpen(false);
+                                  }}
+                                >
+                                  <span className="min-w-0">
+                                    <span className="block truncate font-medium">
+                                      {customer.name}
+                                    </span>
+                                    {customer.phone ? (
+                                      <span className="block text-xs text-muted-foreground">
+                                        +91 {customer.phone}
+                                      </span>
+                                    ) : null}
+                                  </span>
+                                  <Badge variant="secondary">
+                                    {t("customer.select")}
+                                  </Badge>
+                                </button>
+                              ))}
+                            </div>
+                          ) : null}
+                        </div>
                         {fieldState.invalid && (
                           <FieldError errors={[fieldState.error]} />
                         )}
@@ -630,11 +746,11 @@ export default function TransactionForm({
                 />
 
                 <Controller
-                  name="referencePhone"
+                  name="customerPhone"
                   control={control}
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel>{t("fields.referencePhone")}</FieldLabel>
+                      <FieldLabel>{t("fields.customerPhone")}</FieldLabel>
                       <FieldContent>
                         <InputGroup>
                           <InputGroupAddon>+91</InputGroupAddon>
@@ -642,7 +758,13 @@ export default function TransactionForm({
                             {...field}
                             inputMode="numeric"
                             maxLength={10}
-                            placeholder={t("placeholders.referencePhone")}
+                            placeholder={t("placeholders.customerPhone")}
+                            onChange={(event) => {
+                              field.onChange(event.target.value);
+                              setValue("customerId", "", {
+                                shouldValidate: false,
+                              });
+                            }}
                           />
                         </InputGroup>
                         {fieldState.invalid && (

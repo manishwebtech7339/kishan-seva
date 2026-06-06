@@ -34,8 +34,9 @@ type TransactionDetails = {
   date: string;
   note: string | null;
   shopName: string | null;
-  referenceName: string | null;
-  referencePhone: string | null;
+  customerId: string | null;
+  customerName: string | null;
+  customerPhone: string | null;
   billImageUrl: string | null;
 };
 
@@ -76,12 +77,12 @@ export default function TransactionDetailsModal({
       transaction.shopName
         ? `${t("history.details.shop")}: ${transaction.shopName}`
         : null,
-      transaction.referenceName
-        ? `${t("history.details.reference")}: ${
-            transaction.referenceName
+      transaction.customerName
+        ? `${t("history.details.customer")}: ${
+            transaction.customerName
           }${
-            transaction.referencePhone
-              ? ` (${transaction.referencePhone})`
+            transaction.customerPhone
+              ? ` (${transaction.customerPhone})`
               : ""
           }`
         : null,
@@ -191,19 +192,19 @@ export default function TransactionDetailsModal({
                   />
                 ) : null}
 
-                {transaction.referenceName ? (
+                {transaction.customerName ? (
                   <DetailRow
                     icon={<HugeiconsIcon icon={UserCircleIcon} className="size-4" />}
-                    label={t("history.details.reference")}
-                    value={transaction.referenceName}
+                    label={t("history.details.customer")}
+                    value={transaction.customerName}
                   />
                 ) : null}
 
-                {transaction.referencePhone ? (
+                {transaction.customerPhone ? (
                   <DetailRow
                     icon={<HugeiconsIcon icon={Call02Icon} className="size-4" />}
                     label={t("history.details.phone")}
-                    value={transaction.referencePhone}
+                    value={transaction.customerPhone}
                   />
                 ) : null}
 
@@ -250,6 +251,19 @@ export default function TransactionDetailsModal({
               </div>
 
               <div className="mt-6 grid gap-3">
+                {transaction.customerId ? (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-12 rounded-2xl text-base font-medium"
+                  >
+                    <Link href={`/customers/${transaction.customerId}`}>
+                      <HugeiconsIcon icon={UserCircleIcon} className="size-4" />
+                      {t("history.details.viewCustomer")}
+                    </Link>
+                  </Button>
+                ) : null}
+
                 <Button
                   asChild
                   variant="outline"

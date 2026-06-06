@@ -323,8 +323,15 @@ export const ProductModel =
   (models.Product as Model<ProductDocument> | undefined) ??
   model<ProductDocument>("Product", productSchema);
 
-const transactionReferenceSchema = new Schema(
+const customerSchema = new Schema(
   {
+    userId: {
+      type: String,
+      ref: "BetterAuthUser",
+      required: true,
+      trim: true,
+      index: true,
+    },
     name: {
       type: String,
       required: true,
@@ -335,11 +342,33 @@ const transactionReferenceSchema = new Schema(
       trim: true,
       default: null,
     },
+    notes: {
+      type: String,
+      trim: true,
+      default: null,
+    },
   },
   {
-    _id: false,
+    timestamps: true,
   },
 );
+
+customerSchema.index({ userId: 1, name: 1 });
+customerSchema.index(
+  { userId: 1, phone: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      phone: { $type: "string", $gt: "" },
+    },
+  },
+);
+
+export type CustomerDocument = InferSchemaType<typeof customerSchema>;
+
+export const CustomerModel =
+  (models.Customer as Model<CustomerDocument> | undefined) ??
+  model<CustomerDocument>("Customer", customerSchema);
 
 const transactionSchema = new Schema(
   {
@@ -383,9 +412,12 @@ const transactionSchema = new Schema(
       trim: true,
       default: null,
     },
-    reference: {
-      type: transactionReferenceSchema,
-      default: undefined,
+    customerId: {
+      type: Schema.Types.ObjectId,
+      ref: "Customer",
+      required: false,
+      index: true,
+      default: null,
     },
     billImageUrl: {
       type: String,
@@ -400,6 +432,7 @@ const transactionSchema = new Schema(
 
 transactionSchema.index({ userId: 1, date: -1, createdAt: -1 });
 transactionSchema.index({ userId: 1, scope: 1, shopId: 1 });
+transactionSchema.index({ userId: 1, customerId: 1, date: -1 });
 
 export type TransactionDocument = InferSchemaType<typeof transactionSchema>;
 

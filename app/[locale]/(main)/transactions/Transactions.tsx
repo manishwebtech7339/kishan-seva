@@ -64,8 +64,9 @@ type TransactionHistoryItem = {
   note: string | null;
   shopId: string | null;
   shopName: string | null;
-  referenceName: string | null;
-  referencePhone: string | null;
+  customerId: string | null;
+  customerName: string | null;
+  customerPhone: string | null;
   billImageUrl: string | null;
 };
 
@@ -129,14 +130,14 @@ function getTransactionTitle(
   categoryLabel: string,
 ) {
   const note = transaction.note?.trim();
-  const referenceName = transaction.referenceName?.trim();
+  const customerName = transaction.customerName?.trim();
 
   if (note) {
     return note;
   }
 
-  if (referenceName) {
-    return referenceName;
+  if (customerName) {
+    return customerName;
   }
 
   return categoryLabel;
@@ -147,11 +148,11 @@ function getSupportingText(
   title: string,
   categoryLabel: string,
 ) {
-  const referenceName = transaction.referenceName?.trim();
+  const customerName = transaction.customerName?.trim();
   const note = transaction.note?.trim();
 
-  if (referenceName && referenceName !== title) {
-    return referenceName;
+  if (customerName && customerName !== title) {
+    return customerName;
   }
 
   if (note && note !== title) {
@@ -262,7 +263,7 @@ export default function TransactionsHistoryView({
           transaction.supportingText,
           transaction.categoryLabel,
           transaction.shopName,
-          transaction.referencePhone,
+          transaction.customerPhone,
           transaction.scope === "shop" ? t("scope.shop") : t("scope.personal"),
         ]
           .filter(Boolean)

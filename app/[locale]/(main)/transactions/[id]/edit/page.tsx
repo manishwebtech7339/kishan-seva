@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import TransactionForm from "@/components/shared/TransactionForm";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
-import { ShopModel, TransactionModel } from "@/db/schemas";
+import { CustomerModel, ShopModel, TransactionModel } from "@/db/schemas";
 import type {
   TransactionCategory,
   TransactionScope,
@@ -25,10 +25,7 @@ type TransactionRecord = {
   date: Date;
   note?: string | null;
   shopId?: string | null;
-  reference?: {
-    name?: string | null;
-    phone?: string | null;
-  } | null;
+  customerId?: { toString(): string } | null;
   billImageUrl?: string | null;
 };
 
@@ -62,6 +59,15 @@ export default async function EditTransactionPage({
     notFound();
   }
 
+  const customer = transaction.customerId
+    ? await CustomerModel.findOne({
+        _id: transaction.customerId,
+        userId: session.user.id,
+      })
+        .select({ name: 1, phone: 1 })
+        .lean<{ _id: { toString(): string }; name: string; phone?: string | null } | null>()
+    : null;
+
   return (
     <TransactionForm
       transactionId={transaction._id.toString()}
@@ -72,8 +78,9 @@ export default async function EditTransactionPage({
         amount: transaction.amount,
         category: transaction.category,
         date: transaction.date.toISOString().slice(0, 10),
-        referenceName: transaction.reference?.name ?? "",
-        referencePhone: transaction.reference?.phone ?? "",
+        customerId: customer?._id.toString() ?? "",
+        customerName: customer?.name ?? "",
+        customerPhone: customer?.phone ?? "",
         note: transaction.note ?? "",
         billImageUrl: transaction.billImageUrl ?? "",
       }}

@@ -150,6 +150,7 @@
       "home": "Home",
       "marketplace": "Marketplace",
       "transactions": "Transactions",
+      "customers": "Customers",
       "shops": "Shops",
       "weather": "Weather",
       "profile": "Profile"
@@ -757,8 +758,8 @@
       "amount": "Amount",
       "category": "Select category",
       "date": "Date",
-      "referenceName": "Name",
-      "referencePhone": "Phone number",
+      "customerName": "Customer",
+      "customerPhone": "Phone number",
       "note": "Notes",
       "billImage": "Bill image",
       "billImageHelper": "Optional. Choose an image up to {count} MB. It is compressed before saving.",
@@ -785,13 +786,14 @@
     "placeholders": {
       "shop": "Choose a shop",
       "amount": "0.00",
-      "referenceName": "Supplier or customer name",
-      "referencePhone": "9100000000",
+      "customerName": "Search or type customer name",
+      "customerPhone": "9100000000",
       "note": "Describe what this transaction was for..."
     },
-    "reference": {
-      "title": "Supplier or customer details",
-      "description": "Add who this transaction was with and their phone number if needed."
+    "customer": {
+      "title": "Customer details",
+      "description": "Search an existing customer or type a new name to create one while saving.",
+      "select": "Select"
     },
     "emptyShop": {
       "title": "Add a shop first",
@@ -817,7 +819,7 @@
       "monthlyIncome": "Monthly income",
       "monthlyExpense": "Monthly expense",
       "monthLabel": "{month}",
-      "searchPlaceholder": "Search by name or category",
+      "searchPlaceholder": "Search by customer, phone, or category",
       "results": "{count} transactions",
       "filters": {
         "dateRange": "Date range",
@@ -852,12 +854,13 @@
         "scope": "Scope",
         "date": "Date",
         "shop": "Shop",
-        "reference": "Reference",
+        "customer": "Customer",
         "phone": "Phone",
         "note": "Note",
         "billImage": "Bill image",
         "emptyNote": "No note added",
         "edit": "Edit transaction",
+        "viewCustomer": "View customer ledger",
         "sendWhatsapp": "Share on WhatsApp",
         "downloadReceipt": "Download receipt"
       }
@@ -869,13 +872,59 @@
       "invalidAmount": "Enter an amount greater than zero.",
       "requiredCategory": "Choose a category.",
       "requiredDate": "Choose a valid date.",
-      "invalidReferencePhone": "Enter a valid 10-digit phone number.",
+      "invalidCustomerPhone": "Enter a valid 10-digit phone number.",
       "requiredShop": "Choose a shop for shop transactions.",
-      "requiredReferenceName": "Add a name when a phone number is provided.",
-      "maxReferenceName": "Name is too long.",
+      "requiredCustomerName": "Add a customer name when a phone number is provided.",
+      "maxCustomerName": "Customer name is too long.",
       "maxNote": "Notes are too long.",
       "invalidBillImageUrl": "Upload a valid bill image.",
       "maxBillImageSize": "Choose an image up to {count} MB."
+    }
+  },
+  "Customers": {
+    "eyebrow": "Customer ledger",
+    "title": "Customers",
+    "description": "Manage people separately and keep every transaction linked to one customer record.",
+    "searchPlaceholder": "Search customers",
+    "fields": {
+      "name": "Customer name",
+      "phone": "Phone number",
+      "notes": "Notes"
+    },
+    "create": "Create customer",
+    "update": "Update customer",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete customer",
+    "ledger": "Ledger",
+    "noPhone": "No phone number",
+    "back": "Back to customers",
+    "deleteConfirm": "Delete {name}? Customers with transactions cannot be deleted.",
+    "empty": {
+      "title": "No customers yet",
+      "description": "Customers created from transactions or this page will appear here.",
+      "cta": "Add transaction"
+    },
+    "ledgerPage": {
+      "eyebrow": "Customer profile",
+      "totalCredit": "Total credit",
+      "totalDebit": "Total debit",
+      "balance": "Balance",
+      "transactionCount": "Entries",
+      "history": "Transaction history",
+      "addTransaction": "Add transaction",
+      "empty": {
+        "title": "No linked transactions",
+        "description": "Save a transaction with this customer to start the ledger."
+      }
+    },
+    "toast": {
+      "created": "Customer created.",
+      "updated": "Customer updated.",
+      "deleted": "Customer deleted.",
+      "saveFailed": "Unable to save customer right now.",
+      "deleteFailed": "Unable to delete customer right now."
     }
   },
   "Profile": {

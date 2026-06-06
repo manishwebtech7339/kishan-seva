@@ -3,7 +3,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { dbConnect } from "@/db";
-import { ShopModel, TransactionModel } from "@/db/schemas";
+import { CustomerModel, ShopModel, TransactionModel } from "@/db/schemas";
 import { transactionCacheTags } from "@/lib/cache-tags";
 import type { TransactionCategory } from "@/lib/types";
 
@@ -20,7 +20,8 @@ export type HomeTransactionItem = {
   amount: number;
   date: string;
   note: string | null;
-  referenceName: string | null;
+  customerId: string | null;
+  customerName: string | null;
   shopName: string | null;
 };
 
@@ -39,8 +40,9 @@ export type TransactionHistoryData = {
     note: string | null;
     shopId: string | null;
     shopName: string | null;
-    referenceName: string | null;
-    referencePhone: string | null;
+    customerId: string | null;
+    customerName: string | null;
+    customerPhone: string | null;
     billImageUrl: string | null;
   }>;
 };
@@ -154,31 +156,21 @@ export async function getHomeRecentTransactions(userId: string) {
       amount: 1,
       date: 1,
       note: 1,
-      reference: 1,
+      customerId: 1,
       shopId: 1,
     })
     .lean();
 
-  const shopIds = Array.from(
-    new Set(
-      recentTransactions
-        .map((transaction) => transaction.shopId)
-        .filter(Boolean)
-        .map((shopId) => String(shopId)),
-    ),
-  );
-  const shops =
-    shopIds.length > 0
-      ? await ShopModel.find({
-          ownerId: userId,
-          _id: { $in: shopIds },
-        })
-          .select({ name: 1 })
-          .lean<Array<{ _id: unknown; name: string }>>()
-      : [];
+  const [shops, customers] = await Promise.all([
+    getShopsByTransactionShopIds(userId, recentTransactions),
+    getCustomersByTransactionCustomerIds(userId, recentTransactions),
+  ]);
 
   const shopNameById = new Map(
     shops.map((shop) => [String(shop._id), shop.name] as const),
+  );
+  const customerById = new Map(
+    customers.map((customer) => [String(customer._id), customer] as const),
   );
 
   return recentTransactions.map((transaction) => ({
@@ -189,7 +181,10 @@ export async function getHomeRecentTransactions(userId: string) {
     amount: transaction.amount,
     date: transaction.date.toISOString(),
     note: transaction.note ?? null,
-    referenceName: transaction.reference?.name ?? null,
+    customerId: transaction.customerId ? String(transaction.customerId) : null,
+    customerName: transaction.customerId
+      ? (customerById.get(String(transaction.customerId))?.name ?? null)
+      : null,
     shopName: transaction.shopId
       ? (shopNameById.get(String(transaction.shopId)) ?? null)
       : null,
@@ -222,7 +217,7 @@ export async function getUserTransactionHistory(userId: string) {
       date: 1,
       note: 1,
       shopId: 1,
-      reference: 1,
+      customerId: 1,
       billImageUrl: 1,
     })
     .lean(),
@@ -230,6 +225,13 @@ export async function getUserTransactionHistory(userId: string) {
 
   const shopNameById = new Map(
     shops.map((shop) => [String(shop._id), shop.name] as const),
+  );
+  const customers = await getCustomersByTransactionCustomerIds(
+    userId,
+    transactions,
+  );
+  const customerById = new Map(
+    customers.map((customer) => [String(customer._id), customer] as const),
   );
 
   return {
@@ -249,9 +251,76 @@ export async function getUserTransactionHistory(userId: string) {
       shopName: transaction.shopId
         ? (shopNameById.get(String(transaction.shopId)) ?? null)
         : null,
-      referenceName: transaction.reference?.name ?? null,
-      referencePhone: transaction.reference?.phone ?? null,
+      customerId: transaction.customerId ? String(transaction.customerId) : null,
+      customerName: transaction.customerId
+        ? (customerById.get(String(transaction.customerId))?.name ?? null)
+        : null,
+      customerPhone: transaction.customerId
+        ? (customerById.get(String(transaction.customerId))?.phone ?? null)
+        : null,
       billImageUrl: transaction.billImageUrl ?? null,
     })),
   } satisfies TransactionHistoryData;
+}
+
+function getTransactionShopIds(
+  transactions: Array<{ shopId?: unknown | null }>,
+) {
+  return Array.from(
+    new Set(
+      transactions
+        .map((transaction) => transaction.shopId)
+        .filter(Boolean)
+        .map((shopId) => String(shopId)),
+    ),
+  );
+}
+
+function getTransactionCustomerIds(
+  transactions: Array<{ customerId?: unknown | null }>,
+) {
+  return Array.from(
+    new Set(
+      transactions
+        .map((transaction) => transaction.customerId)
+        .filter(Boolean)
+        .map((customerId) => String(customerId)),
+    ),
+  );
+}
+
+async function getShopsByTransactionShopIds(
+  userId: string,
+  transactions: Array<{ shopId?: unknown | null }>,
+) {
+  const shopIds = getTransactionShopIds(transactions);
+
+  if (shopIds.length === 0) {
+    return [];
+  }
+
+  return ShopModel.find({
+    ownerId: userId,
+    _id: { $in: shopIds },
+  })
+    .select({ name: 1 })
+    .lean<Array<{ _id: unknown; name: string }>>();
+}
+
+async function getCustomersByTransactionCustomerIds(
+  userId: string,
+  transactions: Array<{ customerId?: unknown | null }>,
+) {
+  const customerIds = getTransactionCustomerIds(transactions);
+
+  if (customerIds.length === 0) {
+    return [];
+  }
+
+  return CustomerModel.find({
+    userId,
+    _id: { $in: customerIds },
+  })
+    .select({ name: 1, phone: 1 })
+    .lean<Array<{ _id: unknown; name: string; phone?: string | null }>>();
 }

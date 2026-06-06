@@ -13,6 +13,12 @@ export const transactionCacheTags = {
   user: (userId: string) => `transactions:user:${userId}`,
 };
 
+export const customerCacheTags = {
+  all: "customers",
+  user: (userId: string) => `customers:user:${userId}`,
+  customer: (customerId: string) => `customers:customer:${customerId}`,
+};
+
 export function revalidateMarketplaceCache() {
   revalidateTag(marketplaceCacheTags.all, "max");
   revalidateTag(marketplaceCacheTags.shops, "max");
@@ -42,4 +48,20 @@ export function revalidateProductMarketplaceCache(...identifiers: Array<string |
 export function revalidateUserTransactionsCache(userId: string) {
   revalidateTag(transactionCacheTags.all, { expire: 0 });
   revalidateTag(transactionCacheTags.user(userId), { expire: 0 });
+}
+
+export function revalidateUserCustomersCache(
+  userId: string,
+  ...customerIds: Array<string | null | undefined>
+) {
+  revalidateTag(customerCacheTags.all, { expire: 0 });
+  revalidateTag(customerCacheTags.user(userId), { expire: 0 });
+
+  for (const customerId of customerIds) {
+    if (customerId?.trim()) {
+      revalidateTag(customerCacheTags.customer(customerId.trim()), {
+        expire: 0,
+      });
+    }
+  }
 }

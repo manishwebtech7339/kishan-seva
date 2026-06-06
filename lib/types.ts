@@ -194,9 +194,34 @@ export type UploadApiResponse = ApiResponse<UploadResponseData>;
 
 export type CreateTransactionResponseData = {
   transactionId: string;
+  customerId?: string | null;
 };
 
 export type CreateTransactionApiResponse = ApiResponse<
   CreateTransactionResponseData,
   { fieldErrors?: ApiFieldErrors }
 >;
+
+export type CustomerDto = {
+  id: string;
+  name: string;
+  phone: string | null;
+  notes: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
+};
+
+export type CustomerResponseData = {
+  customer: CustomerDto;
+};
+
+export type CustomersResponseData = {
+  customers: CustomerDto[];
+};
+
+export type CustomerApiResponse = ApiResponse<
+  CustomerResponseData,
+  { fieldErrors?: ApiFieldErrors }
+>;
+
+export type CustomersApiResponse = ApiResponse<CustomersResponseData>;
