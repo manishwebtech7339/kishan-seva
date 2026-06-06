@@ -33,27 +33,15 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { Textarea } from "@/components/ui/textarea";
 import type {
   CustomerApiResponse,
   CustomerDto,
   CustomersApiResponse,
 } from "@/lib/types";
+import CustomerFormDialog from "./CustomerFormDialog";
 
 type CustomersProps = {
   initialCustomers: CustomerDto[];
-};
-
-type CustomerFormState = {
-  name: string;
-  phone: string;
-  notes: string;
-};
-
-const emptyForm: CustomerFormState = {
-  name: "",
-  phone: "",
-  notes: "",
 };
 
 export default function Customers({ initialCustomers }: CustomersProps) {
@@ -61,9 +49,8 @@ export default function Customers({ initialCustomers }: CustomersProps) {
   const router = useRouter();
   const [customers, setCustomers] = useState(initialCustomers);
   const [search, setSearch] = useState("");
-  const [form, setForm] = useState<CustomerFormState>(emptyForm);
-  const [editingCustomerId, setEditingCustomerId] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingCustomer, setEditingCustomer] = useState<CustomerDto | null>(null);
 
   useEffect(() => {
     const abortController = new AbortController();
@@ -88,61 +75,30 @@ export default function Customers({ initialCustomers }: CustomersProps) {
   }, [search]);
 
   function startEdit(customer: CustomerDto) {
-    setEditingCustomerId(customer.id);
-    setForm({
-      name: customer.name,
-      phone: customer.phone ?? "",
-      notes: customer.notes ?? "",
-    });
+    setEditingCustomer(customer);
+    setDialogOpen(true);
   }
 
   function resetForm() {
-    setEditingCustomerId(null);
-    setForm(emptyForm);
+    setEditingCustomer(null);
+    setDialogOpen(false);
   }
 
-  async function saveCustomer() {
-    setIsSubmitting(true);
+  async function handleSave() {
+    await router.refresh();
 
-    try {
-      const response = await fetch(
-        editingCustomerId
-          ? `/api/users/customers/${editingCustomerId}`
-          : "/api/users/customers",
-        {
-          method: editingCustomerId ? "PUT" : "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(form),
-        },
-      );
-      const result = (await response.json().catch(() => null)) as
-        | CustomerApiResponse
-        | null;
+    const refreshed = await fetch(
+      `/api/users/customers?search=${encodeURIComponent(search.trim())}`,
+    );
+    const refreshedResult = (await refreshed.json().catch(() => null)) as
+      | CustomersApiResponse
+      | null;
 
-      if (!response.ok || !result?.success) {
-        toast.error(result?.message || t("toast.saveFailed"));
-        return;
-      }
-
-      toast.success(
-        editingCustomerId ? t("toast.updated") : t("toast.created"),
-      );
-      resetForm();
-      router.refresh();
-
-      const refreshed = await fetch(
-        `/api/users/customers?search=${encodeURIComponent(search.trim())}`,
-      );
-      const refreshedResult = (await refreshed.json().catch(() => null)) as
-        | CustomersApiResponse
-        | null;
-
-      if (refreshed.ok && refreshedResult?.success) {
-        setCustomers(refreshedResult.data.customers);
-      }
-    } finally {
-      setIsSubmitting(false);
+    if (refreshed.ok && refreshedResult?.success) {
+      setCustomers(refreshedResult.data.customers);
     }
+    
+    resetForm();
   }
 
   async function deleteCustomer(customer: CustomerDto) {
@@ -180,69 +136,16 @@ export default function Customers({ initialCustomers }: CustomersProps) {
           </div>
         </section>
 
-        <Card>
-          <CardContent className="space-y-3">
-            <div className="grid gap-3">
-              <Input
-                value={form.name}
-                onChange={(event) =>
-                  setForm((current) => ({
-                    ...current,
-                    name: event.target.value,
-                  }))
-                }
-                placeholder={t("fields.name")}
-              />
-              <InputGroup>
-                <InputGroupAddon>+91</InputGroupAddon>
-                <InputGroupInput
-                  value={form.phone}
-                  onChange={(event) =>
-                    setForm((current) => ({
-                      ...current,
-                      phone: event.target.value,
-                    }))
-                  }
-                  inputMode="numeric"
-                  maxLength={10}
-                  placeholder={t("fields.phone")}
-                />
-              </InputGroup>
-              <Textarea
-                value={form.notes}
-                onChange={(event) =>
-                  setForm((current) => ({
-                    ...current,
-                    notes: event.target.value,
-                  }))
-                }
-                placeholder={t("fields.notes")}
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {editingCustomerId ? (
-                <Button type="button" variant="outline" onClick={resetForm}>
-                  <HugeiconsIcon icon={Cancel01Icon} size={16} />
-                  {t("cancel")}
-                </Button>
-              ) : null}
-              <Button
-                type="button"
-                disabled={isSubmitting}
-                onClick={() => void saveCustomer()}
-                className={editingCustomerId ? "" : "col-span-2"}
-              >
-                <HugeiconsIcon icon={editingCustomerId ? Edit01FreeIcons : Add01Icon} size={16} />
-                {isSubmitting
-                  ? t("saving")
-                  : editingCustomerId
-                    ? t("update")
-                    : t("create")}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+        <Button 
+          onClick={() => {
+            setEditingCustomer(null);
+            setDialogOpen(true);
+          }}
+          className="w-full"
+        >
+          <HugeiconsIcon icon={Add01Icon} size={16} />
+          {t("create")}
+        </Button>
 
         <InputGroup>
           <InputGroupInput
@@ -326,6 +229,14 @@ export default function Customers({ initialCustomers }: CustomersProps) {
             ))}
           </section>
         )}
+
+        <CustomerFormDialog
+          open={dialogOpen}
+          onOpenChange={setDialogOpen}
+          customer={editingCustomer}
+          onSave={handleSave}
+          search={search}
+        />
       </div>
     </MobileContainer>
   );

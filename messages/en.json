@@ -901,6 +901,12 @@
     "noPhone": "No phone number",
     "back": "Back to customers",
     "deleteConfirm": "Delete {name}? Customers with transactions cannot be deleted.",
+    "dialog": {
+      "title": {
+        "add": "Add customer",
+        "edit": "Edit customer"
+      }
+    },
     "empty": {
       "title": "No customers yet",
       "description": "Customers created from transactions or this page will appear here.",
