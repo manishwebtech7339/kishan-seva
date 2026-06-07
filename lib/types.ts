@@ -194,7 +194,7 @@ export type UploadApiResponse = ApiResponse<UploadResponseData>;
 
 export type CreateTransactionResponseData = {
   transactionId: string;
-  customerId?: string | null;
+  contactId?: string | null;
 };
 
 export type CreateTransactionApiResponse = ApiResponse<

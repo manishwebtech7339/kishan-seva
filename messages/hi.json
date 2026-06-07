@@ -166,6 +166,7 @@
       "marketplace": "मार्केट",
       "transactions": "लेन-देन",
       "customers": "ग्राहक",
+      "contacts": "ग्राहक",
       "shops": "दुकानें",
       "weather": "मौसम",
       "profile": "प्रोफाइल"
@@ -773,8 +774,8 @@
       "amount": "रकम",
       "category": "कैटेगरी चुनें",
       "date": "तारीख",
-      "customerName": "ग्राहक",
-      "customerPhone": "फोन नंबर",
+      "contactName": "ग्राहक",
+      "contactPhone": "फोन नंबर",
       "note": "नोट्स",
       "billImage": "बिल की फोटो",
       "billImageHelper": "वैकल्पिक। {count} MB तक की फोटो चुनें। सेव करने से पहले यह कंप्रेस होगी।",
@@ -801,11 +802,11 @@
     "placeholders": {
       "shop": "दुकान चुनें",
       "amount": "0.00",
-      "customerName": "ग्राहक खोजें या नाम लिखें",
-      "customerPhone": "9100000000",
+      "contactName": "ग्राहक खोजें या नाम लिखें",
+      "contactPhone": "9100000000",
       "note": "यह लेन-देन किस लिए था लिखें..."
     },
-    "customer": {
+    "contact": {
       "title": "ग्राहक की जानकारी",
       "description": "सेव ग्राहक खोजें या नया नाम लिखें, सेव करते समय ग्राहक बन जाएगा।",
       "select": "चुनें"
@@ -869,13 +870,13 @@
         "scope": "किसका",
         "date": "तारीख",
         "shop": "दुकान",
-        "customer": "ग्राहक",
+        "contact": "ग्राहक",
         "phone": "फोन",
         "note": "नोट",
         "billImage": "बिल की फोटो",
         "emptyNote": "कोई नोट नहीं जोड़ा गया",
         "edit": "लेन-देन बदलें",
-        "viewCustomer": "ग्राहक खाता देखें",
+        "viewContact": "ग्राहक खाता देखें",
         "sendWhatsapp": "WhatsApp पर शेयर करें",
         "downloadReceipt": "रसीद डाउनलोड करें"
       }
@@ -887,16 +888,16 @@
       "invalidAmount": "0 से ज़्यादा रकम डालें।",
       "requiredCategory": "कैटेगरी चुनें।",
       "requiredDate": "सही तारीख चुनें।",
-      "invalidCustomerPhone": "सही 10 अंकों का फोन नंबर डालें।",
+      "invalidContactPhone": "सही 10 अंकों का फोन नंबर डालें।",
       "requiredShop": "दुकान के लेन-देन के लिए दुकान चुनें।",
-      "requiredCustomerName": "फोन नंबर देने पर ग्राहक का नाम भी जोड़ें।",
-      "maxCustomerName": "ग्राहक का नाम बहुत लंबा है।",
+      "requiredContactName": "फोन नंबर देने पर ग्राहक का नाम भी जोड़ें।",
+      "maxContactName": "ग्राहक का नाम बहुत लंबा है।",
       "maxNote": "नोट्स बहुत लंबे हैं।",
       "invalidBillImageUrl": "सही बिल फोटो अपलोड करें।",
       "maxBillImageSize": "{count} MB तक की फोटो चुनें।"
     }
   },
-  "Customers": {
+  "Contacts": {
     "eyebrow": "ग्राहक खाता",
     "title": "ग्राहक",
     "description": "ग्राहकों को अलग से संभालें और हर लेन-देन को एक ग्राहक रिकॉर्ड से जोड़ें।",

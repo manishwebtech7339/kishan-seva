@@ -4,11 +4,11 @@ import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { TransactionModel } from "@/db/schemas";
 import {
-  revalidateUserCustomersCache,
+  revalidateUserContactsCache,
   revalidateUserTransactionsCache,
 } from "@/lib/cache-tags";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
-import { findOrCreateCustomerForUser } from "@/lib/customers.server";
+import { findOrCreateContactForUser } from "@/lib/contacts.server";
 import {
   khatabookImportRequestSchema,
   mapKhatabookTypeToTransactionType,
@@ -38,9 +38,9 @@ export async function POST(request: NextRequest) {
 
     await dbConnect();
 
-    const customerIds = await Promise.all(
+    const contactIds = await Promise.all(
       validation.data.records.map((record) =>
-        findOrCreateCustomerForUser({
+        findOrCreateContactForUser({
           userId: session.user.id,
           name: record.name,
         }),
@@ -57,15 +57,15 @@ export async function POST(request: NextRequest) {
         amount: record.amount,
         date: new Date(`${record.date}T12:00:00`),
         note: record.note?.trim() || "",
-        customerId: customerIds[index],
+        contactId: contactIds[index],
         billImageUrl: null,
       })),
     );
 
     revalidateUserTransactionsCache(session.user.id);
-    revalidateUserCustomersCache(
+    revalidateUserContactsCache(
       session.user.id,
-      ...customerIds.map((customerId) => String(customerId ?? "")),
+      ...contactIds.map((contactId) => String(contactId ?? "")),
     );
 
     return successResponse<KhatabookImportResponseData>(

@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import TransactionForm from "@/components/shared/TransactionForm";
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
-import { CustomerModel, ShopModel, TransactionModel } from "@/db/schemas";
+import { ContactModel, ShopModel, TransactionModel } from "@/db/schemas";
 import type {
   TransactionCategory,
   TransactionScope,
@@ -25,7 +25,7 @@ type TransactionRecord = {
   date: Date;
   note?: string | null;
   shopId?: string | null;
-  customerId?: { toString(): string } | null;
+  contactId?: { toString(): string } | null;
   billImageUrl?: string | null;
 };
 
@@ -59,9 +59,9 @@ export default async function EditTransactionPage({
     notFound();
   }
 
-  const customer = transaction.customerId
-    ? await CustomerModel.findOne({
-        _id: transaction.customerId,
+  const contact = transaction.contactId
+    ? await ContactModel.findOne({
+        _id: transaction.contactId,
         userId: session.user.id,
       })
         .select({ name: 1, phone: 1 })
@@ -78,9 +78,9 @@ export default async function EditTransactionPage({
         amount: transaction.amount,
         category: transaction.category,
         date: transaction.date.toISOString().slice(0, 10),
-        customerId: customer?._id.toString() ?? "",
-        customerName: customer?.name ?? "",
-        customerPhone: customer?.phone ?? "",
+        contactId: contact?._id.toString() ?? "",
+        contactName: contact?.name ?? "",
+        contactPhone: contact?.phone ?? "",
         note: transaction.note ?? "",
         billImageUrl: transaction.billImageUrl ?? "",
       }}

@@ -4,11 +4,11 @@ import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
 import { ShopModel, TransactionModel } from "@/db/schemas";
 import {
-  revalidateUserCustomersCache,
+  revalidateUserContactsCache,
   revalidateUserTransactionsCache,
 } from "@/lib/cache-tags";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
-import { findOrCreateCustomerForUser } from "@/lib/customers.server";
+import { findOrCreateContactForUser } from "@/lib/contacts.server";
 import {
   createTransactionSchema,
   type TransactionFormValues,
@@ -21,10 +21,10 @@ const transactionServerMessages: Record<string, string> = {
   invalidAmount: "Enter an amount greater than zero.",
   requiredCategory: "Choose a category.",
   requiredDate: "Choose a valid date.",
-  invalidCustomerPhone: "Enter a valid 10-digit phone number.",
+  invalidContactPhone: "Enter a valid 10-digit phone number.",
   requiredShop: "Choose a shop for shop transactions.",
-  requiredCustomerName: "Add a name when a phone number is provided.",
-  maxCustomerName: "Name is too long.",
+  requiredContactName: "Add a name when a phone number is provided.",
+  maxContactName: "Name is too long.",
   maxNote: "Notes are too long.",
   invalidBillImageUrl: "Upload a valid bill image.",
 };
@@ -88,14 +88,14 @@ export async function PUT(
       }
     }
 
-    const previousCustomerId = transaction.customerId
-      ? String(transaction.customerId)
+    const previousContactId = transaction.contactId
+      ? String(transaction.contactId)
       : null;
-    const customerId = await findOrCreateCustomerForUser({
+    const contactId = await findOrCreateContactForUser({
       userId: session.user.id,
-      customerId: validation.data.customerId,
-      name: validation.data.customerName,
-      phone: validation.data.customerPhone,
+      contactId: validation.data.contactId,
+      name: validation.data.contactName,
+      phone: validation.data.contactPhone,
     });
     const note = validation.data.note?.trim();
     const billImageUrl = validation.data.billImageUrl?.trim();
@@ -109,21 +109,21 @@ export async function PUT(
     transaction.date = new Date(`${validation.data.date}T12:00:00`);
     transaction.note = note || null;
     transaction.billImageUrl = billImageUrl || null;
-    transaction.customerId = customerId;
+    transaction.contactId = contactId;
 
     await transaction.save();
 
     revalidateUserTransactionsCache(session.user.id);
-    revalidateUserCustomersCache(
+    revalidateUserContactsCache(
       session.user.id,
-      previousCustomerId,
-      customerId ? String(customerId) : null,
+      previousContactId,
+      contactId ? String(contactId) : null,
     );
 
     return successResponse<CreateTransactionResponseData>(
       {
         transactionId: String(transaction._id),
-        customerId: customerId ? String(customerId) : null,
+        contactId: contactId ? String(contactId) : null,
       },
       "Transaction updated successfully.",
     );

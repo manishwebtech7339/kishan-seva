@@ -156,21 +156,21 @@ export async function getHomeRecentTransactions(userId: string) {
       amount: 1,
       date: 1,
       note: 1,
-      customerId: 1,
+      contactId: 1,
       shopId: 1,
     })
     .lean();
 
-  const [shops, customers] = await Promise.all([
+  const [shops, contacts] = await Promise.all([
     getShopsByTransactionShopIds(userId, recentTransactions),
-    getCustomersByTransactionCustomerIds(userId, recentTransactions),
+    getContactsByTransactionContactIds(userId, recentTransactions),
   ]);
 
   const shopNameById = new Map(
     shops.map((shop) => [String(shop._id), shop.name] as const),
   );
-  const customerById = new Map(
-    customers.map((customer) => [String(customer._id), customer] as const),
+  const contactById = new Map(
+    contacts.map((contact) => [String(contact._id), contact] as const),
   );
 
   return recentTransactions.map((transaction) => ({
@@ -181,9 +181,9 @@ export async function getHomeRecentTransactions(userId: string) {
     amount: transaction.amount,
     date: transaction.date.toISOString(),
     note: transaction.note ?? null,
-    customerId: transaction.customerId ? String(transaction.customerId) : null,
-    customerName: transaction.customerId
-      ? (customerById.get(String(transaction.customerId))?.name ?? null)
+    contactId: transaction.contactId ? String(transaction.contactId) : null,
+    contactName: transaction.contactId
+      ? (contactById.get(String(transaction.contactId))?.name ?? null)
       : null,
     shopName: transaction.shopId
       ? (shopNameById.get(String(transaction.shopId)) ?? null)
@@ -217,7 +217,7 @@ export async function getUserTransactionHistory(userId: string) {
       date: 1,
       note: 1,
       shopId: 1,
-      customerId: 1,
+      contactId: 1,
       billImageUrl: 1,
     })
     .lean(),
@@ -226,12 +226,12 @@ export async function getUserTransactionHistory(userId: string) {
   const shopNameById = new Map(
     shops.map((shop) => [String(shop._id), shop.name] as const),
   );
-  const customers = await getCustomersByTransactionCustomerIds(
+  const contacts = await getContactsByTransactionContactIds(
     userId,
     transactions,
   );
-  const customerById = new Map(
-    customers.map((customer) => [String(customer._id), customer] as const),
+  const contactById = new Map(
+    contacts.map((contact) => [String(contact._id), contact] as const),
   );
 
   return {
@@ -251,12 +251,12 @@ export async function getUserTransactionHistory(userId: string) {
       shopName: transaction.shopId
         ? (shopNameById.get(String(transaction.shopId)) ?? null)
         : null,
-      customerId: transaction.customerId ? String(transaction.customerId) : null,
-      customerName: transaction.customerId
-        ? (customerById.get(String(transaction.customerId))?.name ?? null)
+      contactId: transaction.contactId ? String(transaction.contactId) : null,
+      contactName: transaction.contactId
+        ? (contactById.get(String(transaction.contactId))?.name ?? null)
         : null,
-      customerPhone: transaction.customerId
-        ? (customerById.get(String(transaction.customerId))?.phone ?? null)
+      contactPhone: transaction.contactId
+        ? (contactById.get(String(transaction.contactId))?.phone ?? null)
         : null,
       billImageUrl: transaction.billImageUrl ?? null,
     })),
@@ -276,15 +276,15 @@ function getTransactionShopIds(
   );
 }
 
-function getTransactionCustomerIds(
-  transactions: Array<{ customerId?: unknown | null }>,
+function getTransactionContactIds(
+  transactions: Array<{ contactId?: unknown | null }>,
 ) {
   return Array.from(
     new Set(
       transactions
-        .map((transaction) => transaction.customerId)
+        .map((transaction) => transaction.contactId)
         .filter(Boolean)
-        .map((customerId) => String(customerId)),
+        .map((contactId) => String(contactId)),
     ),
   );
 }
@@ -307,19 +307,19 @@ async function getShopsByTransactionShopIds(
     .lean<Array<{ _id: unknown; name: string }>>();
 }
 
-async function getCustomersByTransactionCustomerIds(
+async function getContactsByTransactionContactIds(
   userId: string,
-  transactions: Array<{ customerId?: unknown | null }>,
+  transactions: Array<{ contactId?: unknown | null }>,
 ) {
-  const customerIds = getTransactionCustomerIds(transactions);
+  const contactIds = getTransactionContactIds(transactions);
 
-  if (customerIds.length === 0) {
+  if (contactIds.length === 0) {
     return [];
   }
 
-  return CustomerModel.find({
+  return ContactModel.find({
     userId,
-    _id: { $in: customerIds },
+    _id: { $in: contactIds },
   })
     .select({ name: 1, phone: 1 })
     .lean<Array<{ _id: unknown; name: string; phone?: string | null }>>();

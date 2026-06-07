@@ -251,15 +251,15 @@ export default function TransactionDetailsModal({
               </div>
 
               <div className="mt-6 grid gap-3">
-                {transaction.customerId ? (
+                {transaction.contactId ? (
                   <Button
                     asChild
                     variant="outline"
                     className="h-12 rounded-2xl text-base font-medium"
                   >
-                    <Link href={`/customers/${transaction.customerId}`}>
+                    <Link href={`/contacts/${transaction.contactId}`}>
                       <HugeiconsIcon icon={UserCircleIcon} className="size-4" />
-                      {t("history.details.viewCustomer")}
+                      {t("history.details.viewContact")}
                     </Link>
                   </Button>
                 ) : null}
