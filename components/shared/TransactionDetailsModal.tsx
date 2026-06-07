@@ -34,9 +34,9 @@ type TransactionDetails = {
   date: string;
   note: string | null;
   shopName: string | null;
-  customerId: string | null;
-  customerName: string | null;
-  customerPhone: string | null;
+  contactId: string | null;
+  contactName: string | null;
+  contactPhone: string | null;
   billImageUrl: string | null;
 };
 
@@ -77,12 +77,12 @@ export default function TransactionDetailsModal({
       transaction.shopName
         ? `${t("history.details.shop")}: ${transaction.shopName}`
         : null,
-      transaction.customerName
-        ? `${t("history.details.customer")}: ${
-            transaction.customerName
+      transaction.contactName
+        ? `${t("history.details.contact")}: ${
+            transaction.contactName
           }${
-            transaction.customerPhone
-              ? ` (${transaction.customerPhone})`
+            transaction.contactPhone
+              ? ` (${transaction.contactPhone})`
               : ""
           }`
         : null,
@@ -192,19 +192,19 @@ export default function TransactionDetailsModal({
                   />
                 ) : null}
 
-                {transaction.customerName ? (
+                {transaction.contactName ? (
                   <DetailRow
                     icon={<HugeiconsIcon icon={UserCircleIcon} className="size-4" />}
-                    label={t("history.details.customer")}
-                    value={transaction.customerName}
+                    label={t("history.details.contact")}
+                    value={transaction.contactName}
                   />
                 ) : null}
 
-                {transaction.customerPhone ? (
+                {transaction.contactPhone ? (
                   <DetailRow
                     icon={<HugeiconsIcon icon={Call02Icon} className="size-4" />}
                     label={t("history.details.phone")}
-                    value={transaction.customerPhone}
+                    value={transaction.contactPhone}
                   />
                 ) : null}
 

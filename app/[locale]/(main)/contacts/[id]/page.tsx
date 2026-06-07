@@ -23,18 +23,18 @@ import {
 } from "@/components/ui/empty";
 import { checkSession } from "@/db/helper";
 import { formatCurrency } from "@/lib/formatCurrency";
-import { getCustomerLedger } from "@/lib/customers.server";
+import { getContactLedger } from "@/lib/contacts.server";
 import { cn } from "@/lib/utils";
 
-type CustomerLedgerPageProps = {
+type ContactLedgerPageProps = {
   params: Promise<{
     id: string;
   }>;
 };
 
-export default async function CustomerLedgerPage({
+export default async function ContactLedgerPage({
   params,
-}: CustomerLedgerPageProps) {
+}: ContactLedgerPageProps) {
   const session = await checkSession();
 
   if (!session?.user) {
@@ -43,10 +43,10 @@ export default async function CustomerLedgerPage({
 
   const { id } = await params;
   const [t, transactionT] = await Promise.all([
-    getTranslations("Customers"),
+    getTranslations("Contacts"),
     getTranslations("Transactions"),
   ]);
-  const ledger = await getCustomerLedger(session.user.id, id);
+  const ledger = await getContactLedger(session.user.id, id);
 
   if (!ledger) {
     notFound();
@@ -56,7 +56,7 @@ export default async function CustomerLedgerPage({
     <MobileContainer contentClassName="pb-5">
       <div className="flex flex-1 flex-col gap-5">
         <Button asChild variant="ghost" className="w-fit px-0">
-          <Link href="/customers">
+          <Link href="/contacts">
             <HugeiconsIcon icon={ArrowLeft02Icon} size={18} />
             {t("back")}
           </Link>
@@ -71,18 +71,18 @@ export default async function CustomerLedgerPage({
                   <HugeiconsIcon icon={UserIcon} size={24} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h1 className="truncate text-2xl">{ledger.customer.name}</h1>
+                  <h1 className="truncate text-2xl">{ledger.contact.name}</h1>
                   <p className="text-muted-foreground">
-                    {ledger.customer.phone
-                      ? `+91 ${ledger.customer.phone}`
+                    {ledger.contact.phone
+                      ? `+91 ${ledger.contact.phone}`
                       : t("noPhone")}
                   </p>
                 </div>
               </div>
 
-              {ledger.customer.notes ? (
+              {ledger.contact.notes ? (
                 <p className="rounded-md bg-muted p-3 text-sm text-muted-foreground">
-                  {ledger.customer.notes}
+                  {ledger.contact.notes}
                 </p>
               ) : null}
             </CardContent>

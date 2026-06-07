@@ -26,71 +26,71 @@ import {
 } from "@/components/ui/input-group";
 import { Textarea } from "@/components/ui/textarea";
 import type {
-  CustomerApiResponse,
-  CustomerDto,
-  CustomersApiResponse,
+  ContactApiResponse,
+  ContactDto,
+  ContactsApiResponse,
 } from "@/lib/types";
 
-type CustomerFormState = {
+type ContactFormState = {
   name: string;
   phone: string;
   notes: string;
 };
 
-type CustomerFormDialogProps = {
+type ContactFormDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  customer?: CustomerDto | null;
+  contact?: ContactDto | null;
   onSave: () => void;
   search: string;
 };
 
-const emptyForm: CustomerFormState = {
+const emptyForm: ContactFormState = {
   name: "",
   phone: "",
   notes: "",
 };
 
-export default function CustomerFormDialog({
+export default function ContactFormDialog({
   open,
   onOpenChange,
-  customer,
+  contact,
   onSave,
   search,
-}: CustomerFormDialogProps) {
-  const t = useTranslations("Customers");
-  const [form, setForm] = useState<CustomerFormState>(
-    customer ? {
-      name: customer.name,
-      phone: customer.phone ?? "",
-      notes: customer.notes ?? "",
+}: ContactFormDialogProps) {
+  const t = useTranslations("Contacts");
+  const [form, setForm] = useState<ContactFormState>(
+    contact ? {
+      name: contact.name,
+      phone: contact.phone ?? "",
+      notes: contact.notes ?? "",
     } : emptyForm
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const isEditing = Boolean(customer);
+  const isEditing = Boolean(contact);
 
   function resetForm() {
     setForm(emptyForm);
     onOpenChange(false);
   }
 
-  async function saveCustomer() {
+  async function saveContact() {
     setIsSubmitting(true);
 
     try {
       const response = await fetch(
-        customer
-          ? `/api/users/customers/${customer.id}`
-          : "/api/users/customers",
+        contact
+          ? `/api/users/contacts/${contact.id}`
+          : "/api/users/contacts",
         {
-          method: customer ? "PUT" : "POST",
+          method: contact ? "PUT" : "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify(form),
         },
       );
       const result = (await response.json().catch(() => null)) as
-        | CustomerApiResponse
+        | ContactApiResponse
         | null;
 
       if (!response.ok || !result?.success) {
@@ -99,7 +99,7 @@ export default function CustomerFormDialog({
       }
 
       toast.success(
-        customer ? t("toast.updated") : t("toast.created"),
+        contact ? t("toast.updated") : t("toast.created"),
       );
       resetForm();
       onSave();
@@ -110,14 +110,14 @@ export default function CustomerFormDialog({
 
 
   useEffect(() => {
-    if (customer) {
+    if (contact) {
       setForm({
-        name: customer.name,
-        phone: customer.phone ?? "",
-        notes: customer.notes ?? "",
+        name: contact.name,
+        phone: contact.phone ?? "",
+        notes: contact.notes ?? "",
       });
     }
-  }, [customer]);
+  }, [contact]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -177,7 +177,7 @@ export default function CustomerFormDialog({
           <Button
             type="button"
             disabled={isSubmitting}
-            onClick={() => void saveCustomer()}
+            onClick={() => void saveContact()}
           >
             <HugeiconsIcon icon={isEditing ? Edit01FreeIcons : Add01Icon} size={16} />
             {isSubmitting

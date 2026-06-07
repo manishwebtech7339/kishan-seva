@@ -182,14 +182,14 @@ export function createTransactionSchema(t: TranslationFn) {
         invalid_type_error: t("requiredCategory"),
       }),
       date: dateFieldSchema(t, "requiredDate"),
-      customerId: z.string().trim().optional(),
-      customerName: optionalTextFieldSchema(t, {
+      contactId: z.string().trim().optional(),
+      contactName: optionalTextFieldSchema(t, {
         maxLength: 120,
-        maxMessageKey: "maxCustomerName",
+        maxMessageKey: "maxContactName",
       }),
-      customerPhone: optionalLocalPhoneNumberSchema(
+      contactPhone: optionalLocalPhoneNumberSchema(
         t,
-        "invalidCustomerPhone",
+        "invalidContactPhone",
       ),
       note: optionalTextFieldSchema(t, {
         maxLength: 500,
@@ -212,11 +212,11 @@ export function createTransactionSchema(t: TranslationFn) {
         });
       }
 
-      if (values.customerPhone?.trim() && !values.customerName?.trim()) {
+      if (values.contactPhone?.trim() && !values.contactName?.trim()) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          path: ["customerName"],
-          message: t("requiredCustomerName"),
+          path: ["contactName"],
+          message: t("requiredContactName"),
         });
       }
     });

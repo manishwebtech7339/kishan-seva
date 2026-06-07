@@ -323,7 +323,7 @@ export const ProductModel =
   (models.Product as Model<ProductDocument> | undefined) ??
   model<ProductDocument>("Product", productSchema);
 
-const customerSchema = new Schema(
+const contactSchema = new Schema(
   {
     userId: {
       type: String,
@@ -353,8 +353,8 @@ const customerSchema = new Schema(
   },
 );
 
-customerSchema.index({ userId: 1, name: 1 });
-customerSchema.index(
+contactSchema.index({ userId: 1, name: 1 });
+contactSchema.index(
   { userId: 1, phone: 1 },
   {
     unique: true,
@@ -364,11 +364,11 @@ customerSchema.index(
   },
 );
 
-export type CustomerDocument = InferSchemaType<typeof customerSchema>;
+export type ContactDocument = InferSchemaType<typeof contactSchema>;
 
-export const CustomerModel =
-  (models.Customer as Model<CustomerDocument> | undefined) ??
-  model<CustomerDocument>("Customer", customerSchema);
+export const ContactModel =
+  (models.Contact as Model<ContactDocument> | undefined) ??
+  model<ContactDocument>("Contact", contactSchema);
 
 const transactionSchema = new Schema(
   {
@@ -412,9 +412,9 @@ const transactionSchema = new Schema(
       trim: true,
       default: null,
     },
-    customerId: {
+    contactId: {
       type: Schema.Types.ObjectId,
-      ref: "Customer",
+      ref: "Contact",
       required: false,
       index: true,
       default: null,
@@ -432,7 +432,7 @@ const transactionSchema = new Schema(
 
 transactionSchema.index({ userId: 1, date: -1, createdAt: -1 });
 transactionSchema.index({ userId: 1, scope: 1, shopId: 1 });
-transactionSchema.index({ userId: 1, customerId: 1, date: -1 });
+transactionSchema.index({ userId: 1, contactId: 1, date: -1 });
 
 export type TransactionDocument = InferSchemaType<typeof transactionSchema>;
 

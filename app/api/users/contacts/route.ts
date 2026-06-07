@@ -3,16 +3,16 @@ import { z } from "zod/v3";
 
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
-import { CustomerModel } from "@/db/schemas";
-import { revalidateUserCustomersCache } from "@/lib/cache-tags";
+import { ContactModel } from "@/db/schemas";
+import { revalidateUserContactsCache } from "@/lib/cache-tags";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
-import { mapCustomer } from "@/lib/customers.server";
+import { mapContact } from "@/lib/contacts.server";
 import type {
-  CustomerResponseData,
-  CustomersResponseData,
+  ContactResponseData,
+  ContactsResponseData,
 } from "@/lib/types";
 
-const customerSchema = z.object({
+const contactSchema = z.object({
   name: z.string().trim().min(2).max(120),
   phone: z
     .string()
@@ -44,13 +44,13 @@ export async function GET(request: NextRequest) {
 
   await dbConnect();
 
-  const customers = await CustomerModel.find(query)
+  const contacts = await ContactModel.find(query)
     .sort({ name: 1, updatedAt: -1 })
     .limit(25)
     .lean();
 
-  return successResponse<CustomersResponseData>({
-    customers: customers.map(mapCustomer),
+  return successResponse<ContactsResponseData>({
+    contacts: contacts.map(mapContact),
   });
 }
 
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
       return errorResponse("Unauthorized", 401);
     }
 
-    const validation = customerSchema.safeParse(await request.json());
+    const validation = contactSchema.safeParse(await request.json());
 
     if (!validation.success) {
       return errorResponse("Please correct the highlighted fields.", 400, {
@@ -74,8 +74,8 @@ export async function POST(request: NextRequest) {
 
     const phone = validation.data.phone?.trim() || null;
     const notes = validation.data.notes?.trim() || null;
-    const customer = phone
-      ? await CustomerModel.findOneAndUpdate(
+    const contact = phone
+      ? await ContactModel.findOneAndUpdate(
           {
             userId: session.user.id,
             phone,
@@ -94,25 +94,25 @@ export async function POST(request: NextRequest) {
             setDefaultsOnInsert: true,
           },
         )
-      : await CustomerModel.create({
+      : await ContactModel.create({
           userId: session.user.id,
           name: validation.data.name.trim(),
           phone: null,
           notes,
         });
 
-    revalidateUserCustomersCache(session.user.id, String(customer._id));
+    revalidateUserContactsCache(session.user.id, String(contact._id));
 
-    return successResponse<CustomerResponseData>(
+    return successResponse<ContactResponseData>(
       {
-        customer: mapCustomer(customer.toObject()),
+        contact: mapContact(contact.toObject()),
       },
-      "Customer saved successfully.",
+      "Contact saved successfully.",
       201,
     );
   } catch (error) {
     return errorResponse(
-      error instanceof Error ? error.message : "Unable to save customer",
+      error instanceof Error ? error.message : "Unable to save contact",
       400,
     );
   }
