@@ -3,7 +3,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { dbConnect } from "@/db";
-import { CustomerModel, ShopModel, TransactionModel } from "@/db/schemas";
+import { ContactModel, ShopModel, TransactionModel } from "@/db/schemas";
 import { transactionCacheTags } from "@/lib/cache-tags";
 import type { TransactionCategory } from "@/lib/types";
 
@@ -20,8 +20,8 @@ export type HomeTransactionItem = {
   amount: number;
   date: string;
   note: string | null;
-  customerId: string | null;
-  customerName: string | null;
+  contactId: string | null;
+  contactName: string | null;
   shopName: string | null;
 };
 
@@ -40,9 +40,9 @@ export type TransactionHistoryData = {
     note: string | null;
     shopId: string | null;
     shopName: string | null;
-    customerId: string | null;
-    customerName: string | null;
-    customerPhone: string | null;
+    contactId: string | null;
+    contactName: string | null;
+    contactPhone: string | null;
     billImageUrl: string | null;
   }>;
 };

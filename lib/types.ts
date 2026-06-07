@@ -202,7 +202,7 @@ export type CreateTransactionApiResponse = ApiResponse<
   { fieldErrors?: ApiFieldErrors }
 >;
 
-export type CustomerDto = {
+export type ContactDto = {
   id: string;
   name: string;
   phone: string | null;
@@ -211,17 +211,17 @@ export type CustomerDto = {
   updatedAt: string | null;
 };
 
-export type CustomerResponseData = {
-  customer: CustomerDto;
+export type ContactResponseData = {
+  contact: ContactDto;
 };
 
-export type CustomersResponseData = {
-  customers: CustomerDto[];
+export type ContactsResponseData = {
+  contacts: ContactDto[];
 };
 
-export type CustomerApiResponse = ApiResponse<
-  CustomerResponseData,
+export type ContactApiResponse = ApiResponse<
+  ContactResponseData,
   { fieldErrors?: ApiFieldErrors }
 >;
 
-export type CustomersApiResponse = ApiResponse<CustomersResponseData>;
+export type ContactsApiResponse = ApiResponse<ContactsResponseData>;

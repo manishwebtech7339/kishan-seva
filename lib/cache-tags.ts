@@ -13,10 +13,10 @@ export const transactionCacheTags = {
   user: (userId: string) => `transactions:user:${userId}`,
 };
 
-export const customerCacheTags = {
-  all: "customers",
-  user: (userId: string) => `customers:user:${userId}`,
-  customer: (customerId: string) => `customers:customer:${customerId}`,
+export const contactCacheTags = {
+  all: "contacts",
+  user: (userId: string) => `contacts:user:${userId}`,
+  contact: (contactId: string) => `contacts:contact:${contactId}`,
 };
 
 export function revalidateMarketplaceCache() {
@@ -50,16 +50,16 @@ export function revalidateUserTransactionsCache(userId: string) {
   revalidateTag(transactionCacheTags.user(userId), { expire: 0 });
 }
 
-export function revalidateUserCustomersCache(
+export function revalidateUserContactsCache(
   userId: string,
-  ...customerIds: Array<string | null | undefined>
+  ...contactIds: Array<string | null | undefined>
 ) {
-  revalidateTag(customerCacheTags.all, { expire: 0 });
-  revalidateTag(customerCacheTags.user(userId), { expire: 0 });
+  revalidateTag(contactCacheTags.all, { expire: 0 });
+  revalidateTag(contactCacheTags.user(userId), { expire: 0 });
 
-  for (const customerId of customerIds) {
-    if (customerId?.trim()) {
-      revalidateTag(customerCacheTags.customer(customerId.trim()), {
+  for (const contactId of contactIds) {
+    if (contactId?.trim()) {
+      revalidateTag(contactCacheTags.contact(contactId.trim()), {
         expire: 0,
       });
     }

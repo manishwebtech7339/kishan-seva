@@ -23,7 +23,7 @@ type BottomNavKey =
   | "home"
   | "marketplace"
   | "transactions"
-  | "customers"
+  | "contacts"
   | "shops"
   | "profile";
 
@@ -41,7 +41,7 @@ type MobileBottomNavbarProps = {
 const defaultItems: BottomNavItem[] = [
   { key: "home", href: "/home" },
   { key: "transactions", href: "/transactions" },
-  { key: "customers", href: "/customers" },
+  { key: "contacts", href: "/contacts" },
   { key: "marketplace", href: "/marketplace" },
   { key: "shops", href: "/my-shops" },
   // { key: "profile", href: "/profile" },
@@ -60,9 +60,9 @@ const navMeta = {
     icon: TransactionHistoryIcon,
     isActive: (pathname: string) => pathname.startsWith("/transactions"),
   },
-  customers: {
+  contacts: {
     icon: UserIcon,
-    isActive: (pathname: string) => pathname.startsWith("/customers"),
+    isActive: (pathname: string) => pathname.startsWith("/contacts"),
   },
   shops: {
     icon: Store04Icon,

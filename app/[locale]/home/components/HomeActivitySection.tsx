@@ -45,22 +45,22 @@ const categoryIconMap: Record<TransactionCategory, typeof Plant01Icon> = {
 };
 
 function getTransactionTitle(
-  transaction: Pick<HomeTransactionItem, "note" | "customerName">,
+  transaction: Pick<HomeTransactionItem, "note" | "contactName">,
   categoryLabel: string,
 ) {
-  return transaction.note?.trim() || transaction.customerName?.trim() || categoryLabel;
+  return transaction.note?.trim() || transaction.contactName?.trim() || categoryLabel;
 }
 
 function getTransactionMeta(
-  transaction: Pick<HomeTransactionItem, "scope" | "shopName" | "customerName">,
+  transaction: Pick<HomeTransactionItem, "scope" | "shopName" | "contactName">,
   scopeLabel: string,
 ) {
   if (transaction.scope === "shop" && transaction.shopName?.trim()) {
     return transaction.shopName.trim();
   }
 
-  if (transaction.customerName?.trim()) {
-    return transaction.customerName.trim();
+  if (transaction.contactName?.trim()) {
+    return transaction.contactName.trim();
   }
 
   return scopeLabel;
