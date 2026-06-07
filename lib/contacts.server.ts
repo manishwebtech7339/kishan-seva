@@ -59,50 +59,38 @@ export async function findOrCreateContactForUser({
   }
 
   const trimmedName = name?.trim();
-  const trimmedPhone = phone?.trim();
 
   if (!trimmedName) {
     return null;
   }
 
-  if (trimmedPhone) {
-    const existingContact = await ContactModel.findOneAndUpdate(
-      {
-        userId,
-        phone: trimmedPhone,
-      },
-      {
-        $setOnInsert: {
-          userId,
-          name: trimmedName,
-          phone: trimmedPhone,
-          notes: null,
-        },
-      },
-      {
-        new: true,
-        upsert: true,
-        setDefaultsOnInsert: true,
-      },
-    ).select({ _id: 1 });
+  const normalizedName = trimmedName.toLowerCase();
+  const trimmedPhone = phone?.trim();
 
-    return existingContact._id;
+  // Find contact by NAME only
+  let contact = await ContactModel.findOne({
+    userId,
+    name: normalizedName,
+  });
+
+  if (contact) {
+    // Add phone only if existing contact doesn't have one
+    if (
+      trimmedPhone &&
+      (!contact.phone || contact.phone.trim() === "")
+    ) {
+      contact.phone = trimmedPhone;
+      await contact.save();
+    }
+
+    return contact._id;
   }
 
-  const existingByName = await ContactModel.findOne({
+  // Create new contact
+  contact = await ContactModel.create({
     userId,
-    name: trimmedName,
-    phone: null,
-  }).select({ _id: 1 });
-
-  if (existingByName) {
-    return existingByName._id;
-  }
-
-  const contact = await ContactModel.create({
-    userId,
-    name: trimmedName,
-    phone: null,
+    name: normalizedName,
+    phone: trimmedPhone || null,
     notes: null,
   });
 
