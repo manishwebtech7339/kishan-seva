@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   Add01Icon,
@@ -36,7 +36,6 @@ import {
 import type {
   CustomerApiResponse,
   CustomerDto,
-  CustomersApiResponse,
 } from "@/lib/types";
 import CustomerFormDialog from "./CustomerFormDialog";
 
@@ -47,32 +46,19 @@ type CustomersProps = {
 export default function Customers({ initialCustomers }: CustomersProps) {
   const t = useTranslations("Customers");
   const router = useRouter();
-  const [customers, setCustomers] = useState(initialCustomers);
   const [search, setSearch] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingCustomer, setEditingCustomer] = useState<CustomerDto | null>(null);
 
-  useEffect(() => {
-    const abortController = new AbortController();
-    const timeout = window.setTimeout(async () => {
-      const response = await fetch(
-        `/api/users/customers?search=${encodeURIComponent(search.trim())}`,
-        { signal: abortController.signal },
-      );
-      const result = (await response.json().catch(() => null)) as
-        | CustomersApiResponse
-        | null;
-
-      if (response.ok && result?.success) {
-        setCustomers(result.data.customers);
-      }
-    }, 250);
-
-    return () => {
-      window.clearTimeout(timeout);
-      abortController.abort();
-    };
-  }, [search]);
+  const filteredCustomers = search.trim().length > 0
+    ? initialCustomers.filter((customer) => {
+        const searchLower = search.toLowerCase();
+        return (
+          customer.name.toLowerCase().includes(searchLower) ||
+          customer.phone?.includes(searchLower)
+        );
+      })
+    : initialCustomers;
 
   function startEdit(customer: CustomerDto) {
     setEditingCustomer(customer);
@@ -86,18 +72,6 @@ export default function Customers({ initialCustomers }: CustomersProps) {
 
   async function handleSave() {
     await router.refresh();
-
-    const refreshed = await fetch(
-      `/api/users/customers?search=${encodeURIComponent(search.trim())}`,
-    );
-    const refreshedResult = (await refreshed.json().catch(() => null)) as
-      | CustomersApiResponse
-      | null;
-
-    if (refreshed.ok && refreshedResult?.success) {
-      setCustomers(refreshedResult.data.customers);
-    }
-    
     resetForm();
   }
 
@@ -119,9 +93,7 @@ export default function Customers({ initialCustomers }: CustomersProps) {
     }
 
     toast.success(t("toast.deleted"));
-    setCustomers((current) =>
-      current.filter((item) => item.id !== customer.id),
-    );
+    // Update initialCustomers through router refresh will reload the page
     router.refresh();
   }
 
@@ -158,7 +130,7 @@ export default function Customers({ initialCustomers }: CustomersProps) {
           </InputGroupAddon>
         </InputGroup>
 
-        {customers.length === 0 ? (
+        {filteredCustomers.length === 0 ? (
           <Empty>
             <EmptyHeader>
               <EmptyMedia variant="icon">
@@ -175,7 +147,7 @@ export default function Customers({ initialCustomers }: CustomersProps) {
           </Empty>
         ) : (
           <section className="space-y-3">
-            {customers.map((customer) => (
+            {filteredCustomers.map((customer) => (
               <Card key={customer.id} size="sm">
                 <CardContent className="space-y-3">
                   <div className="flex items-start gap-3">
