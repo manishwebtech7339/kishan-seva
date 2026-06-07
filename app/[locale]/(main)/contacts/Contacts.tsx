@@ -27,7 +27,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Input } from "@/components/ui/input";
 import {
   InputGroup,
   InputGroupAddon,
@@ -47,32 +46,19 @@ type ContactsProps = {
 export default function Contacts({ initialContacts }: ContactsProps) {
   const t = useTranslations("Contacts");
   const router = useRouter();
-  const [contacts, setContacts] = useState(initialContacts);
   const [search, setSearch] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingContact, setEditingContact] = useState<ContactDto | null>(null);
 
-  useEffect(() => {
-    const abortController = new AbortController();
-    const timeout = window.setTimeout(async () => {
-      const response = await fetch(
-        `/api/users/contacts?search=${encodeURIComponent(search.trim())}`,
-        { signal: abortController.signal },
-      );
-      const result = (await response.json().catch(() => null)) as
-        | ContactsApiResponse
-        | null;
-
-      if (response.ok && result?.success) {
-        setContacts(result.data.contacts);
-      }
-    }, 250);
-
-    return () => {
-      window.clearTimeout(timeout);
-      abortController.abort();
-    };
-  }, [search]);
+  const filteredData = search.trim().length > 0
+    ? initialContacts.filter((c) => {
+        const searchLower = search.toLowerCase();
+        return (
+          c.name.toLowerCase().includes(searchLower) ||
+          c.phone?.includes(searchLower)
+        );
+      })
+    : initialContacts;
 
   function startEdit(contact: ContactDto) {
     setEditingContact(contact);
@@ -86,18 +72,6 @@ export default function Contacts({ initialContacts }: ContactsProps) {
 
   async function handleSave() {
     await router.refresh();
-
-    const refreshed = await fetch(
-      `/api/users/contacts?search=${encodeURIComponent(search.trim())}`,
-    );
-    const refreshedResult = (await refreshed.json().catch(() => null)) as
-      | ContactsApiResponse
-      | null;
-
-    if (refreshed.ok && refreshedResult?.success) {
-      setContacts(refreshedResult.data.contacts);
-    }
-    
     resetForm();
   }
 
@@ -119,9 +93,7 @@ export default function Contacts({ initialContacts }: ContactsProps) {
     }
 
     toast.success(t("toast.deleted"));
-    setContacts((current) =>
-      current.filter((item) => item.id !== contact.id),
-    );
+    // Update initialContacts through router refresh will reload the page
     router.refresh();
   }
 
@@ -158,7 +130,7 @@ export default function Contacts({ initialContacts }: ContactsProps) {
           </InputGroupAddon>
         </InputGroup>
 
-        {contacts.length === 0 ? (
+        {filteredData.length === 0 ? (
           <Empty>
             <EmptyHeader>
               <EmptyMedia variant="icon">
@@ -175,23 +147,23 @@ export default function Contacts({ initialContacts }: ContactsProps) {
           </Empty>
         ) : (
           <section className="space-y-3">
-            {contacts.map((contact) => (
-              <Card key={contact.id} size="sm">
+            {filteredData.map((c) => (
+              <Card key={c.id} size="sm">
                 <CardContent className="space-y-3">
                   <div className="flex items-start gap-3">
                     <div className="grid size-11 shrink-0 place-content-center rounded-2xl bg-primary/10 text-primary">
                       <HugeiconsIcon icon={UserIcon} size={20} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h2 className="truncate text-lg">{contact.name}</h2>
+                      <h2 className="truncate text-lg">{c.name}</h2>
                       <p className="text-sm text-muted-foreground">
-                        {contact.phone
-                          ? `+91 ${contact.phone}`
+                        {c.phone
+                          ? `+91 ${c.phone}`
                           : t("noPhone")}
                       </p>
-                      {contact.notes ? (
+                      {c.notes ? (
                         <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
-                          {contact.notes}
+                          {c.notes}
                         </p>
                       ) : null}
                     </div>
@@ -199,7 +171,7 @@ export default function Contacts({ initialContacts }: ContactsProps) {
 
                   <div className="grid grid-cols-2 gap-2">
                     <Button asChild variant="outline" size="sm">
-                      <Link href={`/contacts/${contact.id}`}>
+                      <Link href={`/contacts/${c.id}`}>
                         <HugeiconsIcon icon={TransactionHistoryIcon} size={16} />
                         {t("ledger")}
                       </Link>
@@ -208,7 +180,7 @@ export default function Contacts({ initialContacts }: ContactsProps) {
                       type="button"
                       variant="outline"
                       size="sm"
-                      onClick={() => startEdit(contact)}
+                      onClick={() => startEdit(c)}
                     >
                       <HugeiconsIcon icon={Edit01FreeIcons} size={16} />
                       {t("edit")}
@@ -218,7 +190,7 @@ export default function Contacts({ initialContacts }: ContactsProps) {
                       variant="outline"
                       size="sm"
                       className="col-span-2 text-destructive"
-                      onClick={() => void deleteContact(contact)}
+                      onClick={() => void deleteContact(c)}
                     >
                       <HugeiconsIcon icon={Cancel01Icon} size={16} />
                       {t("delete")}
