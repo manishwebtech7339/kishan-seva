@@ -38,13 +38,25 @@ export async function POST(request: NextRequest) {
 
     await dbConnect();
 
-    const contactIds = await Promise.all(
-      validation.data.records.map((record) =>
-        findOrCreateContactForUser({
+  const contactMap = new Map<string, string | null>();
+
+    for (const record of validation.data.records) {
+      const normalizedName = record.name.trim().toLowerCase();
+
+      if (!contactMap.has(normalizedName)) {
+        const contactId = await findOrCreateContactForUser({
           userId: session.user.id,
-          name: record.name,
-        }),
-      ),
+          name: normalizedName,
+        });
+
+        contactMap.set(
+          normalizedName,
+          contactId ? String(contactId) : null,
+        );
+      }
+    }
+   const contactIds = validation.data.records.map((record) =>
+      contactMap.get(record.name.trim().toLowerCase()) ?? null,
     );
 
     await TransactionModel.insertMany(
@@ -63,9 +75,11 @@ export async function POST(request: NextRequest) {
     );
 
     revalidateUserTransactionsCache(session.user.id);
-    revalidateUserContactsCache(
+       revalidateUserContactsCache(
       session.user.id,
-      ...contactIds.map((contactId) => String(contactId ?? "")),
+      ...Array.from(
+        new Set(contactIds.filter(Boolean)),
+      ).map(String),
     );
 
     return successResponse<KhatabookImportResponseData>(
