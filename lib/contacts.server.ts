@@ -118,7 +118,6 @@ export async function getUserContacts(userId: string, search = "") {
 
   const contacts = await ContactModel.find(query)
     .sort({ name: 1, updatedAt: -1 })
-    .limit(50)
     .lean<ContactRecord[]>();
 
   return contacts.map(mapContact);
