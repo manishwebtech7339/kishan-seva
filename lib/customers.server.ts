@@ -130,7 +130,6 @@ export async function getUserCustomers(userId: string, search = "") {
 
   const customers = await CustomerModel.find(query)
     .sort({ name: 1, updatedAt: -1 })
-    .limit(50)
     .lean<CustomerRecord[]>();
 
   return customers.map(mapCustomer);
