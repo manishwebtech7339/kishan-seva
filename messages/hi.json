@@ -836,9 +836,11 @@
       "monthlyExpense": "महीने का खर्च",
       "monthLabel": "{month}",
       "searchPlaceholder": "ग्राहक, फोन या कैटेगरी से खोजें",
+      "loading": "लेन-देन लोड हो रहे हैं...",
+      "loadFailed": "इस महीने की रेंज के लेन-देन लोड नहीं हो पाए।",
       "results": "{count} लेन-देन",
       "filters": {
-        "dateRange": "तारीख की रेंज",
+        "dateRange": "महीने की रेंज",
         "type": "प्रकार",
         "scope": "किसका",
         "shop": "दुकान",
@@ -848,7 +850,10 @@
         "clear": "फिल्टर हटाएं"
       },
       "range": {
-        "clear": "रेंज हटाएं"
+        "from": "से",
+        "toLabel": "तक",
+        "to": "तक",
+        "clear": "मौजूदा महीना"
       },
       "dayLabels": {
         "today": "आज",

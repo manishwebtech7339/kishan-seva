@@ -47,6 +47,11 @@ export type TransactionHistoryData = {
   }>;
 };
 
+export type TransactionMonthRange = {
+  fromMonth: string;
+  toMonth: string;
+};
+
 function tagUserTransactions(userId: string) {
 return cacheTag(transactionCacheTags.all, transactionCacheTags.user(userId));
 }
@@ -191,12 +196,16 @@ export async function getHomeRecentTransactions(userId: string) {
   })) satisfies HomeTransactionItem[];
 }
 
-export async function getUserTransactionHistory(userId: string) {
+export async function getUserTransactionHistory(
+  userId: string,
+  monthRange?: Partial<TransactionMonthRange>,
+) {
   "use cache";
 
   cacheLife("hours");
   tagUserTransactions(userId);
   await dbConnect();
+  const range = parseTransactionMonthRange(monthRange);
 
   const [shops, transactions] = await Promise.all([
     ShopModel.find({
@@ -207,6 +216,10 @@ export async function getUserTransactionHistory(userId: string) {
       .lean<Array<{ _id: unknown; name: string }>>(),
     TransactionModel.find({
       userId,
+      date: {
+        $gte: range.fromDate,
+        $lt: range.toDate,
+      },
     })
     .sort({ date: -1, createdAt: -1 })
     .select({
@@ -287,6 +300,66 @@ function getTransactionContactIds(
         .map((contactId) => String(contactId)),
     ),
   );
+}
+
+export function getCurrentTransactionMonthRange(): TransactionMonthRange {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+
+  return {
+    fromMonth: `${now.getFullYear()}-${month}`,
+    toMonth: `${now.getFullYear()}-${month}`,
+  };
+}
+
+export function parseTransactionMonthRange(
+  range?: Partial<TransactionMonthRange>,
+) {
+  const fallback = getCurrentTransactionMonthRange();
+  const fromMonth = isValidMonthKey(range?.fromMonth)
+    ? range.fromMonth
+    : fallback.fromMonth;
+  const toMonth = isValidMonthKey(range?.toMonth) ? range.toMonth : fromMonth;
+  const fromDate = getMonthStart(fromMonth);
+  const toDate = getNextMonthStart(toMonth);
+
+  if (fromDate.getTime() <= toDate.getTime()) {
+    return {
+      fromMonth,
+      toMonth,
+      fromDate,
+      toDate,
+    };
+  }
+
+  return {
+    fromMonth: toMonth,
+    toMonth: fromMonth,
+    fromDate: getMonthStart(toMonth),
+    toDate: getNextMonthStart(fromMonth),
+  };
+}
+
+function isValidMonthKey(value: string | undefined): value is string {
+  if (!value || !/^\d{4}-\d{2}$/.test(value)) {
+    return false;
+  }
+
+  const month = Number(value.slice(5, 7));
+
+  return month >= 1 && month <= 12;
+}
+
+function getMonthStart(monthKey: string) {
+  const [year, month] = monthKey.split("-").map(Number);
+
+  return new Date(year, month - 1, 1);
+}
+
+function getNextMonthStart(monthKey: string) {
+  const [year, month] = monthKey.split("-").map(Number);
+
+  return new Date(year, month, 1);
 }
 
 async function getShopsByTransactionShopIds(

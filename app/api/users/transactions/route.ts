@@ -13,6 +13,10 @@ import {
   createTransactionSchema,
   type TransactionFormValues,
 } from "@/lib/formSchemas";
+import {
+  getUserTransactionHistory,
+  type TransactionHistoryData,
+} from "@/lib/transactions.server";
 import type { CreateTransactionResponseData } from "@/lib/types";
 
 const transactionServerMessages: Record<string, string> = {
@@ -32,6 +36,32 @@ const transactionServerMessages: Record<string, string> = {
 const transactionSchema = createTransactionSchema(
   (key) => transactionServerMessages[key] ?? key,
 );
+
+export async function GET(request: NextRequest) {
+  try {
+    const session = await checkSession();
+
+    if (!session?.user) {
+      return errorResponse("Unauthorized", 401);
+    }
+
+    const searchParams = request.nextUrl.searchParams;
+    const history = await getUserTransactionHistory(session.user.id, {
+      fromMonth: searchParams.get("fromMonth") ?? undefined,
+      toMonth: searchParams.get("toMonth") ?? undefined,
+    });
+
+    return successResponse<TransactionHistoryData>(
+      history,
+      "Transactions loaded successfully.",
+    );
+  } catch (error) {
+    return errorResponse(
+      error instanceof Error ? error.message : "Unable to load transactions",
+      400,
+    );
+  }
+}
 
 export async function POST(request: NextRequest) {
   try {

@@ -821,9 +821,11 @@
       "monthlyExpense": "Monthly expense",
       "monthLabel": "{month}",
       "searchPlaceholder": "Search by contact, phone, or category",
+      "loading": "Loading transactions...",
+      "loadFailed": "Unable to load transactions for this month range.",
       "results": "{count} transactions",
       "filters": {
-        "dateRange": "Date range",
+        "dateRange": "Month range",
         "type": "Type",
         "scope": "Scope",
         "shop": "Shop",
@@ -833,7 +835,10 @@
         "clear": "Clear filters"
       },
       "range": {
-        "clear": "Remove range"
+        "from": "From",
+        "toLabel": "To",
+        "to": "to",
+        "clear": "Current month"
       },
       "dayLabels": {
         "today": "Today",

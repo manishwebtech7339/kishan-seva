@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { format, isSameDay, startOfDay, subDays } from "date-fns";
-import type { DateRange } from "react-day-picker";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -22,7 +21,6 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Empty,
@@ -45,6 +43,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { formatCurrency } from "@/lib/formatCurrency";
+import type { ApiResponse } from "@/lib/common/api-response";
 import {
   type TransactionCategory,
   type TransactionScope,
@@ -78,6 +77,8 @@ type ShopFilterItem = {
 type TransactionsHistoryViewProps = {
   transactions: TransactionHistoryItem[];
   shops: ShopFilterItem[];
+  initialFromMonth: string;
+  initialToMonth: string;
 };
 
 type DecoratedTransaction = TransactionHistoryItem & {
@@ -111,18 +112,6 @@ const categoryColorClasses: Record<TransactionCategory, string> = {
 
 function normalizeSearchValue(value: string) {
   return value.trim().toLowerCase();
-}
-
-function isWithinSelectedRange(date: Date, range?: DateRange) {
-  if (!range?.from) {
-    return true;
-  }
-
-  const target = startOfDay(date).getTime();
-  const from = startOfDay(range.from).getTime();
-  const to = startOfDay(range.to ?? range.from).getTime();
-
-  return target >= Math.min(from, to) && target <= Math.max(from, to);
 }
 
 function getTransactionTitle(
@@ -170,18 +159,6 @@ function getSupportingText(
   return null;
 }
 
-function getDateRangeLabel(range: DateRange | undefined, placeholder: string) {
-  if (!range?.from) {
-    return placeholder;
-  }
-
-  if (!range.to) {
-    return format(range.from, "dd MMM");
-  }
-
-  return `${format(range.from, "dd MMM")} - ${format(range.to, "dd MMM")}`;
-}
-
 function getDayLabel(date: Date, todayLabel: string, yesterdayLabel: string) {
   const today = new Date();
   const yesterday = subDays(today, 1);
@@ -197,16 +174,54 @@ function getDayLabel(date: Date, todayLabel: string, yesterdayLabel: string) {
   return format(date, "dd MMM yyyy").toUpperCase();
 }
 
+function getMonthRangeLabel(
+  fromMonth: string,
+  toMonth: string,
+  separator: string,
+) {
+  const range = normalizeMonthRange(fromMonth, toMonth);
+  const fromLabel = formatMonthLabel(range.fromMonth);
+  const toLabel = formatMonthLabel(range.toMonth);
+
+  if (fromLabel === toLabel) {
+    return fromLabel;
+  }
+
+  return `${fromLabel} ${separator} ${toLabel}`;
+}
+
+function formatMonthLabel(monthKey: string) {
+  const [year, month] = monthKey.split("-").map(Number);
+
+  return format(new Date(year, month - 1, 1), "MMMM yyyy");
+}
+
+function normalizeMonthRange(fromMonth: string, toMonth: string) {
+  if (fromMonth <= toMonth) {
+    return { fromMonth, toMonth };
+  }
+
+  return { fromMonth: toMonth, toMonth: fromMonth };
+}
+
 export default function TransactionsHistoryView({
-  transactions,
-  shops,
+  transactions: initialTransactions,
+  shops: initialShops,
+  initialFromMonth,
+  initialToMonth,
 }: TransactionsHistoryViewProps) {
   const t = useTranslations("Transactions"); 
+  const hasHydrated = useRef(false);
   const [search, setSearch] = useState("");
   const [scopeFilter, setScopeFilter] = useState<"all" | TransactionScope>("all");
   const [typeFilter, setTypeFilter] = useState<"all" | TransactionType>("all");
   const [shopFilter, setShopFilter] = useState<"all" | string>("all");
-  const [dateRange, setDateRange] = useState<DateRange | undefined>();
+  const [transactions, setTransactions] = useState(initialTransactions);
+  const [shops, setShops] = useState(initialShops);
+  const [fromMonth, setFromMonth] = useState(initialFromMonth);
+  const [toMonth, setToMonth] = useState(initialToMonth);
+  const [isLoadingRange, setIsLoadingRange] = useState(false);
+  const [rangeError, setRangeError] = useState<string | null>(null);
   const [selectedTransaction, setSelectedTransaction] = useState<DecoratedTransaction | null>(null);
   const deferredSearch = useDeferredValue(search);
 
@@ -217,6 +232,61 @@ export default function TransactionsHistoryView({
       setSelectedTransaction(null);
     }
   }
+
+  useEffect(() => {
+    if (!hasHydrated.current) {
+      hasHydrated.current = true;
+      return;
+    }
+
+    const controller = new AbortController();
+    const range = normalizeMonthRange(fromMonth, toMonth);
+
+    async function loadTransactions() {
+      setIsLoadingRange(true);
+      setRangeError(null);
+
+      const params = new URLSearchParams(range);
+      const response = await fetch(`/api/users/transactions?${params}`, {
+        signal: controller.signal,
+      });
+      const result = (await response.json().catch(() => null)) as
+        | ApiResponse<{
+            shops: ShopFilterItem[];
+            transactions: TransactionHistoryItem[];
+          }>
+        | null;
+
+      if (!response.ok || !result?.success) {
+        throw new Error(
+          result?.success === false
+            ? result.message
+            : t("history.loadFailed"),
+        );
+      }
+
+      setShops(result.data.shops);
+      setTransactions(result.data.transactions);
+    }
+
+    void loadTransactions()
+      .catch((error) => {
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        setRangeError(
+          error instanceof Error ? error.message : t("history.loadFailed"),
+        );
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoadingRange(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [fromMonth, t, toMonth]);
 
   const decoratedTransactions = useMemo<DecoratedTransaction[]>(() => {
     return transactions.map((transaction) => {
@@ -249,10 +319,6 @@ export default function TransactionsHistoryView({
         return false;
       }
 
-      if (!isWithinSelectedRange(transaction.parsedDate, dateRange)) {
-        return false;
-      }
-
       if (!normalizedQuery) {
         return true;
       }
@@ -272,7 +338,7 @@ export default function TransactionsHistoryView({
 
       return searchableText.includes(normalizedQuery);
     });
-  }, [dateRange, decoratedTransactions, deferredSearch, scopeFilter, shopFilter, t, typeFilter]);
+  }, [decoratedTransactions, deferredSearch, scopeFilter, shopFilter, t, typeFilter]);
 
   const groupedTransactions = useMemo(() => {
     return filteredTransactions.reduce<
@@ -306,14 +372,16 @@ export default function TransactionsHistoryView({
     scopeFilter !== "all" ||
     typeFilter !== "all" ||
     shopFilter !== "all" ||
-    Boolean(dateRange?.from);
+    fromMonth !== initialFromMonth ||
+    toMonth !== initialToMonth;
 
   function clearFilters() {
     setSearch("");
     setScopeFilter("all");
     setTypeFilter("all");
     setShopFilter("all");
-    setDateRange(undefined);
+    setFromMonth(initialFromMonth);
+    setToMonth(initialToMonth);
   }
 
   return (
@@ -344,22 +412,51 @@ export default function TransactionsHistoryView({
                 size="sm" 
               >
                 <HugeiconsIcon icon={Calendar03Icon}/>
-                {getDateRangeLabel(dateRange, t("history.filters.dateRange"))}
+                {getMonthRangeLabel(fromMonth, toMonth, t("history.range.to"))}
               </Button>
             </PopoverTrigger>
-            <PopoverContent align="start" className="w-auto">
-              <Calendar
-                mode="range"
-                selected={dateRange}
-                onSelect={setDateRange}
-                numberOfMonths={1}
-              />
+            <PopoverContent align="start" className="w-72 space-y-3">
+              <div className="grid gap-2">
+                <label className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  {t("history.range.from")}
+                </label>
+                <input
+                  type="month"
+                  value={fromMonth}
+                  onChange={(event) => {
+                    if (event.target.value) {
+                      setFromMonth(event.target.value);
+                    }
+                  }}
+                  disabled={isLoadingRange}
+                  className="h-10 rounded-md border border-input bg-background px-3 text-sm font-semibold"
+                />
+              </div>
+              <div className="grid gap-2">
+                <label className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  {t("history.range.toLabel")}
+                </label>
+                <input
+                  type="month"
+                  value={toMonth}
+                  onChange={(event) => {
+                    if (event.target.value) {
+                      setToMonth(event.target.value);
+                    }
+                  }}
+                  disabled={isLoadingRange}
+                  className="h-10 rounded-md border border-input bg-background px-3 text-sm font-semibold"
+                />
+              </div>
               <div className="flex justify-end">
                 <Button
                   type="button"
                   variant="muted"
                   size="sm"
-                  onClick={() => setDateRange(undefined)}
+                  onClick={() => {
+                    setFromMonth(initialFromMonth);
+                    setToMonth(initialToMonth);
+                  }}
                   className="capitalize"
                 >
                   {t("history.range.clear")}
@@ -440,6 +537,12 @@ export default function TransactionsHistoryView({
               {t("history.filters.clear")}
             </Button>
           </div>
+        ) : null}
+
+        {isLoadingRange || rangeError ? (
+          <p className="px-1 text-xs font-semibold text-muted-foreground">
+            {rangeError ?? t("history.loading")}
+          </p>
         ) : null}
 
         {!hasTransactions ? (
