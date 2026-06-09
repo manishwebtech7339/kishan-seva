@@ -429,7 +429,7 @@ export default function TransactionsHistoryView({
                     }
                   }}
                   disabled={isLoadingRange}
-                  className="h-10 rounded-md border border-input bg-background px-3 text-sm font-semibold"
+                  className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm font-semibold"
                 />
               </div>
               <div className="grid gap-2">
@@ -445,7 +445,7 @@ export default function TransactionsHistoryView({
                     }
                   }}
                   disabled={isLoadingRange}
-                  className="h-10 rounded-md border border-input bg-background px-3 text-sm font-semibold"
+                  className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm font-semibold"
                 />
               </div>
               <div className="flex justify-end">
