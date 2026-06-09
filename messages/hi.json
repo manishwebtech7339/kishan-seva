@@ -793,8 +793,12 @@
       "seeds": "बीज",
       "fertilizer": "खाद",
       "food": "खाना",
+      "clothing": "कपड़े",
+      "household": "घर",
+      "education": "शिक्षा",
       "medical": "दवा",
       "sale": "बिक्री",
+      "transport": "यातायात",
       "diesel": "डीजल",
       "repair": "मरम्मत",
       "other": "अन्य"

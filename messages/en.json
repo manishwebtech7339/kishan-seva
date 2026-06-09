@@ -778,8 +778,12 @@
       "seeds": "Seeds",
       "fertilizer": "Fertilizer",
       "food": "Food",
+      "clothing": "Clothing",
+      "household": "Home",
+      "education": "Education",
       "medical": "Medical",
       "sale": "Sale",
+      "transport": "Transport",
       "diesel": "Diesel",
       "repair": "Repair",
       "other": "Other"
