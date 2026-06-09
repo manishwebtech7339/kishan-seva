@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Globe02Icon, Settings02Icon } from "@hugeicons/core-free-icons";
+import { LanguageCircleIcon, Settings02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
 
@@ -67,13 +67,13 @@ export default function HeaderSettingsMenu({
             size="icon-sm"
             aria-label={t("language")}
           >
-            <HugeiconsIcon icon={Globe02Icon} size={18} />
+            <HugeiconsIcon icon={LanguageCircleIcon} size={18} />
           </Button>
         </DropdownMenuTrigger>
 
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuLabel className="flex items-center gap-2">
-            <HugeiconsIcon icon={Globe02Icon} size={14} />
+            <HugeiconsIcon icon={LanguageCircleIcon} size={14} />
             {t("language")}
           </DropdownMenuLabel>
 
