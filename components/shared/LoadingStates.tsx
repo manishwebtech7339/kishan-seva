@@ -391,6 +391,19 @@ export function ProfileSectionLoadingState() {
   );
 }
 
+export function ContactsLoadingState() {
+  return (
+    <MobileContainer contentClassName="pb-5">
+      <div className="flex flex-1 flex-col gap-5">
+        <PageIntroSkeleton />
+        <Skeleton className="h-12 w-full rounded-2xl" />
+        <Skeleton className="h-12 w-full rounded-2xl" />
+        <ListCardSkeleton count={4} />
+      </div>
+    </MobileContainer>
+  );
+}
+
 export function TransactionsLoadingState() {
   return (
     <MobileContainer>
