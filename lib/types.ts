@@ -12,6 +12,10 @@ export const shopCategoryValues = [
   "machinery",
   "animal-feed",
   "general-store",
+  "grocery",
+  "clothing",
+  "medical",
+  "electronics",
   "other",
 ] as const;
 export type ShopCategory = (typeof shopCategoryValues)[number];

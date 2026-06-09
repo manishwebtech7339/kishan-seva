@@ -49,6 +49,22 @@ const shopCategoryMeta: Record<
     icon: Store04Icon,
     badgeClassName: "bg-violet-100 text-violet-700",
   },
+  grocery: {
+    icon: Store04Icon,
+    badgeClassName: "bg-teal-100 text-teal-700",
+  },
+  clothing: {
+    icon: Store04Icon,
+    badgeClassName: "bg-pink-100 text-pink-700",
+  },
+  medical: {
+    icon: Store04Icon,
+    badgeClassName: "bg-rose-100 text-rose-700",
+  },
+  electronics: {
+    icon: ToolsIcon,
+    badgeClassName: "bg-blue-100 text-blue-700",
+  },
   other: {
     icon: Store04Icon,
     badgeClassName: "bg-muted text-foreground",

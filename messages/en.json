@@ -519,6 +519,10 @@
         "machinery": "Machinery",
         "animal-feed": "Animal feed",
         "general-store": "General store",
+        "grocery": "Grocery",
+        "clothing": "Clothing",
+        "medical": "Medical",
+        "electronics": "Electronics",
         "other": "Other"
       },
       "upload": {

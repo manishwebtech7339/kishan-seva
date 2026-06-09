@@ -516,7 +516,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
                     <FieldLabel>{t("shop.fields.products")}</FieldLabel>
 
                     <FieldContent>
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-3 gap-2">
                         {categoryOptions.map((option) => {
                           const isSelected = selectedValues.includes(option.value);
 
@@ -524,7 +524,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
                             <label
                               key={option.value}
                               className={cn(
-                                "group flex min-h-14 cursor-pointer items-center gap-3 rounded-md px-4 font-black transition-colors",
+                                "group flex min-h-20 cursor-pointer flex-col items-center justify-center gap-2 rounded-md px-2 py-2 text-center text-xs font-black transition-colors",
                                 isSelected
                                   ? "bg-secondary text-secondary-foreground"
                                   : "bg-muted/60",
@@ -539,7 +539,7 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
 
                               <span
                                 className={cn(
-                                  "grid size-9 place-content-center rounded-md bg-background text-primary shadow-sm",
+                                  "grid size-8 shrink-0 place-content-center rounded-md bg-background text-primary shadow-sm",
                                   isSelected &&
                                     "bg-primary text-primary-foreground",
                                 )}
@@ -547,7 +547,9 @@ export default function ShopForm({ shopId }: { shopId?: string }) {
                                 <HugeiconsIcon icon={option.icon} size={17} />
                               </span>
 
-                              <span>{option.label}</span>
+                              <span className="max-w-full leading-tight break-words">
+                                {option.label}
+                              </span>
                             </label>
                           );
                         })}

@@ -534,6 +534,10 @@
         "machinery": "मशीनें",
         "animal-feed": "पशु चारा",
         "general-store": "जनरल स्टोर",
+        "grocery": "किराना",
+        "clothing": "कपड़े",
+        "medical": "मेडिकल",
+        "electronics": "इलेक्ट्रॉनिक्स",
         "other": "अन्य"
       },
       "upload": {
