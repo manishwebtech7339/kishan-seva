@@ -1,11 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
  
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import {
   Dialog,
   DialogContent,
@@ -20,7 +33,7 @@ import { Separator } from "@/components/ui/separator";
 
 import { formatCurrency } from "@/lib/formatCurrency";
 import type { TransactionScope, TransactionType } from "@/lib/types";
-import { Calendar03Icon, Call02Icon, Edit01FreeIcons, FileText, Store03Icon, Tag02Icon, UserCircleIcon, Wallet } from "@hugeicons/core-free-icons";
+import { Calendar03Icon, Call02Icon, Cancel01Icon, Edit01FreeIcons, FileText, Store03Icon, Tag02Icon, UserCircleIcon, Wallet } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 
@@ -44,14 +57,17 @@ type TransactionDetailsModalProps = {
   open: boolean;
   transaction: TransactionDetails | null;
   onOpenChange: (open: boolean) => void;
+  onDeleted?: (transactionId: string) => void;
 };
 
 export default function TransactionDetailsModal({
   open,
   transaction,
   onOpenChange,
+  onDeleted,
 }: TransactionDetailsModalProps) {
   const t = useTranslations("Transactions");
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const shareText = useMemo(() => {
     if (!transaction) {
@@ -116,6 +132,37 @@ export default function TransactionDetailsModal({
       // ignore
     }
   }, [shareText, t, transaction]);
+
+  async function handleDelete() {
+    if (!transaction) {
+      return;
+    }
+
+    try {
+      setIsDeleting(true);
+
+      const response = await fetch(`/api/users/transactions/${transaction.id}`, {
+        method: "DELETE",
+      });
+      const result = (await response.json().catch(() => null)) as
+        | { success?: boolean; message?: string }
+        | null;
+
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || t("toast.deleteFailed"));
+      }
+
+      toast.success(t("toast.deleted"));
+      onDeleted?.(transaction.id);
+      onOpenChange(false);
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : t("toast.deleteFailed"),
+      );
+    } finally {
+      setIsDeleting(false);
+    }
+  }
 
   if (!transaction) {
     return null;
@@ -281,6 +328,48 @@ export default function TransactionDetailsModal({
                 >
                   {t("history.details.sendWhatsapp")}
                 </Button>
+
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      className="h-12 rounded-2xl text-base font-medium"
+                    >
+                      <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
+                      {t("history.details.delete")}
+                    </Button>
+                  </AlertDialogTrigger>
+
+                  <AlertDialogContent size="sm">
+                    <AlertDialogHeader>
+                      <AlertDialogMedia className="bg-destructive/10 text-destructive">
+                        <HugeiconsIcon icon={Cancel01Icon} size={24} />
+                      </AlertDialogMedia>
+                      <AlertDialogTitle>
+                        {t("history.deleteDialog.title")}
+                      </AlertDialogTitle>
+                      <AlertDialogDescription>
+                        {t("history.deleteDialog.description")}
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+
+                    <AlertDialogFooter>
+                      <AlertDialogCancel disabled={isDeleting}>
+                        {t("history.deleteDialog.cancel")}
+                      </AlertDialogCancel>
+                      <AlertDialogAction
+                        variant="destructive"
+                        disabled={isDeleting}
+                        onClick={handleDelete}
+                      >
+                        {isDeleting
+                          ? t("history.deleteDialog.deleting")
+                          : t("history.deleteDialog.confirm")}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
               </div>
             </div>
           </div>

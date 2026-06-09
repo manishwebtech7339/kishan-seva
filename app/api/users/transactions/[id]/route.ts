@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { Types } from "mongoose";
 
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
@@ -130,6 +131,50 @@ export async function PUT(
   } catch (error) {
     return errorResponse(
       error instanceof Error ? error.message : "Unable to update transaction",
+      400,
+    );
+  }
+}
+
+export async function DELETE(
+  _request: NextRequest,
+  context: { params: Promise<{ id: string }> },
+) {
+  try {
+    const session = await checkSession();
+
+    if (!session?.user) {
+      return errorResponse("Unauthorized", 401);
+    }
+
+    const { id } = await context.params;
+
+    if (!Types.ObjectId.isValid(id)) {
+      return errorResponse("Transaction not found", 404);
+    }
+
+    await dbConnect();
+
+    const transaction = await TransactionModel.findOne({
+      _id: id,
+      userId: session.user.id,
+    });
+
+    if (!transaction) {
+      return errorResponse("Transaction not found", 404);
+    }
+
+    const contactId = transaction.contactId ? String(transaction.contactId) : null;
+
+    await transaction.deleteOne();
+
+    revalidateUserTransactionsCache(session.user.id);
+    revalidateUserContactsCache(session.user.id, contactId);
+
+    return successResponse(null, "Transaction deleted successfully.");
+  } catch (error) {
+    return errorResponse(
+      error instanceof Error ? error.message : "Unable to delete transaction",
       400,
     );
   }

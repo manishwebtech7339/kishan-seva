@@ -808,6 +808,8 @@
       "saved": "Transaction saved.",
       "updated": "Transaction updated.",
       "saveFailed": "Unable to save the transaction right now.",
+      "deleted": "Transaction deleted.",
+      "deleteFailed": "Unable to delete the transaction right now.",
       "imageUploadFailed": "Unable to upload the bill image.",
       "maxBillImageSize": "Choose an image up to {count} MB."
     },
@@ -866,9 +868,17 @@
         "billImage": "Bill image",
         "emptyNote": "No note added",
         "edit": "Edit transaction",
+        "delete": "Delete transaction",
         "viewContact": "View contact ledger",
         "sendWhatsapp": "Share on WhatsApp",
         "downloadReceipt": "Download receipt"
+      },
+      "deleteDialog": {
+        "title": "Delete transaction?",
+        "description": "This transaction will be permanently removed from your records. You cannot undo this action.",
+        "cancel": "Cancel",
+        "confirm": "Delete",
+        "deleting": "Deleting..."
       }
     },
     "validation": {

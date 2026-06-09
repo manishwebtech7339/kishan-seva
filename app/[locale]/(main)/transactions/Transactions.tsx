@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { format, isSameDay, startOfDay, subDays } from "date-fns";
 import { useTranslations } from "next-intl";
@@ -211,6 +212,7 @@ export default function TransactionsHistoryView({
   initialToMonth,
 }: TransactionsHistoryViewProps) {
   const t = useTranslations("Transactions"); 
+  const router = useRouter();
   const hasHydrated = useRef(false);
   const [search, setSearch] = useState("");
   const [scopeFilter, setScopeFilter] = useState<"all" | TransactionScope>("all");
@@ -249,6 +251,14 @@ export default function TransactionsHistoryView({
     if (!open) {
       setSelectedTransaction(null);
     }
+  }
+
+  function handleTransactionDeleted(transactionId: string) {
+    setTransactions((currentTransactions) =>
+      currentTransactions.filter((transaction) => transaction.id !== transactionId),
+    );
+    setSelectedTransaction(null);
+    router.refresh();
   }
 
   useEffect(() => {
@@ -722,6 +732,7 @@ export default function TransactionsHistoryView({
         open={detailsOpen}
         transaction={selectedTransaction}
         onOpenChange={handleDetailsOpenChange}
+        onDeleted={handleTransactionDeleted}
       />
     </>
   );
