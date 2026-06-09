@@ -13,11 +13,9 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -60,64 +58,63 @@ export default function HeaderSettingsMenu({
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+    <div className="flex items-center gap-1">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            aria-label={t("language")}
+          >
+            <HugeiconsIcon icon={Globe02Icon} size={18} />
+          </Button>
+        </DropdownMenuTrigger>
+
+        <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuLabel className="flex items-center gap-2">
+            <HugeiconsIcon icon={Globe02Icon} size={14} />
+            {t("language")}
+          </DropdownMenuLabel>
+
+          <DropdownMenuRadioGroup value={locale} onValueChange={handleLocaleChange}>
+            {languageOptions.map((option) => {
+              const label =
+                option === "hi"
+                  ? profileT("language.hindiLabel")
+                  : profileT("language.englishLabel");
+
+              return (
+                <DropdownMenuRadioItem
+                  key={option}
+                  value={option}
+                  disabled={isPending}
+                >
+                  <span className="flex min-w-0 flex-1 items-center justify-between gap-3">
+                    <span>{label}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {option.toUpperCase()}
+                    </span>
+                  </span>
+                </DropdownMenuRadioItem>
+              );
+            })}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {showSettingsLink ? (
         <Button
-          type="button"
+          asChild
           variant="ghost"
           size="icon-sm"
-          aria-label={t("openQuickSettings")}
+          aria-label={t("settings")}
         >
-          <HugeiconsIcon icon={Settings02Icon} size={18} />
+          <Link href={localizePathname("/profile", locale)}>
+            <HugeiconsIcon icon={Settings02Icon} size={18} />
+          </Link>
         </Button>
-      </DropdownMenuTrigger>
-
-      <DropdownMenuContent align="end" className="w-64">
-        <DropdownMenuLabel>{t("quickSettings")}</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-
-        <DropdownMenuLabel className="flex items-center gap-2">
-          <HugeiconsIcon icon={Globe02Icon} size={14} />
-          {t("language")}
-        </DropdownMenuLabel>
-
-        <DropdownMenuRadioGroup value={locale} onValueChange={handleLocaleChange}>
-          {languageOptions.map((option) => {
-            const label =
-              option === "hi"
-                ? profileT("language.hindiLabel")
-                : profileT("language.englishLabel");
-
-            return (
-              <DropdownMenuRadioItem
-                key={option}
-                value={option}
-                disabled={isPending}
-              >
-                <span className="flex min-w-0 flex-1 items-center justify-between gap-3">
-                  <span>{label}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {option.toUpperCase()}
-                  </span>
-                </span>
-              </DropdownMenuRadioItem>
-            );
-          })}
-        </DropdownMenuRadioGroup>
-
-        {showSettingsLink ? (
-          <>
-            <DropdownMenuSeparator />
-
-            <DropdownMenuItem asChild>
-              <Link href={localizePathname("/profile", locale)}>
-                <HugeiconsIcon icon={Settings02Icon} size={16} />
-                {t("settings")}
-              </Link>
-            </DropdownMenuItem>
-          </>
-        ) : null}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      ) : null}
+    </div>
   );
 }
