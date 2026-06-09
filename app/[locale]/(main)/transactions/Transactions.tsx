@@ -227,6 +227,24 @@ export default function TransactionsHistoryView({
 
   const detailsOpen = selectedTransaction !== null;
 
+  const rangeSummary = useMemo(() => {
+    return transactions.reduce(
+      (summary, transaction) => {
+        if (transaction.type === "income") {
+          summary.income += transaction.amount;
+        } else {
+          summary.expense += transaction.amount;
+        }
+
+        return summary;
+      },
+      {
+        income: 0,
+        expense: 0,
+      },
+    );
+  }, [transactions]);
+
   function handleDetailsOpenChange(open: boolean) {
     if (!open) {
       setSelectedTransaction(null);
@@ -387,6 +405,25 @@ export default function TransactionsHistoryView({
   return (
     <>
       <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-2 gap-3">
+          <section className="rounded-[1.15rem] bg-primary px-4 py-4 text-primary-foreground">
+            <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-primary-foreground/70">
+              {t("history.monthlyIncome")}
+            </p>
+            <p className="mt-2 text-2xl leading-none font-bold">
+              {formatCurrency({ amount: rangeSummary.income })}
+            </p>
+          </section>
+
+          <section className="rounded-[1.15rem] bg-secondary px-4 py-4 text-secondary-foreground">
+            <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-secondary-foreground/75">
+              {t("history.monthlyExpense")}
+            </p>
+            <p className="mt-2 text-2xl leading-none font-bold">
+              {formatCurrency({ amount: rangeSummary.expense })}
+            </p>
+          </section>
+        </div>
          
 
   <InputGroup>
