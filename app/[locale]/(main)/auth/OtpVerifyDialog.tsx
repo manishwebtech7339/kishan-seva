@@ -163,7 +163,10 @@ export default function OtpVerifyDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="gap-5 rounded-md p-5 sm:max-w-sm">
+      <DialogContent
+        className="gap-5 rounded-md p-5 sm:max-w-sm"
+        onInteractOutside={(event) => event.preventDefault()}
+      >
         <DialogHeader className="space-y-2">
           <DialogTitle className="text-lg font-black">
             {t("otp.title")}
