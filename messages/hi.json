@@ -138,6 +138,11 @@
     "header": {
       "notifications": "नोटिफिकेशन",
       "settings": "सेटिंग्स",
+      "shareApp": "ऐप शेयर करें",
+      "shareTitle": "Kisan Kalyan",
+      "shareText": "Kisan Kalyan से खेती के लेन-देन, दुकानों, प्रोडक्ट और मार्केटप्लेस को संभालें।",
+      "shareCopied": "ऐप लिंक कॉपी हो गया",
+      "shareFailed": "ऐप लिंक शेयर नहीं हो पाया",
       "installApp": "ऐप इंस्टॉल करें",
       "openQuickSettings": "सेटिंग्स खोलें",
 "quickSettings": "सेटिंग्स",

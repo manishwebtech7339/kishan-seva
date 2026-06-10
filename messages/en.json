@@ -123,6 +123,11 @@
     "header": {
       "notifications": "Notifications",
       "settings": "Settings",
+      "shareApp": "Share app",
+      "shareTitle": "Kisan Kalyan",
+      "shareText": "Manage farming transactions, shops, products, and marketplace activity with Kisan Kalyan.",
+      "shareCopied": "App link copied",
+      "shareFailed": "Unable to share this app link",
       "installApp": "Install app",
       "openQuickSettings": "Open quick settings",
       "quickSettings": "Quick settings",

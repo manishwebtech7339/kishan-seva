@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useLocale } from "next-intl";
 
 import HeaderSettingsMenu from "@/components/shared/HeaderSettingsMenu";
+import AppShareButton from "@/components/shared/AppShareButton";
 import {
   InstallAppBanner,
   InstallAppButton,
@@ -80,6 +81,7 @@ export default function MobileContainer({
 
             <div className="flex shrink-0 items-center gap-2">
               <InstallAppButton />
+              <AppShareButton />
               <HeaderSettingsMenu />
             </div>
           </div>
