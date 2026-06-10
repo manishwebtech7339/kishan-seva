@@ -123,6 +123,10 @@
     "header": {
       "notifications": "Notifications",
       "settings": "Settings",
+      "shareAndConnect": "Share & Connect",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "whatsappSupport": "WhatsApp Support",
       "shareApp": "Share app",
       "shareTitle": "Kisan Kalyan",
       "shareText": "Manage farming transactions, shops, products, and marketplace activity with Kisan Kalyan.",
