@@ -155,7 +155,7 @@ export default function Contacts({ initialContacts }: ContactsProps) {
                       <HugeiconsIcon icon={UserIcon} size={20} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h2 className="truncate text-lg">{c.name}</h2>
+                      <h2 className="truncate text-lg capitalize">{c.name}</h2>
                       <p className="text-sm text-muted-foreground">
                         {c.phone
                           ? `+91 ${c.phone}`
