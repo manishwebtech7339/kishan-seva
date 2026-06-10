@@ -894,7 +894,21 @@
         "delete": "लेन-देन हटाएं",
         "viewContact": "ग्राहक खाता देखें",
         "sendWhatsapp": "WhatsApp पर शेयर करें",
-        "downloadReceipt": "रसीद डाउनलोड करें"
+        "downloadReceipt": "रसीद डाउनलोड करें",
+        "share": {
+          "header": "🌾 Kisan Kalyan लेन-देन",
+          "divider": "━━━━━━━━━━━━━━",
+          "amount": "💰 रकम",
+          "type": "📌 प्रकार",
+          "category": "🏷️ कैटेगरी",
+          "scope": "📒 खाता",
+          "date": "📅 तारीख",
+          "shop": "🏪 दुकान",
+          "contact": "👤 ग्राहक",
+          "phone": "📞 फोन",
+          "note": "📝 नोट",
+          "footer": "Kisan Kalyan से शेयर किया गया\nhttps://kisankalyan.in"
+        }
       },
       "deleteDialog": {
         "title": "लेन-देन हटाएं?",

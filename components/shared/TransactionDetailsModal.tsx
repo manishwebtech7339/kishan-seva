@@ -74,39 +74,39 @@ export default function TransactionDetailsModal({
       return "";
     }
 
+    const scopeLabel =
+      transaction.scope === "shop" ? t("scope.shop") : t("scope.personal");
+    const typeLabel =
+      transaction.type === "income" ? t("type.income") : t("type.expense");
+
     return [
-      `💳 ${t("history.details.title")}`,
-      "",
-      `${t("history.details.amount")}: ${formatCurrency({
+      t("history.details.share.header"),
+      t("history.details.share.divider"),
+      `${t("history.details.share.amount")}: ${formatCurrency({
         amount: transaction.amount,
       })}`,
-      `${t("history.details.category")}: ${transaction.categoryLabel}`,
-      `${t("history.details.scope")}: ${
-        transaction.scope === "shop"
-          ? t("scope.shop")
-          : t("scope.personal")
-      }`,
-      `${t("history.details.date")}: ${format(
+      `${t("history.details.share.type")}: ${typeLabel}`,
+      `${t("history.details.share.category")}: ${transaction.categoryLabel}`,
+      `${t("history.details.share.scope")}: ${scopeLabel}`,
+      `${t("history.details.share.date")}: ${format(
         new Date(transaction.date),
         "dd MMM yyyy • hh:mm a"
       )}`,
       transaction.shopName
-        ? `${t("history.details.shop")}: ${transaction.shopName}`
+        ? `${t("history.details.share.shop")}: ${transaction.shopName}`
         : null,
       transaction.contactName
-        ? `${t("history.details.contact")}: ${
-            transaction.contactName
-          }${
-            transaction.contactPhone
-              ? ` (${transaction.contactPhone})`
-              : ""
-          }`
+        ? `${t("history.details.share.contact")}: ${transaction.contactName}`
+        : null,
+      transaction.contactPhone
+        ? `${t("history.details.share.phone")}: ${transaction.contactPhone}`
         : null,
       transaction.note
-        ? `${t("history.details.note")}: ${transaction.note}`
+        ? `${t("history.details.share.note")}: ${transaction.note}`
         : null,
       "",
-      `#Transaction`,
+      t("history.details.share.divider"),
+      t("history.details.share.footer"),
     ]
       .filter(Boolean)
       .join("\n");

@@ -879,7 +879,21 @@
         "delete": "Delete transaction",
         "viewContact": "View contact ledger",
         "sendWhatsapp": "Share on WhatsApp",
-        "downloadReceipt": "Download receipt"
+        "downloadReceipt": "Download receipt",
+        "share": {
+          "header": "🌾 Kisan Kalyan Transaction",
+          "divider": "━━━━━━━━━━━━━━",
+          "amount": "💰 Amount",
+          "type": "📌 Type",
+          "category": "🏷️ Category",
+          "scope": "📒 Account",
+          "date": "📅 Date",
+          "shop": "🏪 Shop",
+          "contact": "👤 Contact",
+          "phone": "📞 Phone",
+          "note": "📝 Note",
+          "footer": "Shared from Kisan Kalyan\nhttps://kisankalyan.in"
+        }
       },
       "deleteDialog": {
         "title": "Delete transaction?",
