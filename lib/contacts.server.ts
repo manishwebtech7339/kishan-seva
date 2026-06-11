@@ -51,7 +51,7 @@ export async function findOrCreateContactForUser({
       userId,
     })
       .select({ _id: 1 })
-      .lean<{ _id: unknown } | null>();
+      .lean<{ _id: Types.ObjectId } | null>();
 
     if (!contact) {
       throw new Error("Selected contact could not be found.");

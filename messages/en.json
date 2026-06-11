@@ -391,6 +391,10 @@
       "localhostNotAuthorized": "Phone verification could not start on localhost. Add localhost to Firebase Authentication Authorized domains for this project and try again.",
       "unavailable": "Phone verification is not available right now.",
       "terms": "By continuing, you agree to our Terms of Service.",
+      "termsPrefix": "By continuing, you agree to our",
+      "termsLink": "Terms and Conditions",
+      "and": "and",
+      "privacyLink": "Privacy Policy",
       "farmImageAlt": "Green farm field"
     },
     "validation": {
@@ -1163,6 +1167,159 @@
       "additionalDetails": "Additional Details",
       "latestProducts": "Latest products",
       "viewMore": "View More"
+    }
+  },
+  "Legal": {
+    "privacy": {
+      "eyebrow": "Legal",
+      "title": "Privacy Policy",
+      "description": "This policy explains how Kisan Kalyan collects, uses, stores, and protects information for farmer accounts, shop management, transactions, marketplace listings, uploads, location features, and notifications.",
+      "lastUpdated": "Last updated: June 11, 2026",
+      "back": "Back",
+      "sections": [
+        {
+          "title": "Information we collect",
+          "body": [
+            "We collect the information needed to run your account and app features, including your verified phone number, name, profile address, shop details, product listings, transaction records, contact ledger entries, uploaded images, language preference, notification device tokens, and address or location metadata when you choose to provide it.",
+            "Phone verification is handled through Firebase phone authentication, and account sign-in is completed through Better Auth. We do not create a separate custom OTP database for normal phone login."
+          ]
+        },
+        {
+          "title": "How we use your information",
+          "body": [
+            "We use your information to create and secure your account, show your own profile, manage personal and shop transactions, maintain customer or contact ledgers, manage shops and products, upload images, support marketplace discovery, remember language settings, and send browser notifications when you allow them.",
+            "We may also use technical information such as device, browser, and basic usage data to improve reliability, security, and performance."
+          ]
+        },
+        {
+          "title": "What can appear publicly",
+          "body": [
+            "Marketplace pages may show shop and product information that you choose to publish, such as shop name, shop address or area, categories, product names, product images, prices, stock, descriptions, and shop contact options when enabled by the app experience.",
+            "We do not show your personal profile records, private transaction amounts, contact ledger entries, customer phone numbers, bill images, OTP details, or notification tokens on public pages."
+          ]
+        },
+        {
+          "title": "Location and address data",
+          "body": [
+            "Profile and shop addresses may include formatted address details, place identifiers, district, state, city, postal code, locality, and coordinates. This helps address entry, nearby discovery, and marketplace search work correctly.",
+            "Your personal profile address is used for account and app features. Shop address information can be used in marketplace pages because it helps customers understand where a listed shop operates."
+          ]
+        },
+        {
+          "title": "Uploads and images",
+          "body": [
+            "Product, shop, and bill images may be compressed and uploaded through the app. Product and shop images can be visible in marketplace or shop pages. Bill images are treated as private transaction records and are not displayed on public marketplace pages.",
+            "Do not upload images that you do not have permission to use or images that reveal another person's private information without consent."
+          ]
+        },
+        {
+          "title": "Notifications",
+          "body": [
+            "If you allow browser notifications, we store a web push token for that device so Kisan Kalyan can send supported alerts. Notification permission is controlled by your browser or device settings.",
+            "You can block or remove notification permission from your browser settings at any time."
+          ]
+        },
+        {
+          "title": "Third-party services",
+          "body": [
+            "Kisan Kalyan uses trusted service providers for app features, including Firebase for phone OTP and web push, Better Auth for account sessions, MongoDB and Mongoose for database storage, ImageKit for image handling, Google Places and browser geolocation for address features, and hosting or analytics tools used to run and improve the app.",
+            "These providers may process information only as needed to provide their services to the app, subject to their own terms and policies."
+          ]
+        },
+        {
+          "title": "Data protection and retention",
+          "body": [
+            "We use reasonable technical and organizational measures to protect account data and restrict access to systems that store user information.",
+            "We keep information for as long as needed to provide the app, maintain records you choose to keep, meet legal or security needs, and resolve disputes. If a feature allows deletion, deleted records may still remain in backups for a limited period."
+          ]
+        },
+        {
+          "title": "Your choices",
+          "body": [
+            "You can update profile details, change language preference, manage shops and products, edit or delete supported transaction and contact records, and control notification permission from your browser or device.",
+            "For privacy or account questions, contact Kisan Kalyan through the official support channel shown in the app."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "eyebrow": "Legal",
+      "title": "Terms and Conditions",
+      "description": "These terms explain the rules for using Kisan Kalyan for phone login, farmer profile management, personal and shop transactions, multi-shop management, product listings, marketplace discovery, uploads, notifications, and related services.",
+      "lastUpdated": "Last updated: June 11, 2026",
+      "back": "Back",
+      "sections": [
+        {
+          "title": "Acceptance of terms",
+          "body": [
+            "By creating an account, logging in, or using Kisan Kalyan, you agree to these Terms and Conditions and the Privacy Policy.",
+            "If you do not agree, please do not use the app."
+          ]
+        },
+        {
+          "title": "Who can use the app",
+          "body": [
+            "Kisan Kalyan is intended for farmers, local shop owners, and users who want to manage farming, shop, product, marketplace, transaction, and contact records.",
+            "You are responsible for using the app lawfully and for keeping your phone number and device secure."
+          ]
+        },
+        {
+          "title": "Account and phone verification",
+          "body": [
+            "One phone number is treated as one account. Phone OTP verification is provided through Firebase, and session/account handling is completed through Better Auth.",
+            "You must use a phone number that belongs to you or that you are authorized to use. Do not try to access another person's account."
+          ]
+        },
+        {
+          "title": "Your records and responsibilities",
+          "body": [
+            "You are responsible for the accuracy of the profile, address, shop, product, price, stock, contact, transaction, and upload information you enter.",
+            "Kisan Kalyan helps you organize records, but it is not a bank, lender, accounting firm, tax advisor, legal advisor, marketplace seller, or payment provider."
+          ]
+        },
+        {
+          "title": "Marketplace listings",
+          "body": [
+            "Marketplace features help users discover shops and products. Kisan Kalyan does not guarantee the availability, quality, legality, pricing, delivery, payment, or performance of any product, shop, or transaction between users.",
+            "Shop owners must publish only truthful, lawful, and permitted shop and product information. Do not list prohibited, unsafe, misleading, or infringing items."
+          ]
+        },
+        {
+          "title": "Private information",
+          "body": [
+            "You must not upload or publish another person's private information without permission. This includes phone numbers, addresses, identity details, financial records, bill images, or contact details.",
+            "Kisan Kalyan is designed so private profile details, personal transactions, contact ledgers, customer numbers, OTP data, and notification tokens are not shown on public pages."
+          ]
+        },
+        {
+          "title": "Uploads and content",
+          "body": [
+            "You retain responsibility for images, product details, notes, and other content you add to the app. You confirm that you have the right to upload and use that content.",
+            "We may remove or restrict content or accounts that appear unlawful, harmful, abusive, misleading, spammy, or inconsistent with these terms."
+          ]
+        },
+        {
+          "title": "Free use and changes",
+          "body": [
+            "Core app features are currently provided free for farmers and shop owners. We may improve, add, limit, rename, or remove features over time.",
+            "If pricing or paid features are introduced later, they should be shown clearly before charging users."
+          ]
+        },
+        {
+          "title": "Service availability",
+          "body": [
+            "We try to keep Kisan Kalyan reliable, but the app may be unavailable or delayed because of maintenance, network issues, third-party services, device settings, browser limits, or technical problems.",
+            "We are not responsible for losses caused by unavailable service, inaccurate user-entered data, missed notifications, or decisions made only from app records."
+          ]
+        },
+        {
+          "title": "Contact and updates",
+          "body": [
+            "For support or legal questions, contact Kisan Kalyan through the official support channel shown in the app.",
+            "We may update these terms when the app, business, law, or data practices change. Continued use after updates means you accept the updated terms."
+          ]
+        }
+      ]
     }
   },
   "RouteFeedback": {

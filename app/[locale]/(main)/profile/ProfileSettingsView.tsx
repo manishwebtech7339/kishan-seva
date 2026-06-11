@@ -13,7 +13,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import { Card, CardContent } from "@/components/ui/card";
-import type { AppLocale } from "@/lib/i18n/config"; 
+import { localizePathname, type AppLocale } from "@/lib/i18n/config"; 
 
 import NotificationPermissionCard from "./NotificationPermissionCard";
 import ProfilePageShell from "./ProfilePageShell";
@@ -106,6 +106,7 @@ export default async function ProfileSettingsView({
   appVersion,
 }: ProfileSettingsViewProps) {
   const t = await getTranslations("Profile");
+  const termsT = await getTranslations("Legal.terms");
   const displayName = user.name?.trim() || t("main.fallbackName");
   const localeLabel =
     locale === "hi" ? t("language.hindiLabel") : t("language.englishLabel");
@@ -167,9 +168,14 @@ export default async function ProfileSettingsView({
             icon={HelpCircleIcon}
           />
           <SettingsLinkRow
-            href="/profile/privacy-policy"
+            href={localizePathname("/privacy-policy", locale)}
             label={t("privacy.title")}
             icon={Notification03Icon}
+          />
+          <SettingsLinkRow
+            href={localizePathname("/terms-and-conditions", locale)}
+            label={termsT("title")}
+            icon={ShieldKeyIcon}
           />
         </SectionCard>
 

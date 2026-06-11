@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -38,6 +38,7 @@ import {
   type PhoneAuthFormValues,
 } from "@/lib/formSchemas";
 import { firebaseAuth } from "@/lib/firebase";
+import { localizePathname, type AppLocale } from "@/lib/i18n/config";
 import {
   canRequestNotificationPermission,
   readNotificationPermissionStatus,
@@ -95,6 +96,7 @@ function persistOtpCooldown(phone: string) {
 export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
   const t = useTranslations("AuthPhone");
   const v = useTranslations("AuthPhone.validation");
+  const locale = useLocale() as AppLocale;
   const router = useRouter();
   const [isOtpOpen, setIsOtpOpen] = useState(false);
   const [activePhone, setActivePhone] = useState("");
@@ -433,7 +435,21 @@ export default function AuthPhoneFlow({ intent }: { intent: AuthIntent }) {
         </p>
 
         <p className="mt-3 text-center text-[11px] font-medium text-muted-foreground">
-          {t("common.terms")}
+          {t("common.termsPrefix")}{" "}
+          <Link
+            href={localizePathname("/terms-and-conditions", locale)}
+            className="font-black text-primary"
+          >
+            {t("common.termsLink")}
+          </Link>{" "}
+          {t("common.and")}{" "}
+          <Link
+            href={localizePathname("/privacy-policy", locale)}
+            className="font-black text-primary"
+          >
+            {t("common.privacyLink")}
+          </Link>
+          .
         </p>
 
         <OtpVerifyDialog

@@ -84,6 +84,8 @@ export default async function Home() {
   const locale = await getLocale();
   const t = await getTranslations("AuthStart");
   const seoT = await getTranslations("Metadata");
+  const privacyT = await getTranslations("Legal.privacy");
+  const termsT = await getTranslations("Legal.terms");
   const whatsappHref = `https://wa.me/917339928167?text=${encodeURIComponent(
     t("contact.prefilledMessage"),
   )}`;
@@ -446,6 +448,25 @@ export default async function Home() {
           </div>
         </section>
       </div>
+      <footer className="border-t border-border/60 bg-background/70">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p>Kisan Kalyan</p>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href={localizePathname("/privacy-policy", appLocale)}
+              className="font-medium transition-colors hover:text-foreground"
+            >
+              {privacyT("title")}
+            </Link>
+            <Link
+              href={localizePathname("/terms-and-conditions", appLocale)}
+              className="font-medium transition-colors hover:text-foreground"
+            >
+              {termsT("title")}
+            </Link>
+          </div>
+        </div>
+      </footer>
       <InstallAppFloatingBadge />
     </main>
   );
