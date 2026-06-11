@@ -49,7 +49,9 @@ export async function findOrCreateContactForUser({
     const contact = await ContactModel.findOne({
       _id: trimmedContactId,
       userId,
-    }).select({ _id: 1 });
+    })
+      .select({ _id: 1 })
+      .lean<{ _id: unknown } | null>();
 
     if (!contact) {
       throw new Error("Selected contact could not be found.");
