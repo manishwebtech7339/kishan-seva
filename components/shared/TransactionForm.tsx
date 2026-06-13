@@ -9,8 +9,6 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  ArrowDown01Icon,
-  ArrowUp01Icon,
   Cancel01Icon,
   CheckCircle,
   CornIcon,
@@ -32,7 +30,6 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
 import {
   InputGroup,
   InputGroupAddon,
@@ -150,7 +147,6 @@ export default function TransactionForm({
   const v = useTranslations("Transactions.validation");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const previewUrlRef = useRef<string | null>(null);
-  const contactSearchRequestIdRef = useRef(0);
   const isEditMode = Boolean(transactionId);
   const [savedBillImageUrl, setSavedBillImageUrl] = useState(
     initialValues?.billImageUrl ?? "",
@@ -161,7 +157,6 @@ export default function TransactionForm({
   } | null>(null);
   const [contactOptions, setContactOptions] = useState<ContactOption[]>([]);
   const [isContactSearchOpen, setIsContactSearchOpen] = useState(false);
-  const [isContactSearching, setIsContactSearching] = useState(false);
   const [createdTransaction, setCreatedTransaction] =
     useState<TransactionDetails | null>(null);
 
@@ -194,21 +189,15 @@ export default function TransactionForm({
 
   useEffect(() => {
     const search = contactName.trim();
-    const requestId = contactSearchRequestIdRef.current + 1;
-    contactSearchRequestIdRef.current = requestId;
     const abortController = new AbortController();
 
     if (search.length < 2) {
       setContactOptions([]);
-      setIsContactSearching(false);
       return () => abortController.abort();
     }
 
-    setIsContactSearching(false);
-
     const timeout = window.setTimeout(async () => {
       try {
-        setIsContactSearching(true);
         const response = await fetch(
           `/api/users/contacts?search=${encodeURIComponent(search)}`,
           { signal: abortController.signal },
@@ -226,10 +215,6 @@ export default function TransactionForm({
       } catch (error) {
         if (!(error instanceof DOMException && error.name === "AbortError")) {
           setContactOptions([]);
-        }
-      } finally {
-        if (contactSearchRequestIdRef.current === requestId) {
-          setIsContactSearching(false);
         }
       }
     }, 250);
@@ -450,19 +435,17 @@ export default function TransactionForm({
                 <Field data-invalid={fieldState.invalid}>
                   <FieldContent>
                     <Tabs value={field.value} onValueChange={field.onChange}>
-                      <TabsList className="grid h-auto w-full grid-cols-2 rounded-xl border bg-muted/70 p-1.5">
+                      <TabsList className="grid w-full grid-cols-2">
                         <TabsTrigger
                           value="income"
-                          className="h-14 rounded-lg text-base font-semibold transition-all duration-200 data-active:bg-primary data-active:text-primary-foreground data-active:shadow-sm"
+                          className="text-xs data-active:bg-primary data-active:text-primary-foreground"
                         >
-                          <HugeiconsIcon icon={ArrowDown01Icon} size={20} />
                           {t("type.income")}
                         </TabsTrigger>
                         <TabsTrigger
                           value="expense"
-                          className="h-14 rounded-lg text-base font-semibold transition-all duration-200 data-active:bg-destructive data-active:text-destructive-foreground data-active:shadow-sm"
+                          className="text-xs data-active:bg-destructive data-active:text-destructive-foreground"
                         >
-                          <HugeiconsIcon icon={ArrowUp01Icon} size={20} />
                           {t("type.expense")}
                         </TabsTrigger>
                       </TabsList>
@@ -640,11 +623,11 @@ export default function TransactionForm({
                           aria-label={t("fields.billImage")}
                         />
 
-                        <small className="block text-muted-foreground">
+                        {/* <small className="block text-muted-foreground">
                           {t("fields.billImageHelper", {
                             count: maxBillImageSizeMB,
                           })}
-                        </small>
+                        </small> */}
 
                         {pendingBillImage || savedBillImageUrl ? (
                           <div className="relative aspect-video overflow-hidden rounded-md border bg-background">
@@ -716,7 +699,6 @@ export default function TransactionForm({
                           <Input
                             {...field}
                             autoComplete="off"
-                            className={isContactSearching ? "pr-10" : undefined}
                             placeholder={t("placeholders.contactName")}
                             onFocus={() => setIsContactSearchOpen(true)}
                             onBlur={() => {
@@ -734,10 +716,6 @@ export default function TransactionForm({
                               setIsContactSearchOpen(true);
                             }}
                           />
-
-                          {isContactSearching ? (
-                            <Spinner className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                          ) : null}
 
                           {isContactSearchOpen && contactOptions.length > 0 ? (
                             <div className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg">
