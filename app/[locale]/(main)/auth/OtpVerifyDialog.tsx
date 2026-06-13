@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -89,6 +89,17 @@ export default function OtpVerifyDialog({
 
   const otp = watch("otp");
   const otpRef = useRef(otp);
+  const autoSubmittedOtpRef = useRef<string | null>(null);
+
+  const applyOtpValue = useCallback((value: string) => {
+    const code = value.replace(/\D/g, "").slice(0, 6);
+
+    setValue("otp", code, {
+      shouldDirty: true,
+      shouldTouch: true,
+      shouldValidate: code.length === 6,
+    });
+  }, [setValue]);
 
   useEffect(() => {
     otpRef.current = otp;
@@ -96,6 +107,7 @@ export default function OtpVerifyDialog({
 
   useEffect(() => {
     if (open) {
+      autoSubmittedOtpRef.current = null;
       reset({ otp: "" });
     }
   }, [open, reset]);
@@ -127,11 +139,7 @@ export default function OtpVerifyDialog({
           return;
         }
 
-        setValue("otp", code, {
-          shouldDirty: true,
-          shouldTouch: true,
-          shouldValidate: true,
-        });
+        applyOtpValue(code);
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === "AbortError") {
@@ -143,7 +151,7 @@ export default function OtpVerifyDialog({
       isActive = false;
       abortController.abort();
     };
-  }, [open, setValue]);
+  }, [applyOtpValue, open]);
 
   async function handleResend() {
     if (resendCountdown > 0 || isResending) return;
@@ -151,15 +159,30 @@ export default function OtpVerifyDialog({
     try {
       setIsResending(true);
       await onResend();
+      autoSubmittedOtpRef.current = null;
       reset({ otp: "" });
     } finally {
       setIsResending(false);
     }
   }
 
-  async function submit(values: OtpVerificationFormValues) {
+  const submit = useCallback(async (values: OtpVerificationFormValues) => {
     await onVerified(values.otp);
-  }
+  }, [onVerified]);
+
+  useEffect(() => {
+    if (otp.length < 6) {
+      autoSubmittedOtpRef.current = null;
+      return;
+    }
+
+    if (!open || isSubmitting || autoSubmittedOtpRef.current === otp) {
+      return;
+    }
+
+    autoSubmittedOtpRef.current = otp;
+    void handleSubmit(submit)();
+  }, [handleSubmit, isSubmitting, open, otp, submit]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -180,15 +203,25 @@ export default function OtpVerifyDialog({
           <Field data-invalid={!!errors.otp}>
             <FieldLabel>{t("otp.fieldLabel")}</FieldLabel>
             <FieldContent>
+              <input
+                aria-label={t("otp.fieldLabel")}
+                autoComplete="one-time-code"
+                className="sr-only"
+                inputMode="numeric"
+                maxLength={6}
+                pattern="[0-9]*"
+                type="text"
+                value={otp}
+                onChange={(event) => applyOtpValue(event.target.value)}
+              />
               <InputOTP
                 id="otp"
                 name="otp"
                 required
+                autoFocus
                 autoComplete="one-time-code"
                 value={otp}
-                onValueChange={(value) =>
-                  setValue("otp", value, { shouldValidate: true })
-                }
+                onValueChange={applyOtpValue}
                 aria-label={t("otp.fieldLabel")}
               />
               <FieldDescription>{t("otp.helper")}</FieldDescription>

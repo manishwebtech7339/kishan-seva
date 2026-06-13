@@ -10,11 +10,13 @@ type InputOTPProps = Omit<
   "length"
 > & {
   length?: number
+  autoFocus?: boolean
 }
 
 function InputOTP({
   className,
   length = 6,
+  autoFocus,
   validationType = "numeric",
   autoComplete = "one-time-code",
   inputMode = "numeric",
@@ -31,7 +33,8 @@ function InputOTP({
     >
       {Array.from({ length }).map((_, index) => (
         <React.Fragment key={index}>
-                   <OTPFieldPreview.Input
+          <OTPFieldPreview.Input
+            autoFocus={index === 0 ? autoFocus : undefined}
             className={cn(
               "size-10 rounded-md border border-border bg-background text-center text-lg font-black shadow-xs outline-none transition",
               "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20",
