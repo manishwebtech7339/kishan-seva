@@ -825,6 +825,12 @@
     "save": "Save Transaction",
     "update": "Update Transaction",
     "savePending": "Saving...",
+    "success": {
+      "title": "Transaction Saved Successfully",
+      "description": "Review the saved transaction details before continuing.",
+      "share": "Share",
+      "close": "Close"
+    },
     "toast": {
       "saved": "Transaction saved.",
       "updated": "Transaction updated.",

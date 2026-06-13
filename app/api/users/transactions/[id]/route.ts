@@ -74,13 +74,18 @@ export async function PUT(
       return errorResponse("Transaction not found", 404);
     }
 
-    if (validation.data.scope === "shop") {
-      const shopExists = await ShopModel.exists({
-        _id: validation.data.shopId,
-        ownerId: session.user.id,
-      });
+    const selectedShop =
+      validation.data.scope === "shop"
+        ? await ShopModel.findOne({
+            _id: validation.data.shopId,
+            ownerId: session.user.id,
+          })
+            .select("name")
+            .lean()
+        : null;
 
-      if (!shopExists) {
+    if (validation.data.scope === "shop") {
+      if (!selectedShop) {
         return errorResponse("The selected shop could not be found.", 404, {
           fieldErrors: {
             shopId: ["Choose one of your saved shops."],
@@ -125,6 +130,21 @@ export async function PUT(
       {
         transactionId: String(transaction._id),
         contactId: contactId ? String(contactId) : null,
+        transaction: {
+          id: String(transaction._id),
+          amount: transaction.amount,
+          category: transaction.category,
+          type: transaction.type,
+          scope: transaction.scope,
+          date: transaction.date.toISOString(),
+          note: transaction.note ?? null,
+          shopId: transaction.shopId ? String(transaction.shopId) : null,
+          shopName: selectedShop?.name ?? null,
+          contactId: contactId ? String(contactId) : null,
+          contactName: validation.data.contactName?.trim() || null,
+          contactPhone: validation.data.contactPhone?.trim() || null,
+          billImageUrl: transaction.billImageUrl ?? null,
+        },
       },
       "Transaction updated successfully.",
     );

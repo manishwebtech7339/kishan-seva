@@ -89,13 +89,18 @@ export async function POST(request: NextRequest) {
 
     await dbConnect();
 
-    if (validation.data.scope === "shop") {
-      const shopExists = await ShopModel.exists({
-        _id: validation.data.shopId,
-        ownerId: session.user.id,
-      });
+    const selectedShop =
+      validation.data.scope === "shop"
+        ? await ShopModel.findOne({
+            _id: validation.data.shopId,
+            ownerId: session.user.id,
+          })
+            .select("name")
+            .lean()
+        : null;
 
-      if (!shopExists) {
+    if (validation.data.scope === "shop") {
+      if (!selectedShop) {
         return errorResponse("The selected shop could not be found.", 404, {
           fieldErrors: {
             shopId: ["Choose one of your saved shops."],
@@ -112,6 +117,7 @@ export async function POST(request: NextRequest) {
     });
     const note = validation.data.note?.trim();
     const billImageUrl = validation.data.billImageUrl?.trim();
+    const transactionDate = new Date(`${validation.data.date}T12:00:00`);
 
     const transaction = await TransactionModel.create({
       userId: session.user.id,
@@ -123,7 +129,7 @@ export async function POST(request: NextRequest) {
       type: validation.data.type,
       category: validation.data.category,
       amount: validation.data.amount,
-      date: new Date(`${validation.data.date}T12:00:00`),
+      date: transactionDate,
       note: note || null,
       billImageUrl: billImageUrl || null,
       contactId,
@@ -136,6 +142,21 @@ export async function POST(request: NextRequest) {
       {
         transactionId: String(transaction._id),
         contactId: contactId ? String(contactId) : null,
+        transaction: {
+          id: String(transaction._id),
+          amount: transaction.amount,
+          category: transaction.category,
+          type: transaction.type,
+          scope: transaction.scope,
+          date: transaction.date.toISOString(),
+          note: transaction.note ?? null,
+          shopId: transaction.shopId ? String(transaction.shopId) : null,
+          shopName: selectedShop?.name ?? null,
+          contactId: contactId ? String(contactId) : null,
+          contactName: validation.data.contactName?.trim() || null,
+          contactPhone: validation.data.contactPhone?.trim() || null,
+          billImageUrl: transaction.billImageUrl ?? null,
+        },
       },
       "Transaction saved successfully.",
       201,

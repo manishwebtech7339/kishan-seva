@@ -65,6 +65,22 @@ export const defaultTransactionCategory: TransactionCategory =
   
 export type ApiFieldErrors = Record<string, string[] | undefined>;
 
+export type TransactionDetailsDto = {
+  id: string;
+  amount: number;
+  category: TransactionCategory;
+  type: TransactionType;
+  scope: TransactionScope;
+  date: string;
+  note: string | null;
+  shopId: string | null;
+  shopName: string | null;
+  contactId: string | null;
+  contactName: string | null;
+  contactPhone: string | null;
+  billImageUrl: string | null;
+};
+
 export type AccountProfileResponseData = {
   profile: {
     fullName: string;
@@ -203,6 +219,7 @@ export type UploadApiResponse = ApiResponse<UploadResponseData>;
 export type CreateTransactionResponseData = {
   transactionId: string;
   contactId?: string | null;
+  transaction: TransactionDetailsDto;
 };
 
 export type CreateTransactionApiResponse = ApiResponse<

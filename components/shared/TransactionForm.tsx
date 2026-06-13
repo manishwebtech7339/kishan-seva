@@ -56,6 +56,9 @@ import {
 import { compressImage } from "@/lib/compressImage";
 import { uploadImageFile } from "@/lib/uploadImageFiles";
 import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
+import TransactionDetailsModal, {
+  type TransactionDetails,
+} from "@/components/shared/TransactionDetailsModal";
 
 type ShopOption = {
   id: string;
@@ -154,6 +157,8 @@ export default function TransactionForm({
   } | null>(null);
   const [contactOptions, setContactOptions] = useState<ContactOption[]>([]);
   const [isContactSearchOpen, setIsContactSearchOpen] = useState(false);
+  const [createdTransaction, setCreatedTransaction] =
+    useState<TransactionDetails | null>(null);
 
   const schema = useMemo(() => createTransactionSchema(v), [v]);
   const {
@@ -361,6 +366,12 @@ export default function TransactionForm({
       router.refresh();
       return;
     }
+
+    setCreatedTransaction({
+      ...result.data.transaction,
+      categoryLabel: t(`categories.${result.data.transaction.category}`),
+    });
+    router.refresh();
 
     reset(
       getDefaultValues({
@@ -792,6 +803,16 @@ export default function TransactionForm({
               </div>
         </form>
       </div>
+      <TransactionDetailsModal
+        open={createdTransaction !== null}
+        transaction={createdTransaction}
+        onOpenChange={(open) => {
+          if (!open) {
+            setCreatedTransaction(null);
+          }
+        }}
+        variant="success"
+      />
     </MobileContainer>
   );
 }

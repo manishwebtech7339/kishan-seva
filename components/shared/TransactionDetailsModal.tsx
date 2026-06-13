@@ -32,25 +32,13 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 import { formatCurrency } from "@/lib/formatCurrency";
-import type { TransactionScope, TransactionType } from "@/lib/types";
-import { Calendar03Icon, Call02Icon, Cancel01Icon, Edit01FreeIcons, FileText, Store03Icon, Tag02Icon, UserCircleIcon, Wallet } from "@hugeicons/core-free-icons";
+import type { TransactionDetailsDto } from "@/lib/types";
+import { Calendar03Icon, Call02Icon, Cancel01Icon, CheckCircle, Edit01FreeIcons, FileText, Share08Icon, Store03Icon, Tag02Icon, UserCircleIcon, Wallet } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 
-type TransactionDetails = {
-  id: string;
-  amount: number;
+export type TransactionDetails = TransactionDetailsDto & {
   categoryLabel: string;
-  category: string;
-  type: TransactionType;
-  scope: TransactionScope;
-  date: string;
-  note: string | null;
-  shopName: string | null;
-  contactId: string | null;
-  contactName: string | null;
-  contactPhone: string | null;
-  billImageUrl: string | null;
 };
 
 type TransactionDetailsModalProps = {
@@ -58,6 +46,7 @@ type TransactionDetailsModalProps = {
   transaction: TransactionDetails | null;
   onOpenChange: (open: boolean) => void;
   onDeleted?: (transactionId: string) => void;
+  variant?: "details" | "success";
 };
 
 export default function TransactionDetailsModal({
@@ -65,9 +54,11 @@ export default function TransactionDetailsModal({
   transaction,
   onOpenChange,
   onDeleted,
+  variant = "details",
 }: TransactionDetailsModalProps) {
   const t = useTranslations("Transactions");
   const [isDeleting, setIsDeleting] = useState(false);
+  const isSuccess = variant === "success";
 
   const shareText = useMemo(() => {
     if (!transaction) {
@@ -178,13 +169,22 @@ export default function TransactionDetailsModal({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <DialogTitle className="text-xl font-semibold">
-                  {t("history.details.title")}
+                  {isSuccess
+                    ? t("success.title")
+                    : t("history.details.title")}
                 </DialogTitle>
 
                 <DialogDescription className="mt-1">
-                  {t("history.details.description")}
+                  {isSuccess
+                    ? t("success.description")
+                    : t("history.details.description")}
                 </DialogDescription>
               </div> 
+              {isSuccess ? (
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <HugeiconsIcon icon={CheckCircle} size={22} />
+                </div>
+              ) : null}
             </div>
           </DialogHeader>
 
@@ -298,7 +298,7 @@ export default function TransactionDetailsModal({
               </div>
 
               <div className="mt-6 grid gap-3">
-                {transaction.contactId ? (
+                {!isSuccess && transaction.contactId ? (
                   <Button
                     asChild
                     variant="outline"
@@ -311,24 +311,41 @@ export default function TransactionDetailsModal({
                   </Button>
                 ) : null}
 
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-12 rounded-2xl text-base font-medium"
-                >
-                  <Link href={`/transactions/${transaction.id}/edit`}>
-                    <HugeiconsIcon icon={Edit01FreeIcons} className="size-4" />
-                    {t("history.details.edit")}
-                  </Link>
-                </Button>
+                {!isSuccess ? (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-12 rounded-2xl text-base font-medium"
+                  >
+                    <Link href={`/transactions/${transaction.id}/edit`}>
+                      <HugeiconsIcon icon={Edit01FreeIcons} className="size-4" />
+                      {t("history.details.edit")}
+                    </Link>
+                  </Button>
+                ) : null}
 
                 <Button
                   onClick={handleShare}
                   className="h-12 rounded-2xl text-base font-medium"
                 >
-                  {t("history.details.sendWhatsapp")}
+                  <HugeiconsIcon icon={Share08Icon} className="size-4" />
+                  {isSuccess
+                    ? t("success.share")
+                    : t("history.details.sendWhatsapp")}
                 </Button>
 
+                {isSuccess ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="h-12 rounded-2xl text-base font-medium"
+                    onClick={() => onOpenChange(false)}
+                  >
+                    {t("success.close")}
+                  </Button>
+                ) : null}
+
+                {!isSuccess ? (
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button
@@ -370,6 +387,7 @@ export default function TransactionDetailsModal({
                     </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
+                ) : null}
               </div>
             </div>
           </div>
