@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -36,28 +36,10 @@ type OtpVerifyDialogProps = {
   onVerified: (otp: string) => Promise<void>;
 };
 
-type WebOtpCredential = Credential & {
-  code?: string;
-};
-
-type WebOtpCredentialRequestOptions = CredentialRequestOptions & {
-  otp?: {
-    transport: string[];
-  };
-};
-
 function maskPhone(phone: string) {
   if (phone.length < 4) return phone;
 
   return `${phone.slice(0, 2)}****${phone.slice(-4)}`;
-}
-
-function canRequestWebOtp() {
-  return (
-    typeof window !== "undefined" &&
-    "OTPCredential" in window &&
-    typeof navigator.credentials?.get === "function"
-  );
 }
 
 export default function OtpVerifyDialog({
@@ -88,70 +70,12 @@ export default function OtpVerifyDialog({
   });
 
   const otp = watch("otp");
-  const otpRef = useRef(otp);
-  const autoSubmittedOtpRef = useRef<string | null>(null);
-
-  const applyOtpValue = useCallback((value: string) => {
-    const code = value.replace(/\D/g, "").slice(0, 6);
-
-    setValue("otp", code, {
-      shouldDirty: true,
-      shouldTouch: true,
-      shouldValidate: code.length === 6,
-    });
-  }, [setValue]);
-
-  useEffect(() => {
-    otpRef.current = otp;
-  }, [otp]);
 
   useEffect(() => {
     if (open) {
-      autoSubmittedOtpRef.current = null;
       reset({ otp: "" });
     }
   }, [open, reset]);
-
-  useEffect(() => {
-    if (!open || !canRequestWebOtp()) {
-      return;
-    }
-
-    const abortController = new AbortController();
-    let isActive = true;
-
-    navigator.credentials
-      .get({
-        otp: { transport: ["sms"] },
-        signal: abortController.signal,
-      } as WebOtpCredentialRequestOptions)
-      .then((credential) => {
-        const code = (credential as WebOtpCredential | null)?.code
-          ?.replace(/\D/g, "")
-          .slice(0, 6);
-
-        if (
-          !isActive ||
-          !code ||
-          code.length !== 6 ||
-          otpRef.current.length === 6
-        ) {
-          return;
-        }
-
-        applyOtpValue(code);
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") {
-          return;
-        }
-      });
-
-    return () => {
-      isActive = false;
-      abortController.abort();
-    };
-  }, [applyOtpValue, open]);
 
   async function handleResend() {
     if (resendCountdown > 0 || isResending) return;
@@ -159,30 +83,15 @@ export default function OtpVerifyDialog({
     try {
       setIsResending(true);
       await onResend();
-      autoSubmittedOtpRef.current = null;
       reset({ otp: "" });
     } finally {
       setIsResending(false);
     }
   }
 
-  const submit = useCallback(async (values: OtpVerificationFormValues) => {
+  async function submit(values: OtpVerificationFormValues) {
     await onVerified(values.otp);
-  }, [onVerified]);
-
-  useEffect(() => {
-    if (otp.length < 6) {
-      autoSubmittedOtpRef.current = null;
-      return;
-    }
-
-    if (!open || isSubmitting || autoSubmittedOtpRef.current === otp) {
-      return;
-    }
-
-    autoSubmittedOtpRef.current = otp;
-    void handleSubmit(submit)();
-  }, [handleSubmit, isSubmitting, open, otp, submit]);
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -203,25 +112,16 @@ export default function OtpVerifyDialog({
           <Field data-invalid={!!errors.otp}>
             <FieldLabel>{t("otp.fieldLabel")}</FieldLabel>
             <FieldContent>
-              <input
-                aria-label={t("otp.fieldLabel")}
-                autoComplete="one-time-code"
-                className="sr-only"
-                inputMode="numeric"
-                maxLength={6}
-                pattern="[0-9]*"
-                type="text"
-                value={otp}
-                onChange={(event) => applyOtpValue(event.target.value)}
-              />
               <InputOTP
                 id="otp"
                 name="otp"
                 required
-                autoFocus
                 autoComplete="one-time-code"
+                autoSubmit={true}
                 value={otp}
-                onValueChange={applyOtpValue}
+                onValueChange={(value) =>
+                  setValue("otp", value, { shouldValidate: value.length === 6 })
+                }
                 aria-label={t("otp.fieldLabel")}
               />
               <FieldDescription>{t("otp.helper")}</FieldDescription>
