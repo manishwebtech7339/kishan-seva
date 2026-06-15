@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { 
   Location,
   Location01Icon,
@@ -33,6 +33,7 @@ import ImageKitIoTag from "@/components/shared/ImageKitIoTag";
 import ProductImage from "@/components/shared/ProductImage";
 import MarketplaceContactActions from "../MarketplaceContactActions";
 import PublicShareButton from "@/components/shared/PublicShareButton";
+import { localizePathname, type AppLocale } from "@/lib/i18n/config";
 
 type MarketplaceShopViewProps = {
   shop: MarketplaceShopListItem;
@@ -48,6 +49,7 @@ export default function MarketplaceShopView({
   const t = useTranslations("Marketplace");
   const unitT = useTranslations("Products.units");
   const categoryT = useTranslations("AuthProfile.shop.categories");
+  const locale = useLocale() as AppLocale;
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(5);
 
@@ -289,7 +291,10 @@ export default function MarketplaceShopView({
                 <Card >
                   <CardContent className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3">
                     <Link
-                      href={`/marketplace/${featuredProduct.shopSlug}/${featuredProduct.slug}`}
+                      href={localizePathname(
+                        `/marketplace/${featuredProduct.shopSlug}/${featuredProduct.slug}`,
+                        locale,
+                      )}
                       className="block"
                     >
                       <ProductImage
@@ -303,7 +308,10 @@ export default function MarketplaceShopView({
                       <div>
                         
                           <Link
-                            href={`/marketplace/${featuredProduct.shopSlug}/${featuredProduct.slug}`}
+                            href={localizePathname(
+                              `/marketplace/${featuredProduct.shopSlug}/${featuredProduct.slug}`,
+                              locale,
+                            )}
                             className="block"
                           >
                             <h3 className="line-clamp-2   leading-tight">
@@ -326,7 +334,10 @@ export default function MarketplaceShopView({
                         </p>
                       <Button asChild size="icon-sm" className="mt-auto shrink-0">
                         <Link
-                          href={`/marketplace/${featuredProduct.shopSlug}/${featuredProduct.slug}`}
+                          href={localizePathname(
+                            `/marketplace/${featuredProduct.shopSlug}/${featuredProduct.slug}`,
+                            locale,
+                          )}
                           aria-label={t("detail.actions.openProduct")}
                         >
                           <HugeiconsIcon icon={Eye} size={16} />
@@ -347,7 +358,10 @@ export default function MarketplaceShopView({
                     >
                       <CardContent className="space-y-3">
                         <Link
-                          href={`/marketplace/${product.shopSlug}/${product.slug}`}
+                          href={localizePathname(
+                            `/marketplace/${product.shopSlug}/${product.slug}`,
+                            locale,
+                          )}
                           className="block"
                         >
                           <ProductImage
@@ -360,7 +374,10 @@ export default function MarketplaceShopView({
                         <div className="space-y-1">
                           <div className="space-y-1">
                             <Link
-                              href={`/marketplace/${product.shopSlug}/${product.slug}`}
+                              href={localizePathname(
+                                `/marketplace/${product.shopSlug}/${product.slug}`,
+                                locale,
+                              )}
                               className="block"
                             >
                               <h3 className="line-clamp-2 text-sm font-semibold leading-tight">
@@ -381,7 +398,10 @@ export default function MarketplaceShopView({
 
                             <Button asChild size="icon-xs" variant="outline" className="shrink-0">
                               <Link
-                                href={`/marketplace/${product.shopSlug}/${product.slug}`}
+                                href={localizePathname(
+                                  `/marketplace/${product.shopSlug}/${product.slug}`,
+                                  locale,
+                                )}
                                 aria-label={t("detail.actions.openProduct")}
                               >
                                 <HugeiconsIcon icon={Eye} size={14} />

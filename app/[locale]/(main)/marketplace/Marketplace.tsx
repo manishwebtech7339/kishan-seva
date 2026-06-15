@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 import { Location01Icon, Plant01Icon, Store04Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -26,6 +27,7 @@ import {
 } from "@/lib/marketplace";
 import type { ShopCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { localizePathname, type AppLocale } from "@/lib/i18n/config";
 
 type MarketplaceProps = {
   activeTab: MarketplaceTab;
@@ -36,15 +38,20 @@ type MarketplaceProps = {
 
 function ProductCard({
   item,
+  locale,
   unitLabel,
   distanceLabel,
 }: {
   item: MarketplaceProductListItem;
+  locale: AppLocale;
   unitLabel: string;
   distanceLabel: string | null;
 }) {
   return (
-    <Link href={`/marketplace/${item.shopSlug}/${item.slug}`} className="block">
+    <Link
+      href={localizePathname(`/marketplace/${item.shopSlug}/${item.slug}`, locale)}
+      className="block"
+    >
       <Card size="sm" className="transition-colors hover:bg-muted/40">
         <CardContent className="flex items-start gap-3">
           <div
@@ -95,15 +102,20 @@ function ProductCard({
 
 function ShopCard({
   item,
+  locale,
   categoryLabels,
   distanceLabel,
 }: {
   item: MarketplaceShopListItem;
+  locale: AppLocale;
   categoryLabels: Record<ShopCategory, string>;
   distanceLabel: string | null;
 }) {
   return (
-    <Link href={`/marketplace/${item.slug}`} className="block">
+    <Link
+      href={localizePathname(`/marketplace/${item.slug}`, locale)}
+      className="block"
+    >
       <Card size="sm" className="transition-colors hover:bg-muted/40">
         <CardContent className="flex items-start gap-3">
           <div
@@ -156,11 +168,13 @@ export default async function Marketplace({
   products,
   shops,
 }: MarketplaceProps) {
-  const [t, productUnitT, shopCategoryT] = await Promise.all([
+  const [locale, t, productUnitT, shopCategoryT] = await Promise.all([
+    getLocale(),
     getTranslations("Marketplace"),
     getTranslations("Products.units"),
     getTranslations("AuthProfile.shop.categories"),
   ]);
+  const appLocale = locale as AppLocale;
   const categoryLabels = getShopCategoryLabelMap(shopCategoryT);
   const formatDistance = (distanceKm: number | null) =>
     distanceKm === null
@@ -170,15 +184,15 @@ export default async function Marketplace({
   const currentState = activeTab === "products" ? products : shops;
   const tabHref = (tab: MarketplaceTab) => {
     const queryString = createMarketplaceQueryString(params, { tab });
-    return `/marketplace${queryString ? `?${queryString}` : ""}`;
+    return `${localizePathname("/marketplace", appLocale)}${queryString ? `?${queryString}` : ""}`;
   };
   const loadMoreHref =
     activeTab === "products"
-      ? `/marketplace?${createMarketplaceQueryString(params, {
+      ? `${localizePathname("/marketplace", appLocale)}?${createMarketplaceQueryString(params, {
           tab: "products",
           productsLimit: params.productsLimit + marketplacePageSize,
         })}`
-      : `/marketplace?${createMarketplaceQueryString(params, {
+      : `${localizePathname("/marketplace", appLocale)}?${createMarketplaceQueryString(params, {
           tab: "shops",
           shopsLimit: params.shopsLimit + marketplacePageSize,
         })}`;
@@ -227,6 +241,7 @@ export default async function Marketplace({
                 <ProductCard
                   key={item.id}
                   item={item}
+                  locale={appLocale}
                   unitLabel={productUnitT(item.unit)}
                   distanceLabel={formatDistance(item.distanceKm)}
                 />
@@ -235,6 +250,7 @@ export default async function Marketplace({
                 <ShopCard
                   key={item.id}
                   item={item}
+                  locale={appLocale}
                   categoryLabels={categoryLabels}
                   distanceLabel={formatDistance(item.distanceKm)}
                 />

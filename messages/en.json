@@ -46,7 +46,7 @@
   "multi purpose business app",
   "India local commerce app"
 ],
-    "landingTitle": "Farmer-first shop and transaction app",
+    "landingTitle": "Kisan Kalyan - Farmer Shop and Transaction App",
     "landingDescription": "Manage farming and shop transactions, run multiple shops, list products in the marketplace, and stay organized from one account.",
    "landingKeywords": [
   "farmer expense tracker",
@@ -294,6 +294,7 @@
     "nav": {
       "tagline": "Farmer-first business support",
       "provide": "What we provide",
+      "marketplace": "Marketplace",
       "free": "Free use",
       "contact": "Contact us",
       "start": "Start now"

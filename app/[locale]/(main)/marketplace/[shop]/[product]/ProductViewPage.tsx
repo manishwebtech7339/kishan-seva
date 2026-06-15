@@ -10,11 +10,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card"; 
 import { formatCurrency } from "@/lib/formatCurrency";
 import { MarketplaceProductDetails, MarketplaceProductListItem } from "@/lib/marketplace";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import ProductImage from "@/components/shared/ProductImage";
 import MarketplaceContactActions from "../../MarketplaceContactActions";
 import PublicShareButton from "@/components/shared/PublicShareButton";
+import { localizePathname, type AppLocale } from "@/lib/i18n/config";
 
     function ProductViewPage(
     { product, latestProducts,   }: {
@@ -25,6 +26,7 @@ import PublicShareButton from "@/components/shared/PublicShareButton";
  
 const t =   useTranslations("Marketplace");
 const unitT =   useTranslations("Products.units"); 
+const locale = useLocale() as AppLocale;
  
  const [primaryImage, setPrimaryImage] = useState(product.images[0]);
    return (
@@ -140,7 +142,9 @@ const unitT =   useTranslations("Products.units");
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">{t("detail.latestProducts")}</h2>
               <Button asChild variant="ghost" size="sm">
-                <Link href={`/marketplace/${product.shopSlug}`}>{t("detail.viewMore")}</Link>
+                <Link href={localizePathname(`/marketplace/${product.shopSlug}`, locale)}>
+                  {t("detail.viewMore")}
+                </Link>
               </Button>
             </div>
 
@@ -152,7 +156,10 @@ const unitT =   useTranslations("Products.units");
                     >
                       <CardContent className="space-y-3">
                         <Link
-                          href={`/marketplace/${item.shopSlug}/${item.slug}`}
+                          href={localizePathname(
+                            `/marketplace/${item.shopSlug}/${item.slug}`,
+                            locale,
+                          )}
                           className="block"
                         >
                           <ProductImage
@@ -165,7 +172,10 @@ const unitT =   useTranslations("Products.units");
                         <div className="space-y-1">
                           <div className="space-y-1">
                             <Link
-                              href={`/marketplace/${item.shopSlug}/${item.slug}`}
+                              href={localizePathname(
+                                `/marketplace/${item.shopSlug}/${item.slug}`,
+                                locale,
+                              )}
                               className="block"
                             >
                               <h3 className="line-clamp-2 text-sm font-semibold leading-tight">
@@ -186,7 +196,10 @@ const unitT =   useTranslations("Products.units");
 
                             <Button asChild size="icon-xs" variant="outline" className="shrink-0">
                               <Link
-                                href={`/marketplace/${item.shopSlug}/${item.slug}`}
+                                href={localizePathname(
+                                  `/marketplace/${item.shopSlug}/${item.slug}`,
+                                  locale,
+                                )}
                                 aria-label={t("detail.actions.openProduct")}
                               >
                                 <HugeiconsIcon icon={Eye} size={14} />

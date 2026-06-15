@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 import {
   ArrowRight01Icon,
   Location01Icon,
@@ -25,8 +24,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { checkSession } from "@/db/helper";
-import { getPostAuthRedirectPath } from "@/lib/common/auth";
 import {
   absoluteUrl,
   buildKeywords,
@@ -37,6 +34,7 @@ import {
   publicRobots,
 } from "@/lib/seo";
 import { localizePathname, type AppLocale } from "@/lib/i18n/config";
+import AuthStartRedirect from "./AuthStartRedirect";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -46,7 +44,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const ogImage = getOpenGraphImage(locale, title);
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
     keywords: buildKeywords(
       t.raw("defaultKeywords") as string[],
@@ -75,12 +75,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const session = await checkSession();
-
-  if (session?.user) {
-    redirect(await getPostAuthRedirectPath(session.user));
-  }
-
   const locale = await getLocale();
   const t = await getTranslations("AuthStart");
   const seoT = await getTranslations("Metadata");
@@ -91,6 +85,7 @@ export default async function Home() {
   )}`;
   const appLocale = locale as AppLocale;
   const websiteUrl = localizedUrl("/", appLocale);
+  const marketplaceHref = localizePathname("/marketplace", appLocale);
   const marketplaceUrl = localizedUrl("/marketplace", appLocale);
   const structuredData = [
     {
@@ -192,6 +187,7 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-[linear-gradient(180deg,rgba(242,252,236,0.9),rgba(255,255,255,1)_24%,rgba(255,249,232,0.95)_100%)] text-foreground">
+      <AuthStartRedirect />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -230,6 +226,9 @@ export default async function Home() {
               <Link href="#provide" className="transition-colors hover:text-foreground">
                 {t("nav.provide")}
               </Link>
+              <Link href={marketplaceHref} className="transition-colors hover:text-foreground">
+                {t("nav.marketplace")}
+              </Link>
               <Link href="#free" className="transition-colors hover:text-foreground">
                 {t("nav.free")}
               </Link>
@@ -241,7 +240,7 @@ export default async function Home() {
             <HeaderSettingsMenu showSettingsLink={false} />
 
             <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
-              <Link href={`${localizePathname("/auth/phone", appLocale)}?intent=login`}>{t("hero.secondaryCta")}</Link>
+              <Link href={marketplaceHref}>{t("nav.marketplace")}</Link>
             </Button>
 
             <LandingInstallPrimaryButton className="w-auto sm:w-40" />
@@ -284,7 +283,7 @@ export default async function Home() {
                 variant="outline"
                 className="h-12 px-6 text-sm font-semibold"
               >
-                <Link href={`${localizePathname("/auth/phone", appLocale)}?intent=login`}>{t("hero.secondaryCta")}</Link>
+                <Link href={marketplaceHref}>{t("nav.marketplace")}</Link>
               </Button>
             </div>
 

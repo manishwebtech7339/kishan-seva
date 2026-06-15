@@ -37,6 +37,7 @@ import { Location01Icon, MapsLocation01Icon, Search01Icon } from "@hugeicons/cor
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
+import { localizePathname, type AppLocale } from "@/lib/i18n/config";
 
 type MarketplaceFiltersProps = {
   search: string;
@@ -86,7 +87,7 @@ export default function MarketplaceFilters({
   location,
 }: MarketplaceFiltersProps) {
   const router = useRouter();
-  const locale = useLocale();
+  const locale = useLocale() as AppLocale;
   const t = useTranslations("Marketplace");
   const containerRef = useRef<HTMLDivElement | null>(null);
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim() ?? "";
@@ -193,7 +194,9 @@ export default function MarketplaceFilters({
 
   function pushMarketplace(queryString: string) {
     startTransition(() => {
-      router.push(`/marketplace${queryString ? `?${queryString}` : ""}`);
+      router.push(
+        `${localizePathname("/marketplace", locale)}${queryString ? `?${queryString}` : ""}`,
+      );
     });
   }
 
@@ -359,9 +362,11 @@ export default function MarketplaceFilters({
     );
 
     startTransition(() => {
-      router.push(`/marketplace${queryString ? `?${queryString}` : ""}`);
+      router.push(
+        `${localizePathname("/marketplace", locale)}${queryString ? `?${queryString}` : ""}`,
+      );
     });
-  }, [debouncedValue, activeTab, router]); // eslint-disable-line
+  }, [debouncedValue, activeTab, locale, router]); // eslint-disable-line
 
   useEffect(() => {
     setLocationSearchValue(location?.name ?? "");
