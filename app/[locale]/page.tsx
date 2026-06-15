@@ -240,7 +240,10 @@ export default async function Home() {
             <HeaderSettingsMenu showSettingsLink={false} />
 
             <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
-              <Link href={marketplaceHref}>{t("nav.marketplace")}</Link>
+              <Link href={marketplaceHref}>
+                <HugeiconsIcon icon={Store04Icon} size={16} />
+                {t("nav.marketplace")}
+              </Link>
             </Button>
 
             <LandingInstallPrimaryButton className="w-auto sm:w-40" />
@@ -283,7 +286,10 @@ export default async function Home() {
                 variant="outline"
                 className="h-12 px-6 text-sm font-semibold"
               >
-                <Link href={marketplaceHref}>{t("nav.marketplace")}</Link>
+                <Link href={marketplaceHref}>
+                  <HugeiconsIcon icon={Store04Icon} size={18} />
+                  {t("nav.marketplace")}
+                </Link>
               </Button>
             </div>
 
