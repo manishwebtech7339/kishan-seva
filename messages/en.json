@@ -153,7 +153,52 @@
       "primaryCtaUnavailable": "Install from a supported mobile browser for the best experience.",
       "primaryCtaBannerHint": "You can also use the install card at the bottom.",
       "iosToastTitle": "Install from the browser menu",
-      "iosToastDescription": "Open Safari's Share menu and tap Add to Home Screen."
+      "iosToastDescription": "Open Safari's Share menu and tap Add to Home Screen.",
+      "dialog": {
+        "close": "Got it",
+        "whatToDoTitle": "What you can do",
+        "iosSteps": {
+          "openShare": "Open this app in Safari and tap the Share button in the browser toolbar.",
+          "addHome": "Choose Add to Home Screen from the Share menu.",
+          "confirm": "Tap Add. The app icon will appear on your home screen."
+        },
+        "instructions": {
+          "title": "Install from Safari",
+          "description": "Your iPhone or iPad does not show an automatic install button for web apps.",
+          "reasonTitle": "Why this happens",
+          "reasonDescription": "On iOS, apps like Kisan Kalyan are installed manually from Safari's Share menu. This is a browser rule, not a problem with your account.",
+          "stepOne": "Open this app in Safari and tap the Share button in the browser toolbar.",
+          "stepTwo": "Choose Add to Home Screen from the Share menu.",
+          "stepThree": "Tap Add. The app icon will appear on your home screen."
+        },
+        "unavailable": {
+          "title": "This browser cannot install the app",
+          "description": "The install option is not available from the browser or page you are using right now.",
+          "reasonTitle": "Why this happens",
+          "reasonDescription": "Some in-app browsers, older browsers, private tabs, desktop browsers, or pages opened without HTTPS do not support installing a PWA.",
+          "stepOne": "Open kisankalyan.in in Chrome on Android, Edge on Android, or Safari on iPhone.",
+          "stepTwo": "Refresh the page and wait a few seconds for the install option to appear.",
+          "stepThree": "If it still does not appear, update your browser and make sure the app is not already installed."
+        },
+        "failed": {
+          "title": "Install could not start",
+          "description": "The browser stopped the install request after you tapped the install button.",
+          "reasonTitle": "Why this happens",
+          "reasonDescription": "This can happen when the browser install prompt expires, the network is unstable, the page was open too long, or the browser blocks install prompts.",
+          "stepOne": "Refresh the page, then tap Install again.",
+          "stepTwo": "Check your internet connection and keep the browser tab open while installing.",
+          "stepThree": "If the issue continues, open the site in Chrome, Edge, or Safari and try again."
+        },
+        "dismissed": {
+          "title": "Install was cancelled",
+          "description": "The app was not installed because the browser install window was closed.",
+          "reasonTitle": "Why this happens",
+          "reasonDescription": "The browser treats closing the install prompt or pressing Cancel as a cancelled install.",
+          "stepOne": "Tap Install again when you are ready.",
+          "stepTwo": "Choose Install or Add in the browser popup.",
+          "stepThree": "If no popup appears, refresh the page and try once more."
+        }
+      }
     },
     "bottomNav": {
       "home": "Home",
