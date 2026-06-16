@@ -978,6 +978,16 @@
       "transactionCount": "Entries",
       "history": "Transaction history",
       "addTransaction": "Add transaction",
+      "share": {
+        "label": "Share",
+        "title": "{name} ledger summary",
+        "totalCredit": "Total credit: {amount}",
+        "totalDebit": "Total debit: {amount}",
+        "balance": "Pending balance: {amount}",
+        "transactionCount": "Total entries: {count}",
+        "copied": "Summary copied",
+        "failed": "Unable to share summary"
+      },
       "empty": {
         "title": "No linked transactions",
         "description": "Save a transaction with this contact to start the ledger."

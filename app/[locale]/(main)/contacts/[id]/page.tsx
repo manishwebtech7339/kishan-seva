@@ -25,6 +25,7 @@ import { checkSession } from "@/db/helper";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { getContactLedger } from "@/lib/contacts.server";
 import { cn } from "@/lib/utils";
+import ContactLedgerShareButton from "./ContactLedgerShareButton";
 
 type ContactLedgerPageProps = {
   params: Promise<{
@@ -52,6 +53,11 @@ export default async function ContactLedgerPage({
     notFound();
   }
 
+  const totalCredit = formatCurrency({ amount: ledger.totals.credit });
+  const totalDebit = formatCurrency({ amount: ledger.totals.debit });
+  const balance = formatCurrency({ amount: ledger.totals.balance });
+  const transactionCount = String(ledger.totals.transactionCount);
+
   return (
     <MobileContainer contentClassName="pb-5">
       <div className="flex flex-1 flex-col gap-5">
@@ -78,6 +84,13 @@ export default async function ContactLedgerPage({
                       : t("noPhone")}
                   </p>
                 </div>
+                <ContactLedgerShareButton
+                  contactName={ledger.contact.name}
+                  totalCredit={totalCredit}
+                  totalDebit={totalDebit}
+                  balance={balance}
+                  transactionCount={transactionCount}
+                />
               </div>
 
               {ledger.contact.notes ? (
@@ -92,22 +105,22 @@ export default async function ContactLedgerPage({
         <section className="grid grid-cols-2 gap-3">
           <LedgerStat
             label={t("ledgerPage.totalCredit")}
-            value={formatCurrency({ amount: ledger.totals.credit })}
+            value={totalCredit}
             className="text-primary"
           />
           <LedgerStat
             label={t("ledgerPage.totalDebit")}
-            value={formatCurrency({ amount: ledger.totals.debit })}
+            value={totalDebit}
             className="text-destructive"
           />
           <LedgerStat
             label={t("ledgerPage.balance")}
-            value={formatCurrency({ amount: ledger.totals.balance })}
+            value={balance}
             className={ledger.totals.balance >= 0 ? "text-primary" : "text-destructive"}
           />
           <LedgerStat
             label={t("ledgerPage.transactionCount")}
-            value={String(ledger.totals.transactionCount)}
+            value={transactionCount}
           />
         </section>
 

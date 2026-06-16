@@ -993,6 +993,16 @@
       "transactionCount": "एंट्री",
       "history": "लेन-देन हिस्ट्री",
       "addTransaction": "लेन-देन जोड़ें",
+      "share": {
+        "label": "शेयर करें",
+        "title": "{name} का खाता सारांश",
+        "totalCredit": "कुल जमा: {amount}",
+        "totalDebit": "कुल उधार: {amount}",
+        "balance": "बाकी बैलेंस: {amount}",
+        "transactionCount": "कुल एंट्री: {count}",
+        "copied": "सारांश कॉपी हो गया",
+        "failed": "सारांश शेयर नहीं हो पाया"
+      },
       "empty": {
         "title": "कोई जुड़ा लेन-देन नहीं",
         "description": "खाता शुरू करने के लिए इस ग्राहक के साथ लेन-देन सेव करें।"
