@@ -355,6 +355,7 @@
       "tagline": "किसान और दुकान के काम की मदद",
       "provide": "हम क्या देते हैं",
       "marketplace": "मार्केटप्लेस",
+      "blog": "गाइड",
       "free": "फ्री इस्तेमाल",
       "contact": "संपर्क करें",
       "start": "अभी शुरू करें"
@@ -1397,6 +1398,47 @@
           ]
         }
       ]
+    }
+  },
+  "Blog": {
+    "metadataTitle": "किसानों और छोटे व्यापारियों के लिए उपयोगी गाइड",
+    "metadataDescription": "खेती के रिकॉर्ड, डिजिटल खाता, ग्राहक उधार, दुकान के स्टॉक और गांव के व्यवसाय को बढ़ाने की सरल गाइड पढ़ें।",
+    "keywords": [
+      "किसान गाइड",
+      "छोटा व्यापार गाइड",
+      "डिजिटल खाता",
+      "खेती का रिकॉर्ड",
+      "दुकान स्टॉक मैनेजमेंट",
+      "गांव का व्यवसाय",
+      "Kisan Kalyan ब्लॉग"
+    ],
+    "eyebrow": "Kisan Kalyan सीखने का केंद्र",
+    "title": "खेती और व्यापार को बेहतर बनाने वाली आसान गाइड",
+    "description": "किसानों, दुकानदारों और गांव के उद्यमियों के लिए साफ और उपयोगी लेख—पैसे, उधार, products, stock और business growth को mobile से संभालना सीखें।",
+    "headerTagline": "किसानों और स्थानीय व्यापारियों के लिए उपयोगी गाइड",
+    "backToBlogs": "गाइड पर वापस",
+    "marketplace": "मार्केटप्लेस",
+    "startUsing": "शुरू करें",
+    "alternateLanguage": "English",
+    "featured": "प्रमुख गाइड",
+    "readArticle": "गाइड पढ़ें",
+    "allArticlesEyebrow": "आसान तरीके से सीखें",
+    "allArticles": "सभी गाइड",
+    "articleCount": "{count} गाइड",
+    "readingTime": "{minutes} मिनट",
+    "readMore": "आगे पढ़ें",
+    "share": "शेयर करें",
+    "ctaBadge": "सीखी बात को काम में लाएं",
+    "ctaTitle": "Kisan Kalyan से अपना हिसाब व्यवस्थित रखें",
+    "ctaDescription": "एक mobile-first account से transactions, contacts, shops, products और stock संभालें।",
+    "viewAll": "सभी गाइड देखें",
+    "relatedArticles": "संबंधित गाइड",
+    "categories": {
+      "farming": "खेती प्रबंधन",
+      "bookkeeping": "डिजिटल खाता",
+      "inventory": "स्टॉक मैनेजमेंट",
+      "business": "व्यापार वृद्धि",
+      "digital-tools": "डिजिटल टूल्स"
     }
   },
   "RouteFeedback": {

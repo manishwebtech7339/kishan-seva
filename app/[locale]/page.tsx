@@ -229,6 +229,12 @@ export default async function Home() {
               <Link href={marketplaceHref} className="transition-colors hover:text-foreground">
                 {t("nav.marketplace")}
               </Link>
+              <Link
+                href={localizePathname("/blogs", appLocale)}
+                className="transition-colors hover:text-foreground"
+              >
+                {t("nav.blog")}
+              </Link>
               <Link href="#free" className="transition-colors hover:text-foreground">
                 {t("nav.free")}
               </Link>
@@ -457,6 +463,12 @@ export default async function Home() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>Kisan Kalyan</p>
           <div className="flex flex-wrap gap-4">
+            <Link
+              href={localizePathname("/blogs", appLocale)}
+              className="font-medium transition-colors hover:text-foreground"
+            >
+              {t("nav.blog")}
+            </Link>
             <Link
               href={localizePathname("/privacy-policy", appLocale)}
               className="font-medium transition-colors hover:text-foreground"

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { dbConnect } from "@/db";
 import { ProductModel, ShopModel } from "@/db/schemas";
+import { getBlogSitemapEntries } from "@/lib/blogs.server";
 import { APP_LOCALES } from "@/lib/i18n/config";
 import { localizedUrl } from "@/lib/seo";
 
@@ -21,7 +22,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily" as const,
       priority: locale === "hi" ? 0.9 : 0.85,
     },
+    {
+      url: localizedUrl("/blogs", locale),
+      lastModified: new Date("2026-06-20"),
+      changeFrequency: "weekly" as const,
+      priority: locale === "hi" ? 0.85 : 0.8,
+    },
   ]);
+  const blogPages: MetadataRoute.Sitemap = getBlogSitemapEntries().map(
+    (blog) => ({
+      url: localizedUrl(`/blogs/${blog.slug}`, blog.locale),
+      lastModified: new Date(blog.lastModified),
+      changeFrequency: "monthly" as const,
+      priority: blog.locale === "hi" ? 0.75 : 0.7,
+    }),
+  );
 
   try {
     await dbConnect();
@@ -68,10 +83,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }));
     });
 
-    return [...staticPages, ...shopPages, ...productPages];
+    return [...staticPages, ...blogPages, ...shopPages, ...productPages];
   } catch (error) {
     console.error("Failed to load dynamic sitemap entries", error);
 
-    return staticPages;
+    return [...staticPages, ...blogPages];
   }
 }

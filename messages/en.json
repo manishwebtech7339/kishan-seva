@@ -340,6 +340,7 @@
       "tagline": "Farmer-first business support",
       "provide": "What we provide",
       "marketplace": "Marketplace",
+      "blog": "Guides",
       "free": "Free use",
       "contact": "Contact us",
       "start": "Start now"
@@ -1382,6 +1383,47 @@
           ]
         }
       ]
+    }
+  },
+  "Blog": {
+    "metadataTitle": "Practical Guides for Farmers and Small Businesses",
+    "metadataDescription": "Simple Hindi and English guides about farm records, digital khata, customer credit, shop inventory and village business growth.",
+    "keywords": [
+      "farmer guides India",
+      "small business guides",
+      "digital khata",
+      "farm record keeping",
+      "shop inventory management",
+      "village business growth",
+      "Kisan Kalyan blog"
+    ],
+    "eyebrow": "Kisan Kalyan learning center",
+    "title": "Practical guides for better farming and business",
+    "description": "Clear, useful articles for farmers, shopkeepers and village entrepreneurs who want to manage money, credit, products and growth from a mobile phone.",
+    "headerTagline": "Practical guides for farmers and local businesses",
+    "backToBlogs": "Back to guides",
+    "marketplace": "Marketplace",
+    "startUsing": "Start using",
+    "alternateLanguage": "हिंदी",
+    "featured": "Featured guide",
+    "readArticle": "Read guide",
+    "allArticlesEyebrow": "Learn step by step",
+    "allArticles": "All guides",
+    "articleCount": "{count, plural, one {# guide} other {# guides}}",
+    "readingTime": "{minutes} min read",
+    "readMore": "Read more",
+    "share": "Share",
+    "ctaBadge": "Put the guide into practice",
+    "ctaTitle": "Keep your records organised with Kisan Kalyan",
+    "ctaDescription": "Manage transactions, contacts, shops, products and stock from one mobile-first account.",
+    "viewAll": "View all guides",
+    "relatedArticles": "Related guides",
+    "categories": {
+      "farming": "Farm management",
+      "bookkeeping": "Digital khata",
+      "inventory": "Stock management",
+      "business": "Business growth",
+      "digital-tools": "Digital tools"
     }
   },
   "RouteFeedback": {
