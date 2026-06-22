@@ -8,6 +8,7 @@ import {
   revalidateUserTransactionsCache,
 } from "@/lib/cache-tags";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
+import { applyContactBalanceChanges } from "@/lib/contact-balances.server";
 import { findOrCreateContactForUser } from "@/lib/contacts.server";
 import {
   khatabookImportRequestSchema,
@@ -36,46 +37,66 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    await dbConnect();
+    const database = await dbConnect();
+    const databaseSession = await database.startSession();
+    const contactMap = new Map<string, string | null>();
+    let contactIds: Array<string | null> = [];
 
-  const contactMap = new Map<string, string | null>();
+    try {
+      await databaseSession.withTransaction(async () => {
+        for (const record of validation.data.records) {
+          const normalizedName = record.name.trim().toLowerCase();
 
-    for (const record of validation.data.records) {
-      const normalizedName = record.name.trim().toLowerCase();
+          if (!contactMap.has(normalizedName)) {
+            const contactId = await findOrCreateContactForUser({
+              userId: session.user.id,
+              name: normalizedName,
+              session: databaseSession,
+            });
 
-      if (!contactMap.has(normalizedName)) {
-        const contactId = await findOrCreateContactForUser({
-          userId: session.user.id,
-          name: normalizedName,
-        });
+            contactMap.set(
+              normalizedName,
+              contactId ? String(contactId) : null,
+            );
+          }
+        }
 
-        contactMap.set(
-          normalizedName,
-          contactId ? String(contactId) : null,
+        contactIds = validation.data.records.map((record) =>
+          contactMap.get(record.name.trim().toLowerCase()) ?? null,
         );
-      }
-    }
-   const contactIds = validation.data.records.map((record) =>
-      contactMap.get(record.name.trim().toLowerCase()) ?? null,
-    );
+        const transactions = validation.data.records.map((record, index) => ({
+          userId: session.user.id,
+          shopId: null,
+          scope: "personal" as const,
+          type: mapKhatabookTypeToTransactionType(record.type),
+          category: "other" as const,
+          amount: record.amount,
+          date: new Date(`${record.date}T12:00:00`),
+          note: record.note?.trim() || "",
+          contactId: contactIds[index],
+          billImageUrl: null,
+        }));
 
-    await TransactionModel.insertMany(
-      validation.data.records.map((record, index) => ({
-        userId: session.user.id,
-        shopId: null,
-        scope: "personal",
-        type: mapKhatabookTypeToTransactionType(record.type),
-        category: "other",
-        amount: record.amount,
-        date: new Date(`${record.date}T12:00:00`),
-        note: record.note?.trim() || "",
-        contactId: contactIds[index],
-        billImageUrl: null,
-      })),
-    );
+        await TransactionModel.insertMany(transactions, {
+          session: databaseSession,
+        });
+        await applyContactBalanceChanges({
+          userId: session.user.id,
+          changes: transactions.map((transaction) => ({
+            contactId: transaction.contactId,
+            type: transaction.type,
+            amount: transaction.amount,
+            direction: 1,
+          })),
+          session: databaseSession,
+        });
+      });
+    } finally {
+      await databaseSession.endSession();
+    }
 
     revalidateUserTransactionsCache(session.user.id);
-       revalidateUserContactsCache(
+    revalidateUserContactsCache(
       session.user.id,
       ...Array.from(
         new Set(contactIds.filter(Boolean)),

@@ -972,6 +972,9 @@
           "shop": "🏪 दुकान",
           "contact": "👤 ग्राहक",
           "phone": "📞 फोन",
+          "youWillGet": "✅ आपको मिलेंगे",
+          "youNeedToGive": "🔴 आपको देने हैं",
+          "settled": "⚪ हिसाब पूरा",
           "note": "📝 नोट",
           "footer": "Kisan Kalyan से शेयर किया गया\nhttps://kisankalyan.in"
         }
@@ -1018,6 +1021,12 @@
     "delete": "ग्राहक हटाएं",
     "ledger": "खाता",
     "noPhone": "फोन नंबर नहीं",
+    "balance": {
+      "youWillGet": "आपको मिलेंगे",
+      "youNeedToGive": "आपको देने हैं",
+      "settled": "हिसाब पूरा",
+      "pendingAmount": "{amount} बाकी"
+    },
     "back": "ग्राहकों पर वापस जाएं",
     "deleteConfirm": "{name} को हटाएं? लेन-देन वाले ग्राहक हटाए नहीं जा सकते।",
     "dialog": {
@@ -1033,8 +1042,8 @@
     },
     "ledgerPage": {
       "eyebrow": "ग्राहक प्रोफाइल",
-      "totalCredit": "कुल जमा",
-      "totalDebit": "कुल उधार",
+      "totalGiven": "कुल दिए",
+      "totalReceived": "कुल मिले",
       "balance": "बैलेंस",
       "transactionCount": "एंट्री",
       "history": "लेन-देन हिस्ट्री",
@@ -1042,8 +1051,8 @@
       "share": {
         "label": "शेयर करें",
         "title": "{name} का खाता सारांश",
-        "totalCredit": "कुल जमा: {amount}",
-        "totalDebit": "कुल उधार: {amount}",
+        "totalGiven": "कुल दिए: {amount}",
+        "totalReceived": "कुल मिले: {amount}",
         "balance": "बाकी बैलेंस: {amount}",
         "transactionCount": "कुल एंट्री: {count}",
         "copied": "सारांश कॉपी हो गया",

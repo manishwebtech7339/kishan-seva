@@ -78,6 +78,7 @@ export type TransactionDetailsDto = {
   contactId: string | null;
   contactName: string | null;
   contactPhone: string | null;
+  contactPendingBalance: number | null;
   billImageUrl: string | null;
 };
 
@@ -232,6 +233,9 @@ export type ContactDto = {
   name: string;
   phone: string | null;
   notes: string | null;
+  totalGiven: number;
+  totalReceived: number;
+  pendingBalance: number;
   createdAt: string | null;
   updatedAt: string | null;
 };

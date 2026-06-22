@@ -92,6 +92,17 @@ export default function TransactionDetailsModal({
       transaction.contactPhone
         ? `${t("history.details.share.phone")}: ${transaction.contactPhone}`
         : null,
+      transaction.contactPendingBalance !== null
+        ? transaction.contactPendingBalance > 0
+          ? `${t("history.details.share.youWillGet")}: ${formatCurrency({
+              amount: transaction.contactPendingBalance,
+            })}`
+          : transaction.contactPendingBalance < 0
+            ? `${t("history.details.share.youNeedToGive")}: ${formatCurrency({
+                amount: Math.abs(transaction.contactPendingBalance),
+              })}`
+            : t("history.details.share.settled")
+        : null,
       transaction.note
         ? `${t("history.details.share.note")}: ${transaction.note}`
         : null,

@@ -32,11 +32,12 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { formatCurrency } from "@/lib/formatCurrency";
 import type {
   ContactApiResponse,
   ContactDto,
-  ContactsApiResponse,
 } from "@/lib/types";
+import { cn } from "@/lib/utils";
 import ContactFormDialog from "./ContactFormDialog";
 
 type ContactsProps = {
@@ -161,6 +162,40 @@ export default function Contacts({ initialContacts }: ContactsProps) {
                           ? `+91 ${c.phone}`
                           : t("noPhone")}
                       </p>
+                      <div className="mt-2">
+                        <p
+                          className={cn(
+                            "text-xs font-medium",
+                            c.pendingBalance > 0
+                              ? "text-primary"
+                              : c.pendingBalance < 0
+                                ? "text-destructive"
+                                : "text-muted-foreground",
+                          )}
+                        >
+                          {c.pendingBalance > 0
+                            ? t("balance.youWillGet")
+                            : c.pendingBalance < 0
+                              ? t("balance.youNeedToGive")
+                              : t("balance.settled")}
+                        </p>
+                        {c.pendingBalance !== 0 ? (
+                          <p
+                            className={cn(
+                              "text-sm font-semibold",
+                              c.pendingBalance > 0
+                                ? "text-primary"
+                                : "text-destructive",
+                            )}
+                          >
+                            {t("balance.pendingAmount", {
+                              amount: formatCurrency({
+                                amount: Math.abs(c.pendingBalance),
+                              }),
+                            })}
+                          </p>
+                        ) : null}
+                      </div>
                       {c.notes ? (
                         <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                           {c.notes}

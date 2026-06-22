@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   Add01Icon,
-  Cancel01Icon,
   Edit01FreeIcons,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -28,7 +27,6 @@ import { Textarea } from "@/components/ui/textarea";
 import type {
   ContactApiResponse,
   ContactDto,
-  ContactsApiResponse,
 } from "@/lib/types";
 
 type ContactFormState = {

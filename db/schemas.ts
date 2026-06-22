@@ -347,6 +347,20 @@ const contactSchema = new Schema(
       trim: true,
       default: null,
     },
+    totalGiven: {
+      type: Number,
+      min: 0,
+      default: 0,
+    },
+    totalReceived: {
+      type: Number,
+      min: 0,
+      default: 0,
+    },
+    pendingBalance: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     timestamps: true,

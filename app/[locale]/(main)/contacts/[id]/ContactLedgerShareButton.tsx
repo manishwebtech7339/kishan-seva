@@ -10,16 +10,16 @@ import { Button } from "@/components/ui/button";
 
 type ContactLedgerShareButtonProps = {
   contactName: string;
-  totalCredit: string;
-  totalDebit: string;
+  totalGiven: string;
+  totalReceived: string;
   balance: string;
   transactionCount: string;
 };
 
 export default function ContactLedgerShareButton({
   contactName,
-  totalCredit,
-  totalDebit,
+  totalGiven,
+  totalReceived,
   balance,
   transactionCount,
 }: ContactLedgerShareButtonProps) {
@@ -27,8 +27,8 @@ export default function ContactLedgerShareButton({
 
   const shareText = [
     t("title", { name: contactName }),
-    t("totalCredit", { amount: totalCredit }),
-    t("totalDebit", { amount: totalDebit }),
+    t("totalGiven", { amount: totalGiven }),
+    t("totalReceived", { amount: totalReceived }),
     t("balance", { amount: balance }),
     t("transactionCount", { count: transactionCount }),
   ].join("\n");

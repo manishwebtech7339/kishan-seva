@@ -67,6 +67,7 @@ type TransactionHistoryItem = {
   contactId: string | null;
   contactName: string | null;
   contactPhone: string | null;
+  contactPendingBalance: number | null;
   billImageUrl: string | null;
 };
 

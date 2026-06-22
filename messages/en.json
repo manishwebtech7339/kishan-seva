@@ -957,6 +957,9 @@
           "shop": "🏪 Shop",
           "contact": "👤 Contact",
           "phone": "📞 Phone",
+          "youWillGet": "✅ You will get",
+          "youNeedToGive": "🔴 You need to give",
+          "settled": "⚪ Settled",
           "note": "📝 Note",
           "footer": "Shared from Kisan Kalyan\nhttps://kisankalyan.in"
         }
@@ -1003,6 +1006,12 @@
     "delete": "Delete contact",
     "ledger": "Ledger",
     "noPhone": "No phone number",
+    "balance": {
+      "youWillGet": "You will get",
+      "youNeedToGive": "You need to give",
+      "settled": "Settled",
+      "pendingAmount": "{amount} Pending"
+    },
     "back": "Back to contacts",
     "deleteConfirm": "Delete {name}? Contacts with transactions cannot be deleted.",
     "dialog": {
@@ -1018,8 +1027,8 @@
     },
     "ledgerPage": {
       "eyebrow": "Contact profile",
-      "totalCredit": "Total credit",
-      "totalDebit": "Total debit",
+      "totalGiven": "Total given",
+      "totalReceived": "Total received",
       "balance": "Balance",
       "transactionCount": "Entries",
       "history": "Transaction history",
@@ -1027,8 +1036,8 @@
       "share": {
         "label": "Share",
         "title": "{name} ledger summary",
-        "totalCredit": "Total credit: {amount}",
-        "totalDebit": "Total debit: {amount}",
+        "totalGiven": "Total given: {amount}",
+        "totalReceived": "Total received: {amount}",
         "balance": "Pending balance: {amount}",
         "transactionCount": "Total entries: {count}",
         "copied": "Summary copied",

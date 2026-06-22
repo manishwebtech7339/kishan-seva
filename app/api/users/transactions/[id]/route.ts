@@ -3,12 +3,13 @@ import { Types } from "mongoose";
 
 import { dbConnect } from "@/db";
 import { checkSession } from "@/db/helper";
-import { ShopModel, TransactionModel } from "@/db/schemas";
+import { ContactModel, ShopModel, TransactionModel } from "@/db/schemas";
 import {
   revalidateUserContactsCache,
   revalidateUserTransactionsCache,
 } from "@/lib/cache-tags";
 import { errorResponse, successResponse } from "@/lib/common/api-response";
+import { applyContactBalanceChanges } from "@/lib/contact-balances.server";
 import { findOrCreateContactForUser } from "@/lib/contacts.server";
 import {
   createTransactionSchema,
@@ -63,7 +64,7 @@ export async function PUT(
 
     const { id } = await context.params;
 
-    await dbConnect();
+    const database = await dbConnect();
 
     const transaction = await TransactionModel.findOne({
       _id: id,
@@ -97,27 +98,68 @@ export async function PUT(
     const previousContactId = transaction.contactId
       ? String(transaction.contactId)
       : null;
-    const contactId = await findOrCreateContactForUser({
-      userId: session.user.id,
-      contactId: validation.data.contactId,
-      name: validation.data.contactName,
-      phone: validation.data.contactPhone,
-    });
+    const previousType = transaction.type;
+    const previousAmount = transaction.amount;
     const note = validation.data.note?.trim();
     const billImageUrl = validation.data.billImageUrl?.trim();
+    const databaseSession = await database.startSession();
+    let contactId: Awaited<ReturnType<typeof findOrCreateContactForUser>> = null;
+    let contactPendingBalance: number | null = null;
 
-    transaction.shopId =
-      validation.data.scope === "shop" ? validation.data.shopId?.trim() : null;
-    transaction.scope = validation.data.scope;
-    transaction.type = validation.data.type;
-    transaction.category = validation.data.category;
-    transaction.amount = validation.data.amount;
-    transaction.date = new Date(`${validation.data.date}T12:00:00`);
-    transaction.note = note || null;
-    transaction.billImageUrl = billImageUrl || null;
-    transaction.contactId = contactId;
+    try {
+      await databaseSession.withTransaction(async () => {
+        contactId = await findOrCreateContactForUser({
+          userId: session.user.id,
+          contactId: validation.data.contactId,
+          name: validation.data.contactName,
+          phone: validation.data.contactPhone,
+          session: databaseSession,
+        });
 
-    await transaction.save();
+        transaction.shopId =
+          validation.data.scope === "shop"
+            ? validation.data.shopId?.trim()
+            : null;
+        transaction.scope = validation.data.scope;
+        transaction.type = validation.data.type;
+        transaction.category = validation.data.category;
+        transaction.amount = validation.data.amount;
+        transaction.date = new Date(`${validation.data.date}T12:00:00`);
+        transaction.note = note || null;
+        transaction.billImageUrl = billImageUrl || null;
+        transaction.contactId = contactId;
+
+        await transaction.save({ session: databaseSession });
+        await applyContactBalanceChanges({
+          userId: session.user.id,
+          changes: [
+            {
+              contactId: previousContactId,
+              type: previousType,
+              amount: previousAmount,
+              direction: -1,
+            },
+            {
+              contactId: contactId ? String(contactId) : null,
+              type: transaction.type,
+              amount: transaction.amount,
+              direction: 1,
+            },
+          ],
+          session: databaseSession,
+        });
+
+        if (contactId) {
+          const contact = await ContactModel.findById(contactId)
+            .select({ pendingBalance: 1 })
+            .session(databaseSession)
+            .lean<{ pendingBalance?: number | null } | null>();
+          contactPendingBalance = contact?.pendingBalance ?? 0;
+        }
+      });
+    } finally {
+      await databaseSession.endSession();
+    }
 
     revalidateUserTransactionsCache(session.user.id);
     revalidateUserContactsCache(
@@ -143,6 +185,7 @@ export async function PUT(
           contactId: contactId ? String(contactId) : null,
           contactName: validation.data.contactName?.trim() || null,
           contactPhone: validation.data.contactPhone?.trim() || null,
+          contactPendingBalance,
           billImageUrl: transaction.billImageUrl ?? null,
         },
       },
@@ -173,7 +216,7 @@ export async function DELETE(
       return errorResponse("Transaction not found", 404);
     }
 
-    await dbConnect();
+    const database = await dbConnect();
 
     const transaction = await TransactionModel.findOne({
       _id: id,
@@ -186,7 +229,25 @@ export async function DELETE(
 
     const contactId = transaction.contactId ? String(transaction.contactId) : null;
 
-    await transaction.deleteOne();
+    const databaseSession = await database.startSession();
+
+    try {
+      await databaseSession.withTransaction(async () => {
+        await transaction.deleteOne({ session: databaseSession });
+        await applyContactBalanceChanges({
+          userId: session.user.id,
+          changes: [{
+            contactId,
+            type: transaction.type,
+            amount: transaction.amount,
+            direction: -1,
+          }],
+          session: databaseSession,
+        });
+      });
+    } finally {
+      await databaseSession.endSession();
+    }
 
     revalidateUserTransactionsCache(session.user.id);
     revalidateUserContactsCache(session.user.id, contactId);

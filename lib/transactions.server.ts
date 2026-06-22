@@ -43,6 +43,7 @@ export type TransactionHistoryData = {
     contactId: string | null;
     contactName: string | null;
     contactPhone: string | null;
+    contactPendingBalance: number | null;
     billImageUrl: string | null;
   }>;
 };
@@ -271,6 +272,9 @@ export async function getUserTransactionHistory(
       contactPhone: transaction.contactId
         ? (contactById.get(String(transaction.contactId))?.phone ?? null)
         : null,
+      contactPendingBalance: transaction.contactId
+        ? (contactById.get(String(transaction.contactId))?.pendingBalance ?? 0)
+        : null,
       billImageUrl: transaction.billImageUrl ?? null,
     })),
   } satisfies TransactionHistoryData;
@@ -394,6 +398,13 @@ async function getContactsByTransactionContactIds(
     userId,
     _id: { $in: contactIds },
   })
-    .select({ name: 1, phone: 1 })
-    .lean<Array<{ _id: unknown; name: string; phone?: string | null }>>();
+    .select({ name: 1, phone: 1, pendingBalance: 1 })
+    .lean<
+      Array<{
+        _id: unknown;
+        name: string;
+        phone?: string | null;
+        pendingBalance?: number | null;
+      }>
+    >();
 }

@@ -53,9 +53,9 @@ export default async function ContactLedgerPage({
     notFound();
   }
 
-  const totalCredit = formatCurrency({ amount: ledger.totals.credit });
-  const totalDebit = formatCurrency({ amount: ledger.totals.debit });
-  const balance = formatCurrency({ amount: ledger.totals.balance });
+  const totalGiven = formatCurrency({ amount: ledger.totals.totalGiven });
+  const totalReceived = formatCurrency({ amount: ledger.totals.totalReceived });
+  const balance = formatCurrency({ amount: ledger.totals.pendingBalance });
   const transactionCount = String(ledger.totals.transactionCount);
 
   return (
@@ -86,8 +86,8 @@ export default async function ContactLedgerPage({
                 </div>
                 <ContactLedgerShareButton
                   contactName={ledger.contact.name}
-                  totalCredit={totalCredit}
-                  totalDebit={totalDebit}
+                  totalGiven={totalGiven}
+                  totalReceived={totalReceived}
                   balance={balance}
                   transactionCount={transactionCount}
                 />
@@ -104,19 +104,23 @@ export default async function ContactLedgerPage({
 
         <section className="grid grid-cols-2 gap-3">
           <LedgerStat
-            label={t("ledgerPage.totalCredit")}
-            value={totalCredit}
-            className="text-primary"
+            label={t("ledgerPage.totalGiven")}
+            value={totalGiven}
+            className="text-destructive"
           />
           <LedgerStat
-            label={t("ledgerPage.totalDebit")}
-            value={totalDebit}
-            className="text-destructive"
+            label={t("ledgerPage.totalReceived")}
+            value={totalReceived}
+            className="text-primary"
           />
           <LedgerStat
             label={t("ledgerPage.balance")}
             value={balance}
-            className={ledger.totals.balance >= 0 ? "text-primary" : "text-destructive"}
+            className={
+              ledger.totals.pendingBalance >= 0
+                ? "text-primary"
+                : "text-destructive"
+            }
           />
           <LedgerStat
             label={t("ledgerPage.transactionCount")}

@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
-import { Types } from "mongoose";
+import { Types, type ClientSession } from "mongoose";
 
 import { dbConnect } from "@/db";
 import { ContactModel, TransactionModel } from "@/db/schemas";
@@ -13,6 +13,9 @@ type ContactRecord = {
   name: string;
   phone?: string | null;
   notes?: string | null;
+  totalGiven?: number | null;
+  totalReceived?: number | null;
+  pendingBalance?: number | null;
   createdAt?: Date | null;
   updatedAt?: Date | null;
 };
@@ -23,6 +26,9 @@ export function mapContact(contact: ContactRecord): ContactDto {
     name: contact.name,
     phone: contact.phone ?? null,
     notes: contact.notes ?? null,
+    totalGiven: contact.totalGiven ?? 0,
+    totalReceived: contact.totalReceived ?? 0,
+    pendingBalance: contact.pendingBalance ?? 0,
     createdAt: contact.createdAt?.toISOString() ?? null,
     updatedAt: contact.updatedAt?.toISOString() ?? null,
   };
@@ -33,11 +39,13 @@ export async function findOrCreateContactForUser({
   contactId,
   name,
   phone,
+  session,
 }: {
   userId: string;
   contactId?: string | null;
   name?: string | null;
   phone?: string | null;
+  session?: ClientSession;
 }) {
   const trimmedContactId = contactId?.trim();
 
@@ -51,6 +59,7 @@ export async function findOrCreateContactForUser({
       userId,
     })
       .select({ _id: 1 })
+      .session(session ?? null)
       .lean<{ _id: Types.ObjectId } | null>();
 
     if (!contact) {
@@ -73,7 +82,7 @@ export async function findOrCreateContactForUser({
   let contact = await ContactModel.findOne({
     userId,
     name: normalizedName,
-  });
+  }).session(session ?? null);
 
   if (contact) {
     // Add phone only if existing contact doesn't have one
@@ -82,19 +91,22 @@ export async function findOrCreateContactForUser({
       (!contact.phone || contact.phone.trim() === "")
     ) {
       contact.phone = trimmedPhone;
-      await contact.save();
+      await contact.save({ session });
     }
 
     return contact._id;
   }
 
   // Create new contact
-  contact = await ContactModel.create({
-    userId,
-    name: normalizedName,
-    phone: trimmedPhone || null,
-    notes: null,
-  });
+  [contact] = await ContactModel.create(
+    [{
+      userId,
+      name: normalizedName,
+      phone: trimmedPhone || null,
+      notes: null,
+    }],
+    { session },
+  );
 
   return contact._id;
 }
@@ -128,9 +140,9 @@ export async function getUserContacts(userId: string, search = "") {
 export type ContactLedgerData = {
   contact: ContactDto;
   totals: {
-    credit: number;
-    debit: number;
-    balance: number;
+    totalGiven: number;
+    totalReceived: number;
+    pendingBalance: number;
     transactionCount: number;
   };
   transactions: Array<{
@@ -173,43 +185,6 @@ export async function getContactLedger(userId: string, contactId: string) {
   }
 
   const contactObjectId = new Types.ObjectId(contactId);
-  const [summary] = await TransactionModel.aggregate<{
-    credit: number;
-    debit: number;
-    transactionCount: number;
-  }>([
-    {
-      $match: {
-        userId,
-        contactId: contactObjectId,
-      },
-    },
-    {
-      $group: {
-        _id: null,
-        credit: {
-          $sum: {
-            $cond: [{ $eq: ["$type", "income"] }, "$amount", 0],
-          },
-        },
-        debit: {
-          $sum: {
-            $cond: [{ $eq: ["$type", "expense"] }, "$amount", 0],
-          },
-        },
-        transactionCount: { $sum: 1 },
-      },
-    },
-    {
-      $project: {
-        _id: 0,
-        credit: 1,
-        debit: 1,
-        transactionCount: 1,
-      },
-    },
-  ]);
-
   const transactions = await TransactionModel.aggregate<
     ContactLedgerData["transactions"][number]
   >([
@@ -256,16 +231,16 @@ export async function getContactLedger(userId: string, contactId: string) {
     },
   ]);
 
-  const credit = summary?.credit ?? 0;
-  const debit = summary?.debit ?? 0;
+  const totalGiven = contact.totalGiven ?? 0;
+  const totalReceived = contact.totalReceived ?? 0;
 
   return {
     contact: mapContact(contact),
     totals: {
-      credit,
-      debit,
-      balance: credit - debit,
-      transactionCount: summary?.transactionCount ?? 0,
+      totalGiven,
+      totalReceived,
+      pendingBalance: contact.pendingBalance ?? totalGiven - totalReceived,
+      transactionCount: transactions.length,
     },
     transactions,
   } satisfies ContactLedgerData;
