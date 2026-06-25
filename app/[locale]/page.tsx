@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   ArrowRight01Icon,
@@ -24,6 +25,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { checkSession } from "@/db/helper";
+import { getPostAuthRedirectPath } from "@/lib/common/auth";
 import {
   absoluteUrl,
   buildKeywords,
@@ -34,7 +37,6 @@ import {
   publicRobots,
 } from "@/lib/seo";
 import { localizePathname, type AppLocale } from "@/lib/i18n/config";
-import AuthStartRedirect from "./AuthStartRedirect";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -76,6 +78,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const locale = await getLocale();
+  const appLocale = locale as AppLocale;
+  const session = await checkSession();
+
+  if (session?.user) {
+    redirect(
+      localizePathname(await getPostAuthRedirectPath(session.user), appLocale),
+    );
+  }
+
   const t = await getTranslations("AuthStart");
   const seoT = await getTranslations("Metadata");
   const privacyT = await getTranslations("Legal.privacy");
@@ -83,7 +94,6 @@ export default async function Home() {
   const whatsappHref = `https://wa.me/917339928167?text=${encodeURIComponent(
     t("contact.prefilledMessage"),
   )}`;
-  const appLocale = locale as AppLocale;
   const websiteUrl = localizedUrl("/", appLocale);
   const marketplaceHref = localizePathname("/marketplace", appLocale);
   const marketplaceUrl = localizedUrl("/marketplace", appLocale);
@@ -187,7 +197,6 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-[linear-gradient(180deg,rgba(242,252,236,0.9),rgba(255,255,255,1)_24%,rgba(255,249,232,0.95)_100%)] text-foreground">
-      <AuthStartRedirect />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
