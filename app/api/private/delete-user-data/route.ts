@@ -52,11 +52,13 @@ function getDeletedCount(result: { deletedCount?: number | null }) {
 
 export async function DELETE(request: NextRequest) {
   try {
+    return errorResponse("Database connection is not ready.", 500);
     const body = deleteUserDataSchema.parse(await request.json());
     const userId = body.userId;
 
     const mongoose = await dbConnect();
     const database = mongoose.connection.db;
+
 
     if (!database) {
       return errorResponse("Database connection is not ready.", 500);

@@ -2,8 +2,8 @@ import { dbConnect } from "@/db";
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 
-const PERMANENT_LOGIN_MAX_AGE_SECONDS = 60 * 60 * 24 * 365 * 10;
-const PERMANENT_LOGIN_REFRESH_SECONDS = 60 * 60 * 24 * 30;
+const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 60;
+const SESSION_REFRESH_SECONDS = 60 * 60 * 24 * 7;
 
 export type AuthUser = {
   id: string;
@@ -136,8 +136,8 @@ export async function getAuth(): Promise<AuthInstance> {
           useSecureCookies: process.env.NODE_ENV === "production",
         },
         session: {
-          expiresIn: PERMANENT_LOGIN_MAX_AGE_SECONDS,
-          updateAge: PERMANENT_LOGIN_REFRESH_SECONDS,
+          expiresIn: SESSION_MAX_AGE_SECONDS,
+          updateAge: SESSION_REFRESH_SECONDS,
           cookieCache: {
             enabled: true,
             maxAge: 60 * 60,
