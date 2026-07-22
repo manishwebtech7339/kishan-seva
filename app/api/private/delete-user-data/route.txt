@@ -52,13 +52,11 @@ function getDeletedCount(result: { deletedCount?: number | null }) {
 
 export async function DELETE(request: NextRequest) {
   try {
-    return errorResponse("Database connection is not ready.", 500);
     const body = deleteUserDataSchema.parse(await request.json());
     const userId = body.userId;
 
     const mongoose = await dbConnect();
     const database = mongoose.connection.db;
-
 
     if (!database) {
       return errorResponse("Database connection is not ready.", 500);
@@ -68,7 +66,9 @@ export async function DELETE(request: NextRequest) {
       .select({ _id: 1 })
       .lean<Array<{ _id: unknown }>>()
       .then((shops) => shops.map((shop) => String(shop._id)));
-    const productFilters: Array<Record<string, unknown>> = [{ ownerId: userId }];
+    const productFilters: Array<Record<string, unknown>> = [
+      { ownerId: userId },
+    ];
 
     if (userShopIds.length > 0) {
       productFilters.push({ shopId: { $in: userShopIds } });
